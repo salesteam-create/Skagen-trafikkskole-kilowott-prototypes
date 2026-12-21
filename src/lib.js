@@ -10,7 +10,7 @@ const B = (k) => '/_blob/' + ({
   kontakt:'b8a8862af96b726b22ce15d541f40c47', kurs_hero:'0c64a3db2a9cd5ee9767c787468862b9', l_hero:'68102db03f60b5e007d9b60256940575',
   l_test:'495e79dc4fe13470f3e3f558ee93b534', mc_hero:'9e9022fccfd88626c50a6608ce4fb699', om_fleet:'93632185cc003b37b183268e013fcdb1',
   om_hero:'7f9dde959dae5af34b08837dd5dc3163', p_hero:'2bdce7ea3e05c9ae2d12ebd3b0fe2112', sns_hero:'ee60cec5e2c17a2e7d152d125d54883f',
-   h_theory:'52bdc531a6c52e1261d951e89e72fbb6', h_prac:'186801ed1b2193ac59cf770cb278c823', fl_i4:'77aa68c2703c4cd2797fc370e8e54ae0', fl_bmw:'509bd8e760ac471d3506cb614172f7e4', fl_mc:'67b7a2a60796b960539fbcd52bff690d', in_k:'0691a4b0d41799a99aca5a978d879c5f', in_a:'d803d489982b6222916df7aefe6ebca6', bl_gear:'667e5dcbd7ea910f24ac188c66e77fb7', bl_nerv:'25b60ab55860c11aac4e8367bea8810d',
+   h_theory:'52bdc531a6c52e1261d951e89e72fbb6', h_prac:'186801ed1b2193ac59cf770cb278c823', fl_i4:'77aa68c2703c4cd2797fc370e8e54ae0', fl_bmw:'509bd8e760ac471d3506cb614172f7e4', fl_mc:'67b7a2a60796b960539fbcd52bff690d', in_k:'4ff805091062596844b10465885410cf', in_a:'056d0ee00d5bc3a9c4aa187c5f077fed', bl_gear:'667e5dcbd7ea910f24ac188c66e77fb7', bl_nerv:'25b60ab55860c11aac4e8367bea8810d',
   stv_hero:'5a4a7d2e368073dc1055936bdc7ea7c4', tg_hero:'52f6e8decbb46a3c5ff38cb4e81bb38f'
 })[k];
 
@@ -38,6 +38,11 @@ const I = {
   star: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#E31119" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z"></path></svg>',
   starG: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#D9D9D9" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z"></path></svg>',
 };
+
+// Google rating badge: G logo, "Google Rating", score and five stars (last one filled to the decimal)
+const GLOGO = '<svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg>';
+const STAR = (fill) => `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="${fill}" d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"></path></svg>`;
+const gBadge = (label, score, full, part) => `<span style="display:inline-flex;align-items:center;gap:16px;text-align:left" role="img" aria-label="${label} ${score} / 5">${GLOGO}<span style="display:flex;flex-direction:column;gap:2px"><span style="font:400 21px/1.2 Arial,Helvetica,sans-serif;color:#222">${label}</span><span style="display:flex;align-items:center;gap:12px"><span style="font:400 27px/1 Arial,Helvetica,sans-serif;color:#E7711B">${score}</span><span style="display:flex;gap:4px">${STAR('#E7711B').repeat(full)}${part ? `<span style="position:relative;display:flex">${STAR('#DADADA')}<span style="position:absolute;left:0;top:0;width:${part}%;overflow:hidden;display:flex">${STAR('#E7711B')}</span></span>` : ''}${STAR('#DADADA').repeat(Math.max(0, 5 - full - (part ? 1 : 0)))}</span></span></span></span>`;
 const stars = (n) => `<span style="display:inline-flex;gap:2px">${I.star.repeat(n)}${I.starG.repeat(5 - n)}</span>`;
 
 const FONT = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">`;
@@ -140,7 +145,7 @@ ${FONT}
 <style>${CSS}</style>
 </helmet>
 <div style="font-family:Inter,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
-<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="${active}" hint-size="100%,116px"></dc-import>
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="${active}" hint-size="100%,80px"></dc-import>
 <main>
 ${body}
 </main>
@@ -168,4 +173,4 @@ class Component extends DCLogic {
 `;
 }
 
-module.exports = { B, I, stars, FONT, CSS, pill, head, hero, facts, faqBlock, FAQ_JS, ctaBand, page };
+module.exports = { B, I, gBadge, stars, FONT, CSS, pill, head, hero, facts, faqBlock, FAQ_JS, ctaBand, page };

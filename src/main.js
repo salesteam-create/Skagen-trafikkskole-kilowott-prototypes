@@ -1,4 +1,4 @@
-const { B, I, stars, pill, head, faqBlock, FAQ_JS, page } = require('./lib');
+const { B, I, gBadge, stars, pill, head, faqBlock, FAQ_JS, page } = require('./lib');
 
 const no = {
   eyebrow: 'Stavanger og Sandnes · siden 1998',
@@ -156,7 +156,7 @@ Object.assign(no, {
     { name: 'Kjøretime, klasse B', price: 'Fra 985 kr', unit: 'per time', badge: '', hot: false, items: ['Manuell eller automat', 'Ingen bom- eller SMS-gebyr', 'Bestill i TABS-appen'] },
   ],
   inEb: 'Trafikklærerne', inH: 'Møt', inH2: 'trafikklærerne', inLead: 'Erfarne og tålmodige trafikklærere i Stavanger og Sandnes.',
-  inRole: '[Rolle og avdeling]', inNote: '[Kort tekst om trafikklæreren legges inn her.]', inAltK: 'Portrett av Kristine Thunestveit', inAltA: 'Portrett av Annette Skagen',
+  inRole: '[Rolle og avdeling]', bookWith: 'Bestill time med', inNote: '[Kort tekst om trafikklæreren: rolle, avdeling og erfaring.]', inAltK: 'Portrett av Kristine Thunestveit', inAltA: 'Portrett av Annette Skagen',
   inTeamN: '23', inTeam: 'trafikklærere i alt', inTeamP: 'Hele teamet, både i Stavanger og Sandnes.', inTeamB: 'Møt hele teamet',
   flEb: 'Kjøretøy', flH: 'Moderne', flH2: 'opplæringskjøretøy', flLead: 'Biler og motorsykler som er trygge og behagelige å lære på.',
   fl: [
@@ -189,7 +189,7 @@ Object.assign(en, {
     { name: 'Driving lesson, class B', price: 'From 985 kr', unit: 'per lesson', badge: '', hot: false, items: ['Manual or automatic', 'No toll or SMS fees', 'Book in the TABS app'] },
   ],
   inEb: 'Instructors', inH: 'Meet', inH2: 'the instructors', inLead: 'Experienced and patient instructors in Stavanger and Sandnes.',
-  inRole: '[Role and office]', inNote: '[A short text about the instructor goes here.]', inAltK: 'Portrait of Kristine Thunestveit', inAltA: 'Portrait of Annette Skagen',
+  inRole: '[Role and office]', bookWith: 'Book a lesson with', inNote: '[A short text about the instructor: role, office and experience.]', inAltK: 'Portrait of Kristine Thunestveit', inAltA: 'Portrait of Annette Skagen',
   inTeamN: '23', inTeam: 'instructors in total', inTeamP: 'The whole team, in both Stavanger and Sandnes.', inTeamB: 'Meet the whole team',
   flEb: 'Vehicles', flH: 'Modern', flH2: 'training vehicles', flLead: 'Cars and motorcycles that are safe and comfortable to learn in.',
   fl: [
@@ -225,15 +225,12 @@ const body = `
 <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.4vw,28px)">
 <h1 style="font-size:clamp(40px,5.4vw,78px);line-height:1.04;letter-spacing:-0.045em;color:#111;max-width:980px">{{t.h1a}}<br><span style="color:#E31119">{{t.h1b}}</span></h1>
 <p style="margin:0;font-size:clamp(16px,1.35vw,18px);line-height:1.75;color:#6B6B6B;max-width:560px">{{t.lead}}</p>
-<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center">
-<span aria-hidden="true" style="width:48px;height:48px;border-radius:50%;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center;font:500 17px 'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{t.score}}</span>
-<span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">${stars(4)}<span style="font-size:14px;color:#6B6B6B">{{t.rating}} · {{t.ratingSub}}</span></span>
-</div>
+<div style="display:flex;justify-content:center"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if></div>
 <a class="btn btn-red" href="Bestill.dc.html" style="min-height:52px;padding:0 26px;font-size:16px">{{t.cta1}}${I.arrow}</a>
 </div>
 <div class="wrap" style="margin-top:clamp(36px,5vw,64px)">
-<div style="padding:10px;border-radius:24px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 24px 60px rgba(0,0,0,0.08)">
-<div class="hero-img" style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><img src="${B('h_hero')}" alt="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<div>
+<div class="hero-img" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><img src="${B('h_hero')}" alt="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
 </div>
 </div>
 </section>
@@ -328,10 +325,10 @@ ${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', true, false, '{{t.prH2}}')}
 <section style="${sec};padding-top:0">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
 ${head('{{t.inEb}}', '{{t.inH}}', '{{t.inLead}}', true, false, '{{t.inH2}}')}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px">
-<div class="dcard" style="padding:28px;display:flex;flex-direction:column;gap:14px"><img src="${B('in_k')}" alt="{{t.inAltK}}" width="72" height="72" style="width:72px;height:72px;border-radius:50%;object-fit:cover;filter:grayscale(1)"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:17px">Kristine Thunestveit</span><span style="font-size:13px;color:#E31119;font-weight:500">{{t.inRole}}</span></div><span style="font-size:14px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%">{{t.book}}</a></div>
-<div class="dcard" style="padding:28px;display:flex;flex-direction:column;gap:14px"><img src="${B('in_a')}" alt="{{t.inAltA}}" width="72" height="72" style="width:72px;height:72px;border-radius:50%;object-fit:cover;filter:grayscale(1)"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:17px">Annette Skagen</span><span style="font-size:13px;color:#E31119;font-weight:500">{{t.inRole}}</span></div><span style="font-size:14px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%">{{t.book}}</a></div>
-<div style="border-radius:16px;background:#0E0E0E;color:#fff;padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:flex-end;min-height:280px"><span style="color:#E31119;display:flex">${I.users}</span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:400;letter-spacing:-0.04em;font-size:64px;line-height:1">{{t.inTeamN}}</span><span style="font-weight:600;font-size:17px">{{t.inTeam}}</span><span style="font-size:14px;line-height:1.6;color:#A3A3A3">{{t.inTeamP}}</span><a class="btn btn-red" href="Om.dc.html" style="align-self:flex-start;margin-top:6px">{{t.inTeamB}}${I.arrow}</a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#EDEDED"><img src="${B('in_k')}" alt="{{t.inAltK}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Kristine Thunestveit</span><span style="font-size:15px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;min-height:52px;margin-top:16px">{{t.bookWith}} Kristine</a></div></div></div>
+<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#EDEDED"><img src="${B('in_a')}" alt="{{t.inAltA}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Annette Skagen</span><span style="font-size:15px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;min-height:52px;margin-top:16px">{{t.bookWith}} Annette</a></div></div></div>
+<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#0E0E0E;color:#fff;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#161616"><img src="${B('h_why')}" alt="{{t.altWhy}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px">{{t.inTeamN}} {{t.inTeam}}</span><span style="font-size:15px;line-height:1.6;color:#A3A3A3;flex:1">{{t.inTeamP}}</span><a class="btn btn-red" href="Om.dc.html" style="width:100%;min-height:52px;margin-top:16px">{{t.inTeamB}}${I.arrow}</a></div></div></div>
 </div>
 </div>
 </section>
@@ -348,7 +345,7 @@ ${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', true, false, '{{t.flH2}}')}
 <section style="${sec}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
 ${head('{{t.revEb}}', '{{t.revH}}', '', true, false, '{{t.revH2}}')}
-<div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:-24px"><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:28px;letter-spacing:-0.03em">{{t.score}}</span>${stars(4)}<span style="font-size:14px;color:#6B6B6B">{{t.revSub}}</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-16px"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if><span style="font-size:14px;color:#6B6B6B">{{t.revSub}}</span></div>
 <div class="hs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"><sc-for list="{{t.rev}}" as="x" hint-placeholder-count="3"><figure class="dcard" style="margin:0;padding:24px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#F0F0F0;color:#6B6B6B;display:flex;align-items:center;justify-content:center">${I.user}</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:15px">{{x.n}}</span><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#6B6B6B"><span style="color:#E31119;display:flex">${I.checkC}</span>{{t.verified}}</span></div></div><blockquote style="margin:0;font-size:15px;line-height:1.6;color:#3D3D3D;flex:1">{{x.q}}</blockquote><figcaption style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">${stars(5)}<span style="font-size:13px;color:#6B6B6B">{{x.o}}</span></figcaption></figure></sc-for></div>
 <a class="btn btn-line" href="https://www.google.com/maps/search/Skagen+Trafikkskole" style="align-self:center">{{t.revAll}}${I.ext}</a>
 </div>
@@ -401,5 +398,5 @@ const ex = `const why=(t.why||[]).map(w=>Object.assign({},w,{is_play:w.ic==='pla
 const stats=(t.stats||[]).map((x,i)=>Object.assign({},x,{a:i===0,b:i===1,c:i===2,d:i===3}));
 const pr=(t.pr||[]).map(p=>Object.assign({},p,{bd:p.hot?'#E31119':'#EDEDED',bw:p.hot?'1.5px':'1px'}));
 ${FAQ_JS}
-const ex={why,stats,pr,faq};`;
+const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en'};`;
 module.exports = page({ title: 'Skagen Trafikkskole: forside', active: 'home', body, no, en, ex, h: 6900 });
