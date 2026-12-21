@@ -348,16 +348,33 @@ ${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', false, false, '{{t.flH2}}')}
 </div>
 </section>
 
-<section style="${sec}">
-<div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-${head('{{t.revEb}}', '{{t.revH}}', '', true, false, '{{t.revH2}}')}
-<div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-16px"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if><span style="font-size:14px;color:#6B6B6B">{{t.revSub}}</span></div>
-<div class="hs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"><sc-for list="{{t.rev}}" as="x" hint-placeholder-count="3"><figure class="dcard" style="margin:0;padding:24px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:40px;height:40px;border-radius:50%;background:#F0F0F0;color:#6B6B6B;display:flex;align-items:center;justify-content:center">${I.user}</span><div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:16px">{{x.n}}</span><span style="display:inline-flex;align-items:center;gap:5px;font-size:14px;color:#6B6B6B"><span style="color:#E31119;display:flex">${I.checkC}</span>{{t.verified}}</span></div></div><blockquote style="margin:0;font-size:16px;line-height:1.6;color:#3D3D3D;flex:1">{{x.q}}</blockquote><figcaption style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">${stars(5)}<span style="font-size:14px;color:#6B6B6B">{{x.o}}</span></figcaption></figure></sc-for></div>
-<a class="btn btn-line" href="https://www.google.com/maps/search/Skagen+Trafikkskole" style="align-self:center">{{t.revAll}}${I.ext}</a>
+<section class="dk" style="${sec};background:#0E0E0E;color:#fff" onMouseEnter="{{revHold}}" onMouseLeave="{{revGo}}" onFocusIn="{{revHold}}" onFocusOut="{{revGo}}">
+<style>.rvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.rs{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
+.rs.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease,visibility 0s}
+.ri{grid-area:1/1;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.2s ease}
+.ri.on{opacity:1;transform:none}
+.rnav{width:44px;height:44px;border-radius:50%;border:0;background:#E31119;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s}
+.rnav:hover{background:#C50E15}.rnav:focus-visible,.rdot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rdot{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.rdot i{display:block;width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,0.3);transition:width .3s,background .3s}
+.rdot.on i{width:28px;background:#fff}
+@media (max-width:860px){.rvg{grid-template-columns:1fr}.rvimg{order:-1;aspect-ratio:4 / 3!important}}
+@media (prefers-reduced-motion:reduce){.rs,.rs.on,.ri,.ri.on{transition:none;transform:none}}</style>
+<div class="wrap rvg">
+<div style="display:flex;flex-direction:column;gap:36px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">${pill('{{t.revEb}}', true)}<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#A3A3A3"><span style="display:flex">${I.star}</span><span style="color:#fff;font-weight:600">{{t.score}}</span>{{t.revSum}}</span></div>
+<div style="display:grid" aria-live="polite"><sc-for list="{{rev}}" as="x" hint-placeholder-count="3"><figure class="{{x.cls}}" aria-hidden="{{x.hid}}" style="margin:0;display:flex;flex-direction:column;gap:28px">${stars(5)}<blockquote style="margin:0;font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.25;letter-spacing:-0.01em;color:#fff">“{{x.q}}”</blockquote><figcaption style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:600;font-size:16px">{{x.n}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#A3A3A3"><span style="color:#E31119;display:flex">${I.checkC}</span>{{t.verified}} · {{x.o}}</span></figcaption></figure></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;align-items:center;gap:8px"><button class="rnav" type="button" aria-label="{{revPrevL}}" onClick="{{revPrev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button class="rnav" type="button" aria-label="{{revNextL}}" onClick="{{revNext}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><span style="display:flex;margin-left:6px"><sc-for list="{{rev}}" as="x" hint-placeholder-count="3"><button class="{{x.dot}}" type="button" aria-label="{{x.lbl}}" aria-current="{{x.cur}}" onClick="{{x.go}}"><i></i></button></sc-for></span></div>
+<a class="btn btn-ghost" href="https://www.google.com/maps/search/Skagen+Trafikkskole" style="flex:none">{{t.revAll}}${I.ext}</a>
+</div>
+</div>
+<div class="rvimg" style="display:grid;aspect-ratio:1 / 1;border-radius:18px;overflow:hidden;background:#161616"><sc-for list="{{rev}}" as="x" hint-placeholder-count="3"><img class="{{x.icls}}" src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></sc-for></div>
 </div>
 </section>
 
-<section class="dk" style="${sec};background:#0E0E0E;color:#fff">
+<section class="dk" style="${sec};background:#0E0E0E;color:#fff;border-top:1px solid #222">
 <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.arEb}}', '{{t.arH}}', '', false, true, '{{t.arH2}}')}<a class="btn btn-ghost" href="Lappen.dc.html" style="flex:none">{{t.arAll}}${I.arrow}</a></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:1px;background:#262626;border:1px solid #262626">
@@ -410,8 +427,17 @@ const vidCls='vbtn'+((vidPaused||s.vh)?' on':'');
 const vidMove=()=>{if(!s.vh)this.setState({vh:true});clearTimeout(this._vt);this._vt=setTimeout(()=>this.setState({vh:false}),2000);};
 const vidLeave=()=>{clearTimeout(this._vt);if(s.vh)this.setState({vh:false});};
 const vidLabel=vidPaused?(lang==='en'?'Play video':'Spill av video'):(lang==='en'?'Pause video':'Pause video');
-const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel,vidCls,vidMove,vidLeave};`;
-const mount = String.raw`const boot=()=>{const box=document.getElementById('skVBox');if(!box){this._vn=(this._vn||0)+1;if(this._vn<50)setTimeout(boot,100);return;}
+const RIMG=['${B('r_b')}','${B('r_mc')}','${B('r_par')}'];
+const RALT=lang==='en'?['Smiling young driver leaning out of a car window','Smiling motorcyclist wearing a helmet','Smiling father leaning on an open car door']:['Smilende ung sjåfør som lener seg ut av bilvinduet','Smilende motorsyklist med hjelm','Smilende far som lener seg på en åpen bildør'];
+const rN=(t.rev||[]).length||1;const ri=(((s.ri||0)%rN)+rN)%rN;
+const rev=(t.rev||[]).map((r,i)=>Object.assign({},r,{img:RIMG[i%RIMG.length],alt:RALT[i%RALT.length],cls:i===ri?'rs on':'rs',icls:i===ri?'ri on':'ri',hid:i===ri?false:'true',dot:i===ri?'rdot on':'rdot',cur:i===ri?'true':false,lbl:(lang==='en'?'Show review ':'Vis anmeldelse ')+(i+1),go:()=>{this._rl=Date.now();this.setState({ri:i});}}));
+const revPrev=()=>{this._rl=Date.now();this.setState({ri:ri-1+rN});};
+const revNext=()=>{this._rl=Date.now();this.setState({ri:ri+1});};
+const revHold=()=>{this._rp=true;};const revGo=()=>{this._rp=false;};
+const revPrevL=lang==='en'?'Previous review':'Forrige anmeldelse';const revNextL=lang==='en'?'Next review':'Neste anmeldelse';
+const ex={rev,revPrev,revNext,revHold,revGo,revPrevL,revNextL,why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel,vidCls,vidMove,vidLeave};`;
+const mount = String.raw`if(!this._rt){this._rt=setInterval(()=>{if(this._rp||document.hidden)return;if(this._rl&&Date.now()-this._rl<6500)return;this.setState({ri:((this.state&&this.state.ri)||0)+1});},6000);}
+const boot=()=>{const box=document.getElementById('skVBox');if(!box){this._vn=(this._vn||0)+1;if(this._vn<50)setTimeout(boot,100);return;}
 if(this._vbox===box)return;this._vbox=box;
 const rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const set=(p)=>{box.setAttribute('data-j','');p=rm?1:Math.max(0,Math.min(1,p));box.style.setProperty('--p',p.toFixed(3));if(p>0.62){box.setAttribute('data-x','');}else box.removeAttribute('data-x');};
