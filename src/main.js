@@ -160,9 +160,9 @@ Object.assign(no, {
   inTeamN: '23', inTeam: 'trafikklærere i alt', inTeamP: 'Hele teamet, både i Stavanger og Sandnes.', inTeamB: 'Møt hele teamet',
   flEb: 'Kjøretøy', flH: 'Moderne', flH2: 'opplæringskjøretøy', flLead: 'Biler og motorsykler som er trygge og behagelige å lære på.',
   fl: [
-    { name: 'BMW i4', p: 'Elbil med automatgir.', img: B('fl_i4'), alt: 'Hvit BMW i4 med Skagen Trafikkskole-dekor' },
-    { name: '[Modell]', p: 'Bil med manuelt gir. [Bekreft modell]', img: B('fl_bmw'), alt: 'Mørk opplæringsbil fra Skagen Trafikkskole på vei' },
-    { name: '[Modell motorsykkel]', p: 'Opplæring i klasse A1, A2 og A. [Bekreft modell]', img: B('fl_mc'), alt: 'Elev på opplæringsmotorsykkel i Stavanger' },
+    { name: 'Polestar 2', p: 'Elbil med automatgir.', img: B('fl_polestar'), alt: 'Hvit Polestar 2 elbil parkert i byen' },
+    { name: 'Volkswagen Golf', p: 'Bil med manuelt gir.', img: B('fl_golf'), alt: 'Hvit Volkswagen Golf i en sving' },
+    { name: 'Yamaha MT-07', p: 'Opplæring i klasse A1, A2 og A.', img: B('fl_mt07'), alt: 'Blå Yamaha MT-07 motorsykkel' },
   ],
   arEb: 'Tips og råd', arH: 'Nyttig', arH2: 'før du starter', arAll: 'Veien til lappen', readMore: 'Les mer',
   ar: [
@@ -193,9 +193,9 @@ Object.assign(en, {
   inTeamN: '23', inTeam: 'instructors in total', inTeamP: 'The whole team, in both Stavanger and Sandnes.', inTeamB: 'Meet the whole team',
   flEb: 'Vehicles', flH: 'Modern', flH2: 'training vehicles', flLead: 'Cars and motorcycles that are safe and comfortable to learn in.',
   fl: [
-    { name: 'BMW i4', p: 'Electric car with automatic gears.', img: B('fl_i4'), alt: 'White BMW i4 with Skagen Trafikkskole livery' },
-    { name: '[Model]', p: 'Car with manual gears. [Confirm model]', img: B('fl_bmw'), alt: 'Dark Skagen Trafikkskole training car on the road' },
-    { name: '[Motorcycle model]', p: 'Training for class A1, A2 and A. [Confirm model]', img: B('fl_mc'), alt: 'Student on a training motorcycle in Stavanger' },
+    { name: 'Polestar 2', p: 'Electric car with automatic gears.', img: B('fl_polestar'), alt: 'White Polestar 2 electric car parked in the city' },
+    { name: 'Volkswagen Golf', p: 'Car with manual gears.', img: B('fl_golf'), alt: 'White Volkswagen Golf on a bend' },
+    { name: 'Yamaha MT-07', p: 'Training for class A1, A2 and A.', img: B('fl_mt07'), alt: 'Blue Yamaha MT-07 motorcycle' },
   ],
   arEb: 'Tips and advice', arH: 'Good to know', arH2: 'before you start', arAll: 'Road to your licence', readMore: 'Read more',
   ar: [
@@ -212,12 +212,16 @@ Object.assign(en, {
   ],
 });
 const WHY_IC = ['play', 'tag', 'user', 'mobile', 'globe', 'shield'];
-for (const d of [no, en]) { d.why = d.why.map((w, i) => Object.assign({}, w, { ic: WHY_IC[i] })); }
+const WHY_IMG = ['w_film', 'w_toll', 'w_office', 'w_app', 'w_eng', 'w_pass'];
+const WHY_ALT = {
+  no: ['Elev med hodetelefoner som ser teorifilm på laptop', 'Biler på motorvei langs en innsjø i Norge', 'Ansatt hjelper en elev ved skranken', 'Hånd som holder en mobil med kalender', 'Trafikklærer og elev smiler i bilen', 'Trafikklærer går gjennom førerprøven med en elev'],
+  en: ['Student with headphones watching a theory film on a laptop', 'Cars on a highway beside a lake in Norway', 'Staff member helping a student at the front desk', 'Hand holding a phone with a calendar', 'Instructor and student smiling in the car', 'Instructor going through the driving test with a student'],
+};
+for (const [k, d] of [['no', no], ['en', en]]) { d.why = d.why.map((w, i) => Object.assign({}, w, { ic: WHY_IC[i], img: B(WHY_IMG[i]), alt: WHY_ALT[k][i] })); }
 const ST_IC = ['award', 'users', 'car', 'build'];
 
 const sec = 'padding:clamp(64px,9vw,120px) 0';
 const icon = (k) => I[k];
-const whyIcons = WHY_IC.map((k) => `<sc-if value="{{x.is_${k}}}" hint-placeholder-val="{{false}}">${icon(k)}</sc-if>`).join('');
 const tile = (img, alt, label, href) => `<a class="card" href="${href}" style="position:relative;flex:1;min-height:260px;border-radius:6px;overflow:hidden;background:#161616;color:#fff"><img src="${img}" alt="${alt}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,0.75))"></span><span style="position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:500;color:#fff;min-height:44px">${label}${I.arrow}</span></a>`;
 
 const body = `
@@ -285,7 +289,7 @@ const body = `
 <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
 ${head('{{t.whyEb}}', '{{t.whyH}}', '{{t.whyLead}}', true, false, '{{t.whyH2}}')}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px">
-<sc-for list="{{why}}" as="x" hint-placeholder-count="6"><div class="dcard pad-sm" style="padding:24px;display:flex;flex-direction:column;gap:14px"><span class="ic">${whyIcons}</span><span style="font-weight:600;font-size:16px;color:#000">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#6B6B6B">{{x.p}}</span></div></sc-for>
+<sc-for list="{{why}}" as="x" hint-placeholder-count="6"><div class="dcard" style="padding:0 0 22px;overflow:hidden;display:flex;flex-direction:column;gap:16px"><div style="overflow:hidden;aspect-ratio:16 / 10;background:#EDEDED"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:0 20px;display:flex;flex-direction:column;gap:6px"><span style="font-weight:600;font-size:16px;color:#000">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#6B6B6B">{{x.p}}</span></div></div></sc-for>
 </div>
 </div>
 </section>
