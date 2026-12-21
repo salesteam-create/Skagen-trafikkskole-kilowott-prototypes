@@ -44,7 +44,7 @@ rog = [f for f in load('Fylker-S') if f['properties']['name'] == 'Rogaland'][0]
 out['ov']['rog'] = path(rog['geometry'], P, 0.5, 2)
 out['ov']['pt'] = [round(v, 1) for v in P(5.735, 58.91)]  # midway between Stavanger and Sandnes centres
 # Detail: equirectangular scaled by cos(59) in a 800 wide box
-LON0, LON1, LAT0, LAT1 = 5.40, 6.16, 58.76, 59.06
+LON0, LON1, LAT0, LAT1 = 5.42, 6.02, 58.775, 59.065
 k = math.cos(math.radians(59.0)); DW = 800; ds = DW / ((LON1 - LON0) * k); DH = (LAT1 - LAT0) * ds
 Q = lambda lon, lat: ((lon - LON0) * k * ds, (LAT1 - lat) * ds)
 # Context shapes are clamped to a margin around the view so far-away coastline is not shipped
