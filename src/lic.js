@@ -24,7 +24,7 @@ ${head(eb, h, lead)}
 <span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:clamp(34px,3.4vw,44px);letter-spacing:-0.03em">{{p.price}}</span>
 <span style="font-size:16px;line-height:1.55;color:{{p.sub}}">{{p.note}}</span>
 <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid {{p.bd}};padding-top:16px;flex:1"><sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><span style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.5"><span style="color:#E31119;flex-shrink:0;margin-top:2px">${I.check}</span>{{it}}</span></sc-for></div>
-<a href="Bestill.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;background:{{p.btnBg}};color:{{p.btnFg}}">{{t.book}}</a>
+<a class="tb" href="Bestill.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;background:{{p.btnBg}};color:{{p.btnFg}}">{{t.book}}</a>
 </div></sc-for>
 </div>
 <sc-if value="{{t.priceNote}}" hint-placeholder-val="{{true}}"><p style="margin:0;font-size:14px;color:#6B6B6B;line-height:1.6">{{t.priceNote}}</p></sc-if>
