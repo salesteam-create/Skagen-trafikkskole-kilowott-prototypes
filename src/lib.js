@@ -2,7 +2,7 @@
 const B = (k) => '/_blob/' + ({
   am_hero:'ef44b2bd4e5eb5df40233d36945e24ba', b_gear:'ca47745f4630cd3e8ec9b6241b11f650', b_hero:'215309f5ad3945d56beef665ca72b872',
   be_hero:'ec4300b28cccec110ca3ad83f785c68d', book:'11c27d435621618c0162d790c48a6dc3', f_drive:'a225201b10c18776dd92ca4c1adc8692',
-  f_hero:'1a3cd4c14ffea356f73b4a9c473f964d', gift:'c34e8a2e558c67ad0dbae149aa984d04', h_am:'0630821a8b5e5afe7dc581d873986de4',
+  f_hero:'1a3cd4c14ffea356f73b4a9c473f964d', gift:'c34e8a2e558c67ad0dbae149aa984d04', xmas:'ca241783e63ceee06ed530645ff59e9c', h_am:'0630821a8b5e5afe7dc581d873986de4',
   h_b:'671cd735d607f47cee4369c3526def24', h_be:'c740ade462ca7226eae0fceef01adc22', h_cta:'7d92c3edb964dea639effbc04aba0f55',
   h_hero:'71338fb60947222e40a95102028302c0', h_vid:'4c0a50df3096eaf7a7e2d10e419b9a4a', h_vposter:'1a3b7faa421c4e21f6a3602d1f20bac5', h_mc:'43297dfff2da23f6f05c480da42a4919', h_par:'ebc99b3239e3f2b37e733c546f3fa79f',
   h_sns:'03d084e27b6aca39d30e49241d9e5a13', h_stv:'2a02167efdd5df5804b023bfcd421fbf', h_tg:'0e385cd5554a557b7eb58b2add956296',
