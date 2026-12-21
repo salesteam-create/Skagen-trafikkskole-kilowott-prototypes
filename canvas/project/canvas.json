@@ -102,7 +102,7 @@
    "x": 3040,
    "y": 20164,
    "w": 1440,
-   "h": 3128,
+   "h": 3223,
    "expand": "fill",
    "is_interactive": true
   },
@@ -110,7 +110,7 @@
    "x": 4560,
    "y": 20164,
    "w": 1440,
-   "h": 2397,
+   "h": 2411,
    "expand": "fill",
    "is_interactive": true
   },
@@ -141,7 +141,7 @@
    "x": 470,
    "y": 24689,
    "w": 390,
-   "h": 5241,
+   "h": 5189,
    "is_interactive": true
   },
   "MobilBestill.dc.html": {
