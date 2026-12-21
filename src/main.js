@@ -38,8 +38,8 @@ const no = {
   kursEb: 'Neste kurs', kursH: 'Kommende kurs og datoer', kursAll: 'Se alle datoer',
   kurs: [
     { d: '12', m: 'JAN', h: 'Trafikalt grunnkurs', o: 'Stavanger', p: '1 950 kr', img: B('k_tg'), alt: 'Elever som øver på hjerte-lunge-redning på kurs' },
-    { d: '20', m: 'JAN', h: 'Trafikant i mørket', o: 'Sandnes', p: '2 200 kr', img: B('k_dark'), alt: 'Biler med lys på i trafikk om kvelden' },
-    { d: '02', m: 'FEB', h: 'Nettbasert teorikurs, live på Teams', o: 'Nett, fem kvelder', p: '2 490 kr', img: B('k_teams'), alt: 'Laptop med en undervisningstime på video' },
+    { d: '20', m: 'JAN', h: 'Trafikant i mørket', o: 'Sandnes', p: '2 200 kr', img: B('k_night'), alt: 'Utsikt gjennom frontruta på motorveien i mørket' },
+    { d: '02', m: 'FEB', h: 'Nettbasert teorikurs, live på Teams', o: 'Nett, fem kvelder', p: '2 490 kr', img: B('k_online'), alt: 'Ung elev med hodetelefoner som følger et nettkurs på laptop' },
   ],
   kursNote: 'Meld deg på neste kurs. Nye datoer legges ut hver måned.', signup: 'Meld deg på',
   score: '4,2', revEb: 'Anmeldelser', revH: 'Hva elevene sier', revSum: 'av 5 på Google', revSub: '44 anmeldelser i Stavanger og 4,0 (7) i Sandnes', revAll: 'Les alle på Google',
@@ -95,8 +95,8 @@ const en = {
   kursEb: 'Next courses', kursH: 'Upcoming courses and dates', kursAll: 'See all dates',
   kurs: [
     { d: '12', m: 'JAN', h: 'Basic traffic course', o: 'Stavanger', p: '1,950 kr', img: B('k_tg'), alt: 'Students practising CPR on a course' },
-    { d: '20', m: 'JAN', h: 'Night-time traffic course', o: 'Sandnes', p: '2,200 kr', img: B('k_dark'), alt: 'Cars with headlights on in evening traffic' },
-    { d: '02', m: 'FEB', h: 'Online theory course, live on Teams', o: 'Online, five evenings', p: '2,490 kr', img: B('k_teams'), alt: 'Laptop showing a lesson on a video call' },
+    { d: '20', m: 'JAN', h: 'Night-time traffic course', o: 'Sandnes', p: '2,200 kr', img: B('k_night'), alt: 'View through the windscreen on a motorway after dark' },
+    { d: '02', m: 'FEB', h: 'Online theory course, live on Teams', o: 'Online, five evenings', p: '2,490 kr', img: B('k_online'), alt: 'Young student with headphones following an online course on a laptop' },
   ],
   kursNote: 'Book a place on the next course. New dates are added every month.', signup: 'Sign up',
   score: '4.2', revEb: 'Reviews', revH: 'What students say', revSum: 'out of 5 on Google', revSub: '44 reviews in Stavanger and 4.0 (7) in Sandnes', revAll: 'Read all on Google',
