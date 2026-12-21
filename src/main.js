@@ -230,7 +230,7 @@ const body = `
 </div>
 <div class="wrap" style="margin-top:clamp(36px,5vw,64px)">
 <div>
-<div class="hero-img" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><video src="${B('h_vid')}" poster="${B('h_vposter')}" autoplay muted loop playsinline preload="auto" id="skagenHeroVid" aria-label="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111"></video><button onClick="{{vidToggle}}" aria-label="{{vidLabel}}" class="vbtn" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,0.18);padding:0"><sc-if value="{{vidPaused}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:4px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#E31119"/></svg></sc-if><sc-if value="{{vidPlaying}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="#E31119"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="#E31119"/></svg></sc-if></button></div>
+<div class="hero-img" onMouseMove="{{vidMove}}" onMouseLeave="{{vidLeave}}" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><video src="${B('h_vid')}" poster="${B('h_vposter')}" autoplay muted loop playsinline preload="auto" id="skagenHeroVid" aria-label="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111"></video><button onClick="{{vidToggle}}" aria-label="{{vidLabel}}" class="{{vidCls}}" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);border-radius:50%;border:1px solid rgba(255,255,255,0.55);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><sc-if value="{{vidPaused}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:4px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></sc-if><sc-if value="{{vidPlaying}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/></svg></sc-if></button></div>
 </div>
 </div>
 </section>
@@ -400,6 +400,9 @@ const pr=(t.pr||[]).map(p=>Object.assign({},p,{bd:p.hot?'#E31119':'#EDEDED',bw:p
 ${FAQ_JS}
 const vidPaused=!!s.vp;
 const vidToggle=()=>{const v=document.getElementById('skagenHeroVid');if(!v)return;if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{});this.setState({vp:false});}else{v.pause();this.setState({vp:true});}};
+const vidCls='vbtn'+((vidPaused||s.vh)?' on':'');
+const vidMove=()=>{if(!s.vh)this.setState({vh:true});clearTimeout(this._vt);this._vt=setTimeout(()=>this.setState({vh:false}),2000);};
+const vidLeave=()=>{clearTimeout(this._vt);if(s.vh)this.setState({vh:false});};
 const vidLabel=vidPaused?(lang==='en'?'Play video':'Spill av video'):(lang==='en'?'Pause video':'Pause video');
-const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel};`;
+const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel,vidCls,vidMove,vidLeave};`;
 module.exports = page({ title: 'Skagen Trafikkskole: forside', active: 'home', body, no, en, ex, h: 6900 });

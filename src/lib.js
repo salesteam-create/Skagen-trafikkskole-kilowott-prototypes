@@ -49,7 +49,7 @@ const FONT = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 // Merged visual language: DriveX light cards + two-tone headings, Gozy dark split hero, bar buttons and divider grids. Skagen colours only.
 const CSS = `
 body{margin:0;background:#fff}
-.vbtn{transition:transform .2s ease}.vbtn:hover{transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vbtn{opacity:0;transition:opacity .3s ease,transform .2s ease,background .2s ease}.vbtn.on,.vbtn:focus-visible{opacity:1}.vbtn:hover{opacity:1;background:rgba(255,255,255,0.24)!important;transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:none){.vbtn{opacity:1}}
 a{color:#E31119}a:hover{color:#B80D14}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
 .wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0;background:#fff}
-.vbtn{transition:transform .2s ease}.vbtn:hover{transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vbtn{opacity:0;transition:opacity .3s ease,transform .2s ease,background .2s ease}.vbtn.on,.vbtn:focus-visible{opacity:1}.vbtn:hover{opacity:1;background:rgba(255,255,255,0.24)!important;transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:none){.vbtn{opacity:1}}
 a{color:#E31119}a:hover{color:#B80D14}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
 .wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}
@@ -53,7 +53,7 @@ h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.035em;c
 </div>
 <div class="wrap" style="margin-top:clamp(36px,5vw,64px)">
 <div>
-<div class="hero-img" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><video src="/_blob/249a5fcefbcf4081dd1c9b21eac6d77c" poster="/_blob/70219644345d78e6fe0fe427d0d52522" autoplay muted loop playsinline preload="auto" id="skagenHeroVid" aria-label="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111"></video><button onClick="{{vidToggle}}" aria-label="{{vidLabel}}" class="vbtn" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,0.18);padding:0"><sc-if value="{{vidPaused}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:4px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#E31119"/></svg></sc-if><sc-if value="{{vidPlaying}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="#E31119"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="#E31119"/></svg></sc-if></button></div>
+<div class="hero-img" onMouseMove="{{vidMove}}" onMouseLeave="{{vidLeave}}" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><video src="/_blob/249a5fcefbcf4081dd1c9b21eac6d77c" poster="/_blob/70219644345d78e6fe0fe427d0d52522" autoplay muted loop playsinline preload="auto" id="skagenHeroVid" aria-label="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111"></video><button onClick="{{vidToggle}}" aria-label="{{vidLabel}}" class="{{vidCls}}" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);border-radius:50%;border:1px solid rgba(255,255,255,0.55);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><sc-if value="{{vidPaused}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:4px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></sc-if><sc-if value="{{vidPlaying}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/></svg></sc-if></button></div>
 </div>
 </div>
 </section>
@@ -297,8 +297,11 @@ const pr=(t.pr||[]).map(p=>Object.assign({},p,{bd:p.hot?'#E31119':'#EDEDED',bw:p
 const faq=(t.faq||[]).map((f,i)=>{const o=(s.open===undefined?0:s.open)===i;return Object.assign({},f,{open:o,sign:o?'\u2212':'+',toggle:()=>this.setState({open:o?-1:i})});});
 const vidPaused=!!s.vp;
 const vidToggle=()=>{const v=document.getElementById('skagenHeroVid');if(!v)return;if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{});this.setState({vp:false});}else{v.pause();this.setState({vp:true});}};
+const vidCls='vbtn'+((vidPaused||s.vh)?' on':'');
+const vidMove=()=>{if(!s.vh)this.setState({vh:true});clearTimeout(this._vt);this._vt=setTimeout(()=>this.setState({vh:false}),2000);};
+const vidLeave=()=>{clearTimeout(this._vt);if(s.vh)this.setState({vh:false});};
 const vidLabel=vidPaused?(lang==='en'?'Play video':'Spill av video'):(lang==='en'?'Pause video':'Pause video');
-const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel};
+const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel,vidCls,vidMove,vidLeave};
     return Object.assign({ t, lang, setLang }, ex);
   }
 }
