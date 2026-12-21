@@ -47,7 +47,7 @@ const header = `<!doctype html>
 ${FONT}
 <style>body{margin:0}.lsw button[aria-pressed="false"]:hover{color:#111!important;background:#E6E6E6!important}.lsw button:focus-visible{outline:2px solid #E31119;outline-offset:2px}.nl:hover{color:#E31119!important}.mi:hover .mi-img img{transform:scale(1.04)}.mi-img img{transition:transform .35s ease}.mi-ar{transition:background .2s ease,color .2s ease}.mi:hover .mi-ar{background:#E31119;color:#fff!important}.mi:focus-visible{outline:3px solid #E31119;outline-offset:3px}@media (prefers-reduced-motion: reduce){.mi-img img{transition:none}}</style>
 </helmet>
-<header onMouseLeave="{{licLeave}}" style="font-family:Google Sans Flex,system-ui,sans-serif;background:#fff;position:relative;z-index:30;border-bottom:1px solid #EDEDED;color:#111">
+<header onMouseLeave="{{licLeave}}" style="font-family:Google Sans Flex,system-ui,sans-serif;background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #EDEDED;color:#111">
 <div style="${C};height:80px;display:flex;align-items:center;gap:12px">
 ${logo(15, '9px 12px')}
 <sc-if value="{{wide}}" hint-placeholder-val="{{true}}">

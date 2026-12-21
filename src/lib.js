@@ -97,6 +97,11 @@ h1,h2,h3,h4{font-family:Google Sans Flex,system-ui,sans-serif;letter-spacing:-0.
 // Reveal state lives in data-m / data-mz attributes (never in the templates), so re-renders leave it alone.
 // Only content below the first screen is hidden before it animates, so nothing visible ever flashes.
 const MOTION_CSS = `
+header{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;will-change:transform}
+header[data-hid="1"]{transform:translateY(-100%)}
+header[data-sc="1"]{box-shadow:0 6px 24px rgba(0,0,0,0.06)}
+@media (prefers-reduced-motion:reduce){header{transition:none}}
+
 :root{--me:cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #skm-prog{position:fixed;left:0;top:0;width:100%;height:3px;background:#E31119;transform-origin:0 50%;transform:scaleX(0);z-index:1000;pointer-events:none}
@@ -172,6 +177,21 @@ function motion() {
     var upd = function () { tick = false; var h = d.documentElement.scrollHeight - w.innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, w.scrollY / h)) : 0) + ')'; };
     w.addEventListener('scroll', function () { if (!tick) { tick = true; w.requestAnimationFrame(upd); } }, { passive: true });
     upd();
+  }
+  var hd = d.querySelector('header');
+  if (hd && !hd.__skh) {
+    hd.__skh = true; var ly = w.scrollY, ht = false;
+    var hup = function () {
+      ht = false; var y = Math.max(0, w.scrollY), h = hd.offsetHeight || 80;
+      var open = hd.querySelector('.mega, .mnav');
+      if (open && open.offsetHeight > 0) { hd.setAttribute('data-hid', '0'); ly = y; return; }
+      if (y > ly + 6 && y > h + 40) hd.setAttribute('data-hid', '1');
+      else if (y < ly - 6 || y <= h) hd.setAttribute('data-hid', '0');
+      hd.setAttribute('data-sc', y > 8 ? '1' : '0');
+      if (Math.abs(y - ly) > 6) ly = y;
+    };
+    w.addEventListener('scroll', function () { if (!ht) { ht = true; w.requestAnimationFrame(hup); } }, { passive: true });
+    hup();
   }
   if (rm || !w.IntersectionObserver || w.__skm) return;
   var vh = w.innerHeight || 800;
