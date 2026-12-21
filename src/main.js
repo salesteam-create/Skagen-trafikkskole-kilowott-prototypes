@@ -5,7 +5,7 @@ const no = {
   h1a: 'Trafikkskole i Stavanger og Sandnes', h1b: 'siden 1998',
   lead: 'Vi hjelper deg trygt fram til førerkortet, fra første kjøretime til førerprøven. Manuell eller automat, på norsk eller engelsk.',
   cta1: 'Bestill første kjøretime', cta2: 'Se priser',
-  rating: '4,2 av 5 på Google', ratingSub: '44 anmeldelser, avdeling Stavanger',
+  rating: '4,2 av 5 på Google', ratingSub: '44 anmeldelser',
   altHero: 'Skagen Trafikkskole sin opplæringsbil parkert ved fjorden',
   chip1: 'Manuell og automat', chip2: 'To avdelinger', chip3: 'Undervisning på engelsk',
   stats: [{ n: '1998', l: 'Har lært bort trafikk siden' }, { n: '10 000+', l: 'Elever har tatt klasse B hos oss' }, { n: '23', l: 'Erfarne trafikklærere' }, { n: '2', l: 'Avdelinger, Stavanger og Sandnes' }],
@@ -62,7 +62,7 @@ const en = {
   h1a: 'Driving school in Stavanger and Sandnes', h1b: 'since 1998',
   lead: 'We help you get your licence safely, from your first lesson to the driving test. Manual or automatic, in Norwegian or English.',
   cta1: 'Book your first lesson', cta2: 'See prices',
-  rating: '4.2 out of 5 on Google', ratingSub: '44 reviews, Stavanger office',
+  rating: '4.2 out of 5 on Google', ratingSub: '44 reviews',
   altHero: 'Skagen Trafikkskole training car parked by the fjord',
   chip1: 'Manual and automatic', chip2: 'Two offices', chip3: 'Lessons in English',
   stats: [{ n: '1998', l: 'Teaching traffic since' }, { n: '10,000+', l: 'Class B students trained' }, { n: '23', l: 'Experienced instructors' }, { n: '2', l: 'Offices, Stavanger and Sandnes' }],
@@ -117,7 +117,7 @@ const en = {
 
 
 Object.assign(no, {
-  h1a: 'Trafikkskole i Stavanger og Sandnes,', h1b: 'siden 1998',
+  h1a: 'Ta førerkortet med trygghet i', h1b: 'Stavanger og Sandnes',
   tileA: 'Se alle priser', tileB: 'Møt trafikklærerne',
   stmtEb: 'Hvem vi er',
   stmt: 'Skagen Trafikkskole har lært bort trafikk i Stavanger og Sandnes siden 1998. Erfarne trafikklærere, manuell og automat, og undervisning på norsk eller engelsk.',
@@ -131,7 +131,7 @@ Object.assign(no, {
   ctaEb: 'Kom i gang', parEb2: 'For foreldre', parP2: 'Gratis ledsagerkveld på ca. to timer. Du får L-skilt, ekstra speil og tips til god øvelseskjøring.',
 });
 Object.assign(en, {
-  h1a: 'Driving school in Stavanger and Sandnes,', h1b: 'since 1998',
+  h1a: 'Get your driving licence with confidence in', h1b: 'Stavanger and Sandnes',
   tileA: 'See all prices', tileB: 'Meet the instructors',
   stmtEb: 'Who we are',
   stmt: 'Skagen Trafikkskole has taught traffic in Stavanger and Sandnes since 1998. Experienced instructors, manual and automatic, and lessons in Norwegian or English.',
@@ -221,18 +221,19 @@ const whyIcons = WHY_IC.map((k) => `<sc-if value="{{x.is_${k}}}" hint-placeholde
 const tile = (img, alt, label, href) => `<a class="card" href="${href}" style="position:relative;flex:1;min-height:260px;border-radius:6px;overflow:hidden;background:#161616;color:#fff"><img src="${img}" alt="${alt}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(0,0,0,0.75))"></span><span style="position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:500;color:#fff;min-height:44px">${label}${I.arrow}</span></a>`;
 
 const body = `
-<section class="dk" style="background:#0E0E0E;color:#fff;padding:10px 0">
-<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:10px">
-<div class="hero-l" style="display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:clamp(32px,4vw,56px) clamp(16px,3vw,44px) 0;min-height:min(680px,84vh);box-sizing:border-box">
-${pill('{{t.eyebrow}}', true)}
-<h1 style="font-size:clamp(42px,5.6vw,84px);line-height:0.98;color:#fff;max-width:720px">{{t.h1a}}<br><span style="color:#E31119">{{t.h1b}}</span></h1>
-<p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:520px">{{t.lead}}</p>
-<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${stars(4)}<span style="font-size:14px;color:#fff;font-weight:500">{{t.rating}}</span><span style="font-size:13px;color:#8A8A8A">{{t.ratingSub}}</span></div>
-<div class="bars"><a class="btn btn-red" href="Bestill.dc.html">{{t.cta1}}${I.arrow}</a></div>
+<section style="background:#fff;padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,56px)">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.4vw,28px)">
+<h1 style="font-size:clamp(40px,5.4vw,78px);line-height:1.04;letter-spacing:-0.045em;color:#111;max-width:980px">{{t.h1a}}<br><span style="color:#E31119">{{t.h1b}}</span></h1>
+<p style="margin:0;font-size:clamp(16px,1.35vw,18px);line-height:1.75;color:#6B6B6B;max-width:560px">{{t.lead}}</p>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center">
+<span aria-hidden="true" style="width:48px;height:48px;border-radius:50%;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center;font:500 17px 'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{t.score}}</span>
+<span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">${stars(4)}<span style="font-size:14px;color:#6B6B6B">{{t.rating}} · {{t.ratingSub}}</span></span>
 </div>
-<div class="hero-l" style="display:flex;flex-direction:column;gap:10px;min-height:min(680px,84vh)">
-${tile(B('h_hero'), '{{t.altHero}}', '{{t.tileA}}', 'Priser.dc.html')}
-${tile(B('h_why'), '{{t.altWhy}}', '{{t.tileB}}', 'Om.dc.html')}
+<a class="btn btn-red" href="Bestill.dc.html" style="min-height:52px;padding:0 26px;font-size:16px">{{t.cta1}}${I.arrow}</a>
+</div>
+<div class="wrap" style="margin-top:clamp(36px,5vw,64px)">
+<div style="padding:10px;border-radius:24px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 24px 60px rgba(0,0,0,0.08)">
+<div class="hero-img" style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><img src="${B('h_hero')}" alt="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
 </div>
 </div>
 </section>
