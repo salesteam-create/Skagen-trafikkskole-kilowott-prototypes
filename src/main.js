@@ -255,7 +255,7 @@ const body = `
 
 <section style="${sec}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">${head('{{t.licEb}}', '{{t.licH}}', '{{t.licLead}}', false, false, '{{t.licH2}}')}<a class="btn btn-line" href="Priser.dc.html">{{t.licAll}}${I.arrow}</a></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.licEb}}', '{{t.licH}}', '{{t.licLead}}', false, false, '{{t.licH2}}')}<a class="btn btn-line" href="Priser.dc.html" style="flex:none">{{t.licAll}}${I.arrow}</a></div>
 <div class="lcg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px">
 <sc-for list="{{t.lic}}" as="x" hint-placeholder-count="5"><a class="card lc" href="{{x.href}}" style="background:#F1F1F1;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:22px;color:#111">
 <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
@@ -277,7 +277,7 @@ const body = `
 
 <section style="${sec};padding-bottom:0">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-<div style="display:flex;flex-direction:column;align-items:center;gap:24px">${head('{{t.progEb}}', '{{t.progH}}', '{{t.progLead}}', true, false, '{{t.progH2}}')}<a class="btn btn-red" href="Bestill.dc.html">{{t.progBtn}}${I.arrow}</a></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.progEb}}', '{{t.progH}}', '{{t.progLead}}', false, false, '{{t.progH2}}')}<a class="btn btn-red" href="Bestill.dc.html" style="flex:none">{{t.progBtn}}${I.arrow}</a></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px">
 <div class="dcard" style="padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0"><div style="padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px"><span class="ic">${I.play}</span><span style="font-weight:600;font-size:18px">{{t.thH}}</span><sc-for list="{{t.th}}" as="x" hint-placeholder-count="4"><span style="display:flex;gap:10px;font-size:16px;line-height:1.5;color:#3D3D3D"><span style="color:#E31119;flex-shrink:0;margin-top:2px;display:flex">${I.check}</span>{{x}}</span></sc-for></div><div style="overflow:hidden;aspect-ratio:16 / 8;background:#F6F6F6;margin-top:auto"><img src="${B('h_theory')}" alt="{{t.thAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
 <div class="dcard" style="padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0"><div style="padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px"><span class="ic">${I.car}</span><span style="font-weight:600;font-size:18px">{{t.pcH}}</span><sc-for list="{{t.pc}}" as="x" hint-placeholder-count="4"><span style="display:flex;gap:10px;font-size:16px;line-height:1.5;color:#3D3D3D"><span style="color:#E31119;flex-shrink:0;margin-top:2px;display:flex">${I.check}</span>{{x}}</span></sc-for></div><div style="overflow:hidden;aspect-ratio:16 / 8;background:#F6F6F6;margin-top:auto"><img src="${B('h_prac')}" alt="{{t.pcAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
@@ -287,7 +287,7 @@ const body = `
 
 <section style="${sec}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
-${head('{{t.whyEb}}', '{{t.whyH}}', '{{t.whyLead}}', true, false, '{{t.whyH2}}')}
+${head('{{t.whyEb}}', '{{t.whyH}}', '{{t.whyLead}}', false, false, '{{t.whyH2}}')}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px">
 <sc-for list="{{why}}" as="x" hint-placeholder-count="6"><div class="dcard" style="padding:0 0 22px;overflow:hidden;display:flex;flex-direction:column;gap:16px"><div style="overflow:hidden;aspect-ratio:16 / 10;background:#EDEDED"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:0 20px;display:flex;flex-direction:column;gap:6px"><span style="font-weight:600;font-size:16px;color:#000">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#6B6B6B">{{x.p}}</span></div></div></sc-for>
 </div>
@@ -306,7 +306,7 @@ ${head('{{t.stepsEb}}', '{{t.stepsH}}', '{{t.stepsLead}}', true, true, '{{t.step
 
 <section style="${sec}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', true, false, '{{t.prH2}}')}
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', false, false, '{{t.prH2}}')}<a class="btn btn-line" href="Priser.dc.html" style="flex:none">{{t.allPrices}}${I.arrow}</a></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:stretch">
 <sc-for list="{{pr}}" as="p" hint-placeholder-count="3"><div class="dcard pad-sm" style="position:relative;padding:26px;display:flex;flex-direction:column;gap:14px;border-color:{{p.bd}};border-width:{{p.bw}}">
 <sc-if value="{{p.hot}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:#E31119;color:#fff;font-size:14px;font-weight:600;white-space:nowrap">{{p.badge}}</span></sc-if>
@@ -316,7 +316,6 @@ ${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', true, false, '{{t.prH2}}')}
 <a class="btn btn-red" href="Bestill.dc.html" style="width:100%">{{t.book}}</a>
 </div></sc-for>
 </div>
-<a class="btn btn-line" href="Priser.dc.html" style="align-self:center">{{t.allPrices}}${I.arrow}</a>
 </div>
 </section>
 
@@ -331,7 +330,7 @@ ${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', true, false, '{{t.prH2}}')}
 
 <section style="${sec};padding-top:0">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-${head('{{t.inEb}}', '{{t.inH}}', '{{t.inLead}}', true, false, '{{t.inH2}}')}
+${head('{{t.inEb}}', '{{t.inH}}', '{{t.inLead}}', false, false, '{{t.inH2}}')}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
 <div style="display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;overflow:hidden;background:#EDEDED"><img src="${B('in_k')}" alt="{{t.inAltK}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Kristine Thunestveit</span><span style="font-size:16px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;margin-top:16px">{{t.bookWith}} Kristine</a></div></div></div>
 <div style="display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;overflow:hidden;background:#EDEDED"><img src="${B('in_a')}" alt="{{t.inAltA}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Annette Skagen</span><span style="font-size:16px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;margin-top:16px">{{t.bookWith}} Annette</a></div></div></div>
@@ -342,7 +341,7 @@ ${head('{{t.inEb}}', '{{t.inH}}', '{{t.inLead}}', true, false, '{{t.inH2}}')}
 
 <section style="${sec};background:#F6F6F6">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', true, false, '{{t.flH2}}')}
+${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', false, false, '{{t.flH2}}')}
 <div class="hs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
 <sc-for list="{{t.fl}}" as="x" hint-placeholder-count="3"><div class="dcard" style="padding:0 0 22px;overflow:hidden;display:flex;flex-direction:column;gap:16px"><div style="overflow:hidden;aspect-ratio:4 / 3;background:#EDEDED"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:0 20px;display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:16px">{{x.name}}</span><span style="font-size:14px;line-height:1.55;color:#6B6B6B">{{x.p}}</span></div></div></sc-for>
 </div>
@@ -360,7 +359,7 @@ ${head('{{t.revEb}}', '{{t.revH}}', '', true, false, '{{t.revH2}}')}
 
 <section class="dk" style="${sec};background:#0E0E0E;color:#fff">
 <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">${head('{{t.arEb}}', '{{t.arH}}', '', false, true, '{{t.arH2}}')}<a class="btn btn-ghost" href="Lappen.dc.html">{{t.arAll}}${I.arrow}</a></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.arEb}}', '{{t.arH}}', '', false, true, '{{t.arH2}}')}<a class="btn btn-ghost" href="Lappen.dc.html" style="flex:none">{{t.arAll}}${I.arrow}</a></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:1px;background:#262626;border:1px solid #262626">
 <sc-for list="{{t.ar}}" as="x" hint-placeholder-count="2"><a class="card" href="{{x.href}}" style="background:#0E0E0E;color:#fff;padding:14px;display:flex;flex-direction:row;flex-wrap:wrap;gap:20px;align-items:stretch"><span style="flex:0 0 200px;max-width:100%;border-radius:6px;overflow:hidden;aspect-ratio:4 / 3;background:#161616"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span><span style="flex:1 1 200px;display:flex;flex-direction:column;gap:10px;padding:6px 0"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:22px;line-height:1.2;color:#fff">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#A3A3A3">{{x.p}}</span><span style="margin-top:auto;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px">{{t.readMore}}</span></span></a></sc-for>
 </div>
@@ -376,7 +375,7 @@ ${head('{{t.revEb}}', '{{t.revH}}', '', true, false, '{{t.revH2}}')}
 
 <section style="${sec}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-${head('{{t.locEb}}', '{{t.locH}}', '{{t.locLead}}', true, false, '{{t.locH2}}')}
+${head('{{t.locEb}}', '{{t.locH}}', '{{t.locLead}}', false, false, '{{t.locH2}}')}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px">
 <div class="dcard" style="padding:0 0 24px;overflow:hidden;display:flex;flex-direction:column;gap:20px">
 <div style="overflow:hidden;aspect-ratio:16 / 9;background:#F6F6F6"><img src="${B('h_stv')}" alt="{{t.stvAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
