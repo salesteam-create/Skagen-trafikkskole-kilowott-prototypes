@@ -50,12 +50,12 @@ const no = {
   ],
   parEb: 'For foreldre', parH: 'Skal du være ledsager?', parLead: 'Øvelseskjøring hjemme er det som gjør mest for ungdommen. Vi hjelper deg med å gjøre det trygt og riktig.',
   par: ['Gratis ledsagerkveld, ca. to timer', 'Du får L-skilt og ekstra speil', 'Tips til god øvelseskjøring og kostnader'],
-  parCta: 'Les mer for foreldre', altPar: 'Forelder gir bilnøkkelen videre til ungdommen',
+  parCta: 'Les mer for foreldre', altPar: 'Ledsager som ler sammen med sjåføren i forsetet',
   locEb: 'Avdelinger', locH: 'Velkommen innom', locLead: 'Samme opplæring og nesten like priser på begge kontorene.',
   stvAlt: 'Skagen Trafikkskole sitt kontor i Kannikgata i Stavanger', snsAlt: 'Skagen Trafikkskole sitt kontor på Jærveien i Sandnes',
   offer: '15 % rabatt for nye elever i klasse B', offerSub: 'Gjelder oppstart før 31.12.2026', see: 'Se avdeling', call: 'Ring',
   ctaH: 'Klar for første kjøretime?', ctaP: 'Velg førerkort og avdeling, så finner vi en tid som passer deg.', ctaB1: 'Bestill time', ctaB2: 'Kontakt oss',
-  altCta: 'Hvit opplæringsbil fra Skagen Trafikkskole fotografert lavt fra brosteinen',
+  altCta: 'Ung elev med hendene på rattet i sin første kjøretime',
 };
 const en = {
   eyebrow: 'Stavanger and Sandnes · since 1998',
@@ -107,12 +107,12 @@ const en = {
   ],
   parEb: 'For parents', parH: 'Will you be the supervisor?', parLead: 'Practice driving at home does the most for young drivers. We help you do it safely and correctly.',
   par: ['Free supervisor evening, about two hours', 'You get an L sign and an extra mirror', 'Tips for good practice driving and costs'],
-  parCta: 'Read more for parents', altPar: 'Parent handing the car key to their teenager',
+  parCta: 'Read more for parents', altPar: 'Supervisor laughing with the driver in the front seat',
   locEb: 'Offices', locH: 'Come and see us', locLead: 'The same training and almost the same prices at both offices.',
   stvAlt: 'Skagen Trafikkskole office in Kannikgata, Stavanger', snsAlt: 'Skagen Trafikkskole office on Jærveien, Sandnes',
   offer: '15% off for new class B students', offerSub: 'For students starting before 31.12.2026', see: 'See office', call: 'Call',
   ctaH: 'Ready for your first lesson?', ctaP: 'Choose your licence and office, and we will find a time that suits you.', ctaB1: 'Book a lesson', ctaB2: 'Contact us',
-  altCta: 'White Skagen Trafikkskole training car photographed low from the cobblestones',
+  altCta: 'Young learner with hands on the wheel in a first driving lesson',
 };
 
 
@@ -385,8 +385,8 @@ ${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', false, false, '{{t.flH2}}')}
 
 <section class="dk" style="background:#0E0E0E;padding:10px 0">
 <div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px">
-<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;background:#000"><img src="${B('h_cta')}" alt="{{t.altCta}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5"><div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 20px;max-width:440px"><span class="pill pill-dk" style="align-self:center"><i></i>{{t.ctaEb}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.ctaH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.ctaP}}</p><a class="btn btn-red" href="Bestill.dc.html">{{t.ctaB1}}${I.arrow}</a></div></div>
-<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;background:#000"><img src="${B('h_par')}" alt="{{t.altPar}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0.5"><div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 20px;max-width:440px"><span class="pill pill-dk" style="align-self:center"><i></i>{{t.parEb2}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.parH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.parP2}}</p><a class="btn btn-red" href="Foreldre.dc.html">{{t.parCta}}${I.arrow}</a></div></div>
+<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;background:#000"><img src="${B('h_cta2')}" alt="{{t.altCta}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.55) 38%,rgba(0,0,0,0) 72%)"></span><div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,40px);max-width:480px"><span class="pill pill-dk" style="align-self:flex-start"><i></i>{{t.ctaEb}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.ctaH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.ctaP}}</p><a class="btn btn-red" href="Bestill.dc.html">{{t.ctaB1}}${I.arrow}</a></div></div>
+<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;background:#000"><img src="${B('h_par2')}" alt="{{t.altPar}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 35%"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.55) 38%,rgba(0,0,0,0) 72%)"></span><div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,40px);max-width:480px"><span class="pill pill-dk" style="align-self:flex-start"><i></i>{{t.parEb2}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.parH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.parP2}}</p><a class="btn btn-red" href="Foreldre.dc.html">{{t.parCta}}${I.arrow}</a></div></div>
 </div>
 </section>
 
