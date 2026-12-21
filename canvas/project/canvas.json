@@ -14,7 +14,7 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 13162,
+   "h": 13200,
    "expand": "fill",
    "is_interactive": true
   },
@@ -22,7 +22,7 @@
    "x": 1520,
    "y": 0,
    "w": 1440,
-   "h": 2816,
+   "h": 2819,
    "expand": "fill",
    "is_interactive": true
   },
@@ -30,7 +30,7 @@
    "x": 3040,
    "y": 0,
    "w": 1440,
-   "h": 1649,
+   "h": 1653,
    "expand": "fill",
    "is_interactive": true
   },
@@ -38,129 +38,129 @@
    "x": 4560,
    "y": 0,
    "w": 1440,
-   "h": 3335,
+   "h": 3341,
    "expand": "fill",
    "is_interactive": true
   },
   "Bil.dc.html": {
    "x": 0,
-   "y": 13582,
+   "y": 13620,
    "w": 1440,
-   "h": 4354,
+   "h": 4406,
    "expand": "fill",
    "is_interactive": true
   },
   "Grunnkurs.dc.html": {
    "x": 1520,
-   "y": 13582,
+   "y": 13620,
    "w": 1440,
-   "h": 3049,
+   "h": 3068,
    "expand": "fill",
    "is_interactive": true
   },
   "Mopedbil.dc.html": {
    "x": 3040,
-   "y": 13582,
+   "y": 13620,
    "w": 1440,
-   "h": 2919,
+   "h": 2933,
    "expand": "fill",
    "is_interactive": true
   },
   "Motorsykkel.dc.html": {
    "x": 4560,
-   "y": 13582,
+   "y": 13620,
    "w": 1440,
-   "h": 3067,
+   "h": 3082,
    "expand": "fill",
    "is_interactive": true
   },
   "Henger.dc.html": {
    "x": 6080,
-   "y": 13582,
+   "y": 13620,
    "w": 1440,
-   "h": 2511,
+   "h": 2523,
    "expand": "fill",
    "is_interactive": true
   },
   "Foreldre.dc.html": {
    "x": 0,
-   "y": 18356,
+   "y": 18446,
    "w": 1440,
-   "h": 3771,
+   "h": 3783,
    "expand": "fill",
    "is_interactive": true
   },
   "Lappen.dc.html": {
    "x": 1520,
-   "y": 18356,
+   "y": 18446,
    "w": 1440,
-   "h": 4034,
+   "h": 4059,
    "expand": "fill",
    "is_interactive": true
   },
   "Om.dc.html": {
    "x": 3040,
-   "y": 18356,
+   "y": 18446,
    "w": 1440,
-   "h": 3073,
+   "h": 3082,
    "expand": "fill",
    "is_interactive": true
   },
   "Kontakt.dc.html": {
    "x": 4560,
-   "y": 18356,
+   "y": 18446,
    "w": 1440,
-   "h": 2227,
+   "h": 2231,
    "expand": "fill",
    "is_interactive": true
   },
   "Stavanger.dc.html": {
    "x": 6080,
-   "y": 18356,
+   "y": 18446,
    "w": 1440,
-   "h": 2051,
+   "h": 2053,
    "expand": "fill",
    "is_interactive": true
   },
   "Sandnes.dc.html": {
    "x": 7600,
-   "y": 18356,
+   "y": 18446,
    "w": 1440,
-   "h": 2158,
+   "h": 2160,
    "expand": "fill",
    "is_interactive": true
   },
   "MobilForside.dc.html": {
    "x": 0,
-   "y": 22810,
+   "y": 22925,
    "w": 390,
-   "h": 17812,
+   "h": 17901,
    "is_interactive": true
   },
   "MobilPriser.dc.html": {
    "x": 470,
-   "y": 22810,
+   "y": 22925,
    "w": 390,
-   "h": 4348,
+   "h": 4362,
    "is_interactive": true
   },
   "MobilBestill.dc.html": {
    "x": 940,
-   "y": 22810,
+   "y": 22925,
    "w": 390,
-   "h": 3242,
+   "h": 3249,
    "is_interactive": true
   },
   "Header.dc.html": {
    "x": 1410,
-   "y": 22810,
+   "y": 22925,
    "w": 1440,
    "h": 80,
    "is_interactive": true
   },
   "Footer.dc.html": {
    "x": 2930,
-   "y": 22810,
+   "y": 22925,
    "w": 1440,
    "h": 520,
    "is_interactive": true
@@ -198,21 +198,21 @@
   },
   "r2": {
    "x": 0,
-   "y": 13322,
+   "y": 13360,
    "text": "Førerkort",
    "kind": "title1",
    "maxW": 7520
   },
   "r3": {
    "x": 0,
-   "y": 18096,
+   "y": 18186,
    "text": "Informasjon og avdelinger",
    "kind": "title1",
    "maxW": 9040
   },
   "r4": {
    "x": 0,
-   "y": 22550,
+   "y": 22665,
    "text": "Mobil (390 px) og felles komponenter",
    "kind": "title1",
    "maxW": 4370

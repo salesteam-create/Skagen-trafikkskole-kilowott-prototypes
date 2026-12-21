@@ -2,14 +2,14 @@ const { B, I, head, hero, facts, faqBlock, FAQ_JS, page } = require('./lib');
 
 const sec = 'padding:clamp(56px,8vw,104px) 0';
 const btns = `<a class="btn btn-red" href="Bestill.dc.html">{{t.book}}${I.arrow}</a><a class="btn btn-line" href="Priser.dc.html">{{t.prices}}</a>`;
-const factsHole = `<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:600px"><sc-for list="{{t.facts}}" as="f" hint-placeholder-count="3"><div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6B6B6B">{{f.k}}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:18px;color:#000">{{f.v}}</span></div></sc-for></div>`;
+const factsHole = `<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:600px"><sc-for list="{{t.facts}}" as="f" hint-placeholder-count="3"><div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;color:#6B6B6B">{{f.k}}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:18px;color:#000">{{f.v}}</span></div></sc-for></div>`;
 
 // numbered cards on white
 const cards = (eb, h, lead, list, dark = false) => `<section style="${sec};${dark ? 'background:#0E0E0E;color:#fff' : ''}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
 ${head(eb, h, lead, false, dark)}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));${dark ? 'gap:1px;background:#262626;border:1px solid #262626' : 'gap:14px'}">
-<sc-for list="${list}" as="x" hint-placeholder-count="4"><div class="pad-sm" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;${dark ? 'background:#0E0E0E' : 'background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.04)'}"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:400;font-size:40px;color:#E31119;letter-spacing:-0.03em">{{x.n}}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:21px;color:${dark ? '#fff' : '#000'}">{{x.h}}</span><span style="font-size:15px;line-height:1.6;color:${dark ? '#D0D0D0' : '#616161'}">{{x.p}}</span></div></sc-for>
+<sc-for list="${list}" as="x" hint-placeholder-count="4"><div class="pad-sm" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;${dark ? 'background:#0E0E0E' : 'background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.04)'}"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:400;font-size:40px;color:#E31119;letter-spacing:-0.03em">{{x.n}}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:21px;color:${dark ? '#fff' : '#000'}">{{x.h}}</span><span style="font-size:16px;line-height:1.6;color:${dark ? '#D0D0D0' : '#616161'}">{{x.p}}</span></div></sc-for>
 </div>
 </div>
 </section>`;
@@ -20,10 +20,10 @@ const pricing = (eb, h, lead, bg = '#F6F6F6') => `<section style="${sec};backgro
 ${head(eb, h, lead)}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:stretch">
 <sc-for list="{{t.cards}}" as="p" hint-placeholder-count="3"><div class="pad-sm" style="border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;background:{{p.bg}};color:{{p.fg}};border:1px solid {{p.bd}}">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:20px">{{p.name}}</span><sc-if value="{{p.badge}}" hint-placeholder-val="{{false}}"><span style="padding:6px 12px;border-radius:999px;background:#E31119;color:#fff;font-size:13px;font-weight:700">{{p.badge}}</span></sc-if></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:20px">{{p.name}}</span><sc-if value="{{p.badge}}" hint-placeholder-val="{{false}}"><span style="padding:6px 12px;border-radius:999px;background:#E31119;color:#fff;font-size:14px;font-weight:700">{{p.badge}}</span></sc-if></div>
 <span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:clamp(34px,3.4vw,44px);letter-spacing:-0.03em">{{p.price}}</span>
-<span style="font-size:15px;line-height:1.55;color:{{p.sub}}">{{p.note}}</span>
-<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid {{p.bd}};padding-top:16px;flex:1"><sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><span style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5"><span style="color:#E31119;flex-shrink:0;margin-top:2px">${I.check}</span>{{it}}</span></sc-for></div>
+<span style="font-size:16px;line-height:1.55;color:{{p.sub}}">{{p.note}}</span>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid {{p.bd}};padding-top:16px;flex:1"><sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><span style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.5"><span style="color:#E31119;flex-shrink:0;margin-top:2px">${I.check}</span>{{it}}</span></sc-for></div>
 <a href="Bestill.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;background:{{p.btnBg}};color:{{p.btnFg}}">{{t.book}}</a>
 </div></sc-for>
 </div>
@@ -113,7 +113,7 @@ ${cards('{{t.stEb}}', '{{t.stH}}', '{{t.stLead}}', '{{t.steps}}', true)}
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
 <div style="border-radius:16px;overflow:hidden;aspect-ratio:4 / 3;background:#F6F6F6"><img src="${B('b_gear')}" alt="{{t.gAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div style="display:flex;flex-direction:column;gap:28px">${head('{{t.gEb}}', '{{t.gH}}', '{{t.gLead}}')}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px"><sc-for list="{{t.gear}}" as="g" hint-placeholder-count="2"><div style="border:1px solid #E6E6E6;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:24px">{{g.name}}</span><span style="font-weight:700;color:#E31119">{{g.a}}</span><span style="font-size:15px;color:#000">{{g.b}}</span><span style="font-size:15px;color:#6B6B6B;line-height:1.5">{{g.c}}</span></div></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px"><sc-for list="{{t.gear}}" as="g" hint-placeholder-count="2"><div style="border:1px solid #E6E6E6;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:24px">{{g.name}}</span><span style="font-weight:700;color:#E31119">{{g.a}}</span><span style="font-size:16px;color:#000">{{g.b}}</span><span style="font-size:16px;color:#6B6B6B;line-height:1.5">{{g.c}}</span></div></sc-for></div>
 </div></div></section>
 ${pricing('{{t.cardsEb}}', '{{t.cardsH}}', '{{t.cardsLead}}')}
 ${faqBlock('{{t.faqEb}}', '{{t.faqH}}').replace('background:#F6F6F6', 'background:#fff')}

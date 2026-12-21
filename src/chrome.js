@@ -2,10 +2,9 @@ const { B, I, FONT } = require('./lib');
 
 const C = 'max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box';
 const logo = (size, pad) => `<a href="Main.dc.html" aria-label="Skagen Trafikkskole" style="display:inline-flex;align-items:center;text-decoration:none;background:#E31119;color:#fff;border-radius:10px;padding:${pad};font-family:Google Sans Flex,system-ui,sans-serif;font-size:${size}px;letter-spacing:0.01em;flex-shrink:0;min-height:44px;box-sizing:border-box"><span style="font-weight:500">SKAGEN</span><span style="font-weight:800">TRAFIKKSKOLE</span></a>`;
-const langToggle = `<div role="group" aria-label="{{langLabel}}" style="display:inline-flex;align-items:center;flex-shrink:0;font:600 13px Google Sans Flex,system-ui,sans-serif">
-<button onClick="{{setNo}}" aria-pressed="{{isNo}}" lang="nb" style="min-width:40px;min-height:44px;padding:0 6px;border:0;background:transparent;color:{{noFg}};font:inherit;cursor:pointer;text-decoration:{{noUl}};text-underline-offset:6px;text-decoration-thickness:2px">NO</button>
-<span aria-hidden="true" style="color:#D0D0D0">/</span>
-<button onClick="{{setEn}}" aria-pressed="{{isEn}}" lang="en" style="min-width:40px;min-height:44px;padding:0 6px;border:0;background:transparent;color:{{enFg}};font:inherit;cursor:pointer;text-decoration:{{enUl}};text-underline-offset:6px;text-decoration-thickness:2px">EN</button>
+const langToggle = `<div role="group" aria-label="{{langLabel}}" class="lsw" style="display:inline-flex;align-items:center;gap:2px;flex-shrink:0;height:44px;padding:4px;border-radius:999px;background:#F2F2F2;box-sizing:border-box;font:600 14px Google Sans Flex,system-ui,sans-serif">
+<button onClick="{{setNo}}" aria-pressed="{{isNo}}" lang="nb" style="min-width:44px;height:36px;padding:0 12px;border:0;border-radius:999px;background:{{noBg}};color:{{noFg}};font:inherit;letter-spacing:0.02em;cursor:pointer;transition:background .2s,color .2s">NO</button>
+<button onClick="{{setEn}}" aria-pressed="{{isEn}}" lang="en" style="min-width:44px;height:36px;padding:0 12px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font:inherit;letter-spacing:0.02em;cursor:pointer;transition:background .2s,color .2s">EN</button>
 </div>`;
 
 const LIC = {
@@ -29,8 +28,8 @@ const NAV = {
   en: [['priser', 'Prices', 'Priser.dc.html'], ['kurs', 'Courses', 'Kurs.dc.html'], ['foreldre', 'For parents', 'Foreldre.dc.html'], ['om', 'About us', 'Om.dc.html'], ['kontakt', 'Contact', 'Kontakt.dc.html']],
 };
 const HT = {
-  no: { lic: 'Førerkort', book: 'Bestill time', student: 'Elevside (TABS)', gift: 'Gavekort', road: 'Veien til lappen', langLabel: 'Velg språk', menuOpen: 'Åpne meny', menuClose: 'Lukk meny', licHead: 'Velg førerkort', all: 'Se alle priser', helpH: 'Usikker på hva du trenger?', helpP: 'Ring oss, så hjelper vi deg å velge.', quick: 'Snarveier', more: 'Les mer' },
-  en: { lic: 'Licences', book: 'Book a lesson', student: 'Student login (TABS)', gift: 'Gift card', road: 'Road to your licence', langLabel: 'Choose language', menuOpen: 'Open menu', menuClose: 'Close menu', licHead: 'Choose your licence', all: 'See all prices', helpH: 'Not sure what you need?', helpP: 'Call us and we will help you choose.', quick: 'Shortcuts', more: 'Read more' },
+  no: { lic: 'Førerkort', book: 'Bestill time', student: 'Elevside (TABS)', gift: 'Gavekort', road: 'Veien til lappen', langLabel: 'Velg språk', menuOpen: 'Åpne meny', menuClose: 'Lukk meny', allSub: 'Sammenlign pakker og timer', licHead: 'Velg førerkort', all: 'Se alle priser', helpH: 'Usikker på hva du trenger?', helpP: 'Ring oss, så hjelper vi deg å velge.', quick: 'Snarveier', more: 'Les mer' },
+  en: { lic: 'Licences', book: 'Book a lesson', student: 'Student login (TABS)', gift: 'Gift card', road: 'Road to your licence', langLabel: 'Choose language', menuOpen: 'Open menu', menuClose: 'Close menu', allSub: 'Compare packages and lessons', licHead: 'Choose your licence', all: 'See all prices', helpH: 'Not sure what you need?', helpP: 'Call us and we will help you choose.', quick: 'Shortcuts', more: 'Read more' },
 };
 const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{chevRot}};transition:transform .2s"><path d="m6 9 6 6 6-6"></path></svg>';
 const phoneRow = (city, num, tel) => `<a href="tel:${tel}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;min-height:44px;padding:0 14px;border-radius:10px;background:#1A1A1A;color:#fff;text-decoration:none;font-size:16px"><span style="color:#A3A3A3">${city}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">${I.phone}${num}</span></a>`;
@@ -46,23 +45,23 @@ const header = `<!doctype html>
 <x-dc>
 <helmet>
 ${FONT}
-<style>body{margin:0}.nl:hover{color:#E31119!important}.mi:hover .mi-img img{transform:scale(1.04)}.mi-img img{transition:transform .35s ease}.mi:hover{background:#F6F6F6}@media (prefers-reduced-motion: reduce){.mi-img img{transition:none}}</style>
+<style>body{margin:0}.lsw button[aria-pressed="false"]:hover{color:#111!important;background:#E6E6E6!important}.lsw button:focus-visible{outline:2px solid #E31119;outline-offset:2px}.nl:hover{color:#E31119!important}.mi:hover .mi-img img{transform:scale(1.04)}.mi-img img{transition:transform .35s ease}.mi:hover{color:#E31119!important}.mi-ar{transition:transform .2s ease}.mi:hover .mi-ar{transform:translateX(3px)}@media (prefers-reduced-motion: reduce){.mi-img img{transition:none}}</style>
 </helmet>
-<header style="font-family:Google Sans Flex,system-ui,sans-serif;background:#fff;position:relative;z-index:30;border-bottom:1px solid #EDEDED;color:#111">
-<div style="${C};height:80px;display:flex;align-items:center;gap:20px">
+<header onMouseLeave="{{licLeave}}" style="font-family:Google Sans Flex,system-ui,sans-serif;background:#fff;position:relative;z-index:30;border-bottom:1px solid #EDEDED;color:#111">
+<div style="${C};height:80px;display:flex;align-items:center;gap:12px">
 ${logo(15, '9px 12px')}
 <sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
 <nav aria-label="Hovedmeny" style="display:flex;align-items:center;gap:4px;margin:0 auto">
-<button onClick="{{toggleLic}}" aria-expanded="{{lic}}" aria-haspopup="true" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;white-space:nowrap;background:{{licBg}};color:{{licFg}};font:500 15px Google Sans Flex,system-ui,sans-serif;cursor:pointer">{{licLabel}}${chev}</button>
-<sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a class="nl" href="{{l.href}}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:{{l.color}}">{{l.label}}</a></sc-for>
+<button onClick="{{toggleLic}}" onMouseEnter="{{licEnter}}" aria-expanded="{{lic}}" aria-haspopup="true" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;white-space:nowrap;background:{{licBg}};color:{{licFg}};font:500 15px Google Sans Flex,system-ui,sans-serif;cursor:pointer">{{licLabel}}${chev}</button>
+<sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a class="nl" onMouseEnter="{{licLeave}}" href="{{l.href}}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:{{l.color}}">{{l.label}}</a></sc-for>
 </nav>
 ${langToggle}
 <a href="Bestill.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 20px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px;flex-shrink:0;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{book}}${I.arrow}</a>
 </sc-if>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
-<div style="margin-left:auto;display:flex;align-items:center;gap:6px">
-${langToggle}
-<button onClick="{{toggleMenu}}" aria-expanded="{{menu}}" aria-label="{{menuLabel}}" style="width:48px;height:48px;border-radius:12px;border:1px solid #E6E6E6;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer"><sc-if value="{{menu}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></sc-if><sc-if value="{{menuClosed}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
+<div style="margin-left:auto;display:flex;align-items:center;gap:4px">
+${langToggle.replace(/min-width:44px;height:36px;padding:0 12px/g, 'min-width:38px;height:36px;padding:0 8px')}
+<button onClick="{{toggleMenu}}" aria-expanded="{{menu}}" aria-label="{{menuLabel}}" style="width:44px;height:44px;flex-shrink:0;border-radius:12px;border:1px solid #E6E6E6;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer"><sc-if value="{{menu}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></sc-if><sc-if value="{{menuClosed}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if></button>
 </div>
 </sc-if>
 </div>
@@ -71,11 +70,11 @@ ${langToggle}
 <div style="position:absolute;left:0;right:0;top:80px;background:#fff;border-top:1px solid #EDEDED;border-bottom:1px solid #EDEDED;box-shadow:0 30px 60px rgba(0,0,0,0.10)">
 <div style="${C};padding-top:28px;padding-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch">
 <div style="display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:13px;font-weight:600;color:#6B6B6B;text-transform:uppercase;letter-spacing:0.08em">{{licHead}}</span><a href="Priser.dc.html" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;color:#111;text-decoration:none;font-size:14px;font-weight:500">{{all}}${I.arrow}</a></div>
-<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
-<sc-for list="{{lics}}" as="x" hint-placeholder-count="5"><a class="mi" href="{{x.href}}" style="display:flex;flex-direction:column;gap:10px;padding:8px 8px 14px;border-radius:14px;text-decoration:none;color:#111;border:1px solid #EDEDED">
-<span class="mi-img" style="display:block;border-radius:10px;overflow:hidden;aspect-ratio:4 / 3;background:#F1F1F1"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span>
-<span style="display:flex;flex-direction:column;gap:4px;padding:0 6px"><span style="font-weight:600;font-size:15px;line-height:1.25">{{x.name}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6B6B6B"><span aria-hidden="true" style="width:8px;height:8px;border-radius:2px;background:#E31119"></span>{{x.meta}}</span><span style="font-size:13px;line-height:1.45;color:#6B6B6B;margin-top:2px">{{x.desc}}</span><span style="font-size:13px;font-weight:600;color:#E31119;margin-top:4px">{{x.price}}</span></span>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px;font-weight:600;color:#6B6B6B">{{licHead}}</span><a class="nl" href="Priser.dc.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#111;text-decoration:none;font-size:14px;font-weight:500">{{all}}${I.arrow}</a></div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px">
+<sc-for list="{{lics}}" as="x" hint-placeholder-count="5"><a class="mi" href="{{x.href}}" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#111;border-radius:14px">
+<span class="mi-img" style="display:block;border-radius:14px;overflow:hidden;aspect-ratio:4 / 5;background:#F1F1F1"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+<span style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px"><span style="font-weight:600;font-size:16px;line-height:1.3">{{x.name}}</span><span class="mi-ar" aria-hidden="true" style="display:flex;color:#E31119;flex-shrink:0">${I.arrow}</span></span>
 </a></sc-for>
 </div>
 </div>
@@ -85,7 +84,7 @@ ${langToggle}
 ${phoneRow('Stavanger', '51 56 73 10', '+4751567310')}
 ${phoneRow('Sandnes', '51 66 21 84', '+4751662184')}
 <span style="height:1px;background:#262626;margin:4px 0"></span>
-<span style="font-size:12px;font-weight:600;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.08em">{{quick}}</span>
+<span style="font-size:14px;font-weight:600;color:#8A8A8A;text-transform:uppercase;letter-spacing:0.08em">{{quick}}</span>
 <a href="Lappen.dc.html" style="display:flex;align-items:center;justify-content:space-between;min-height:36px;color:#fff;text-decoration:none;font-size:14px">{{road}}${I.arrow}</a>
 <a href="https://tabselev.no/login" style="display:flex;align-items:center;justify-content:space-between;min-height:36px;color:#fff;text-decoration:none;font-size:14px">{{student}}${I.ext}</a>
 <a href="Om.dc.html" style="display:flex;align-items:center;justify-content:space-between;min-height:36px;color:#fff;text-decoration:none;font-size:14px">{{gift}}${I.arrow}</a>
@@ -96,15 +95,15 @@ ${phoneRow('Sandnes', '51 66 21 84', '+4751662184')}
 
 <sc-if value="{{menu}}" hint-placeholder-val="{{false}}">
 <nav aria-label="Mobilmeny" style="position:absolute;left:0;right:0;top:80px;background:#fff;border-top:1px solid #EDEDED;box-shadow:0 30px 60px rgba(0,0,0,0.12);padding:12px 16px 20px;display:flex;flex-direction:column;gap:4px">
-<span style="font-size:12px;font-weight:600;color:#6B6B6B;text-transform:uppercase;letter-spacing:0.08em;padding:8px 4px">{{licHead}}</span>
-<sc-for list="{{lics}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 4px;border-bottom:1px solid #F0F0F0;text-decoration:none;color:#111"><span style="width:64px;height:48px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#F1F1F1"><img src="{{x.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:600;font-size:16px">{{x.name}}</span><span style="font-size:13px;color:#6B6B6B">{{x.meta}} · <span style="color:#E31119;font-weight:600">{{x.price}}</span></span></span><span style="color:#E31119;display:flex">${I.arrow}</span></a></sc-for>
+<span style="font-size:14px;font-weight:600;color:#6B6B6B;text-transform:uppercase;letter-spacing:0.08em;padding:8px 4px">{{licHead}}</span>
+<sc-for list="{{lics}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 4px;border-bottom:1px solid #F0F0F0;text-decoration:none;color:#111"><span style="width:64px;height:48px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#F1F1F1"><img src="{{x.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:600;font-size:16px">{{x.name}}</span><span style="font-size:14px;color:#6B6B6B">{{x.meta}} · <span style="color:#E31119;font-weight:600">{{x.price}}</span></span></span><span style="color:#E31119;display:flex">${I.arrow}</span></a></sc-for>
 <span style="height:8px"></span>
 <sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a href="{{l.href}}" style="display:flex;align-items:center;min-height:50px;padding:0 4px;border-bottom:1px solid #F0F0F0;text-decoration:none;font-weight:500;font-size:17px;color:{{l.color}}">{{l.label}}</a></sc-for>
 <a href="Lappen.dc.html" style="display:flex;align-items:center;min-height:50px;padding:0 4px;border-bottom:1px solid #F0F0F0;text-decoration:none;font-weight:500;font-size:17px;color:#111">{{road}}</a>
 <a href="https://tabselev.no/login" style="display:flex;align-items:center;gap:8px;min-height:50px;padding:0 4px;text-decoration:none;color:#111;font-weight:500;font-size:17px">{{student}}${I.ext}</a>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">
-<a href="tel:+4751567310" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:12px;color:#6B6B6B">Stavanger</span><span style="font-weight:600;font-size:15px">51 56 73 10</span></a>
-<a href="tel:+4751662184" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:12px;color:#6B6B6B">Sandnes</span><span style="font-weight:600;font-size:15px">51 66 21 84</span></a>
+<a href="tel:+4751567310" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:14px;color:#6B6B6B">Stavanger</span><span style="font-weight:600;font-size:16px">51 56 73 10</span></a>
+<a href="tel:+4751662184" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:14px;color:#6B6B6B">Sandnes</span><span style="font-weight:600;font-size:16px">51 66 21 84</span></a>
 </div>
 <a href="Bestill.dc.html" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px">{{book}}${I.arrow}</a>
 </nav>
@@ -117,6 +116,8 @@ class Component extends DCLogic {
     this._r = () => { const n = window.innerWidth < 1100; if (n !== !!(this.state || {}).narrow) this.setState({ narrow: n }); };
     this._r();
     window.addEventListener('resize', this._r);
+    this._k = (e) => { if (e.key === 'Escape' && (this.state || {}).lic) { clearTimeout(this._lt); this.setState({ lic: false }); } };
+    document.addEventListener('keydown', this._k);
   }
   componentWillUnmount() { if (this._r) window.removeEventListener('resize', this._r); }
   renderVals() {
@@ -134,13 +135,15 @@ class Component extends DCLogic {
       wide: !s.narrow, narrow: !!s.narrow, menu: !!s.menu, menuClosed: !s.menu, lic: !!s.lic && !s.narrow,
       menuLabel: s.menu ? T.menuClose : T.menuOpen,
       isNo: no, isEn: !no,
-      noFg: no ? '#111' : '#9A9A9A', enFg: no ? '#9A9A9A' : '#111',
+      noFg: no ? '#fff' : '#555', enFg: no ? '#555' : '#fff', noBg: no ? '#111' : 'transparent', enBg: no ? 'transparent' : '#111',
       noUl: no ? 'underline #E31119' : 'none', enUl: no ? 'none' : 'underline #E31119',
       licBg: s.lic ? '#F3F3F3' : 'transparent', licFg: licOn ? '#E31119' : '#111',
       chevRot: s.lic ? 'rotate(180deg)' : 'none',
       setNo: () => on('no'), setEn: () => on('en'),
       toggleMenu: () => this.setState({ menu: !s.menu }),
-      toggleLic: () => this.setState({ lic: !s.lic }),
+      toggleLic: () => { if (this._hov && Date.now() - this._hov < 600) return; clearTimeout(this._lt); this.setState({ lic: !(this.state || {}).lic }); },
+      licEnter: () => { if (!(window.matchMedia && window.matchMedia('(hover: hover)').matches)) return; clearTimeout(this._lt); this._lt = setTimeout(() => { if (!(this.state || {}).lic) { this._hov = Date.now(); this.setState({ lic: true }); } }, 80); },
+      licLeave: () => { clearTimeout(this._lt); this._lt = setTimeout(() => { if ((this.state || {}).lic) this.setState({ lic: false }); }, 200); },
       links: NAV.map((n) => ({ key: n[0], label: n[1], href: n[2], color: n[0] === active ? '#E31119' : '#111' })),
       lics: LIC,
     });
@@ -169,7 +172,7 @@ const FT = {
     copy: '© 2026 Skagen Trafikkskole', call: 'Call us', book: 'Book a lesson', office: 'See office',
   },
 };
-const fl = 'display:flex;align-items:center;min-height:40px;color:#E0E0E0;text-decoration:none;font-size:15px';
+const fl = 'display:flex;align-items:center;min-height:40px;color:#E0E0E0;text-decoration:none;font-size:16px';
 const footer = `<!doctype html>
 <html lang="nb">
 <head>
@@ -190,14 +193,14 @@ ${logo(15, '9px 12px')}
 <p style="margin:0;font-size:14px;line-height:1.6;color:#A3A3A3;max-width:280px">{{about}}</p>
 <a href="https://tabselev.no/login" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2E2E2E;color:#fff;text-decoration:none;font-weight:500;font-size:16px;box-sizing:border-box">{{student}}${I.ext}</a>
 </div>
-<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{licH}}</h3><sc-for list="{{lic}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
-<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{infoH}}</h3><sc-for list="{{info}}" as="x" hint-placeholder-count="7"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
-<div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{offH}}</h3>
+<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:16px;font-weight:500;color:#fff">{{licH}}</h3><sc-for list="{{lic}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
+<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:16px;font-weight:500;color:#fff">{{infoH}}</h3><sc-for list="{{info}}" as="x" hint-placeholder-count="7"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:16px;font-weight:500;color:#fff">{{offH}}</h3>
 <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;color:#A3A3A3;line-height:1.5"><a href="Stavanger.dc.html" style="color:#fff;text-decoration:none;min-height:32px;display:flex;align-items:center;gap:8px">${I.pin}Stavanger</a><span>Kannikgata 22, 4008 Stavanger</span><a href="mailto:kontor@skagentrafikkskole.no" style="color:#A3A3A3;text-decoration:none;min-height:32px;display:flex;align-items:center">kontor@skagentrafikkskole.no</a></div>
 <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;color:#A3A3A3;line-height:1.5"><a href="Sandnes.dc.html" style="color:#fff;text-decoration:none;min-height:32px;display:flex;align-items:center;gap:8px">${I.pin}Sandnes</a><span>Jærveien 15, 4319 Sandnes</span><a href="mailto:sandnes@skagentrafikkskole.no" style="color:#A3A3A3;text-decoration:none;min-height:32px;display:flex;align-items:center">sandnes@skagentrafikkskole.no</a></div>
 </div>
 </div>
-<div style="${C};padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A8A8A"><span>{{copy}}</span><span>{{ctaTitle}}</span></div>
+<div style="${C};padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#8A8A8A"><span>{{copy}}</span><span>{{ctaTitle}}</span></div>
 <div style="max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px) 10px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px">
 <a href="tel:+4751567310" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:16px;background:#E31119">{{callStv}}${I.phone}</a>
 <a href="tel:+4751662184" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:16px;background:#1A1A1A">{{callSns}}${I.phone}</a>

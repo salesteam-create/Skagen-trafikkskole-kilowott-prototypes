@@ -73,7 +73,7 @@ h1,h2,h3,h4{font-family:Google Sans Flex,system-ui,sans-serif;letter-spacing:-0.
 .dk .btn-line{background:transparent;border-color:#3A3A3A;color:#fff}.dk .btn-line:hover{border-color:#fff}
 .bars{display:flex;flex-wrap:wrap;gap:8px}
 .bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:44px;padding:0 20px;font-size:16px;box-shadow:none}
-.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Google Sans Flex,system-ui,sans-serif;color:#3D3D3D}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 14px/1.2 Google Sans Flex,system-ui,sans-serif;color:#3D3D3D}
 .pill i{width:6px;height:6px;border-radius:50%;background:#E31119;display:inline-block}
 .pill-dk{border-color:#2B2B2B;background:#161616;color:#CFCFCF}
 .ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -104,7 +104,7 @@ const hero = (img, alt, eb, h1, lead, btns, chips = '') => `<section class="dk" 
 <div class="hero-l" style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(28px,4vw,56px) clamp(16px,3vw,48px) clamp(20px,2vw,28px);min-height:min(620px,80vh);box-sizing:border-box">
 ${pill(eb, true)}
 <h1 style="font-size:clamp(40px,5.2vw,76px);line-height:1.0;color:#fff;max-width:680px">${h1}</h1>
-<p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:540px">${lead}</p>
+<p style="margin:0;font-size:clamp(17px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:540px">${lead}</p>
 ${chips}
 <div class="bars">${btns}</div>
 </div>
@@ -113,7 +113,7 @@ ${chips}
 </section>`;
 
 // Fact chips row
-const facts = (list) => `<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:600px">${list.map(([k, v]) => `<div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6B6B6B">${k}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:19px;color:#000">${v}</span></div>`).join('')}</div>`;
+const facts = (list) => `<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:600px">${list.map(([k, v]) => `<div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;color:#6B6B6B">${k}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:19px;color:#000">${v}</span></div>`).join('')}</div>`;
 
 // FAQ (DriveX split): heading and ask button left, outlined cards with red plus right
 const faqBlock = (eb, h) => `<section style="padding:clamp(56px,8vw,112px) 0;background:#fff">
@@ -123,7 +123,7 @@ const faqBlock = (eb, h) => `<section style="padding:clamp(56px,8vw,112px) 0;bac
 <sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
 <div class="dcard" style="overflow:hidden">
 <button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:0;background:#fff;cursor:pointer;text-align:left;font:500 16px/1.4 Google Sans Flex,system-ui,sans-serif;color:#000"><span>{{f.q}}</span><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:#E31119">{{f.sign}}</span></button>
-<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:0 22px 22px;font-size:15px;line-height:1.65;color:#6B6B6B">{{f.a}}</p></sc-if>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:0 22px 22px;font-size:16px;line-height:1.65;color:#6B6B6B">{{f.a}}</p></sc-if>
 </div>
 </sc-for>
 </div>
