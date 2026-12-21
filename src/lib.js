@@ -49,6 +49,16 @@ const FONT = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 // Merged visual language: DriveX light cards + two-tone headings, Gozy dark split hero, bar buttons and divider grids. Skagen colours only.
 const CSS = `
 body{margin:0;background:#fff}
+@property --p{syntax:'<number>';inherits:true;initial-value:1}
+.vbox{--p:1;--t:clamp(0,calc((var(--p) - 0.45) * 2.6),1);position:relative;width:100%;min-height:clamp(640px,94vh,880px);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;background:#111;clip-path:inset(0 calc((1 - var(--p)) * max(16px,(100vw - 1240px) / 2 + 20px)) round calc((1 - var(--p)) * 20px));transition:--p .22s linear}
+.vbox .vv{transform:translateY(calc((var(--p) - 0.5) * -6%)) scale(calc(1.22 - var(--p) * 0.22));transform-origin:50% 50%;will-change:transform}
+.vsh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.62));opacity:var(--t);pointer-events:none}
+.vtx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;padding-top:clamp(72px,9vw,120px)!important;padding-bottom:clamp(72px,9vw,120px)!important;opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 36px))}
+.vbox[data-j]:not([data-x]) .vtx{pointer-events:none}.vbox[data-j]:not([data-x]) .vtx a{visibility:hidden}
+.vbox .vc{z-index:2}.vbox:not([data-j]) .vc,.vbox[data-x] .vc{visibility:hidden}
+.vk{z-index:2;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:var(--t);transition:background .2s}.vk:hover{background:rgba(255,255,255,0.26)}.vbox[data-j]:not([data-x]) .vk{visibility:hidden}.vk:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dk .vbox .st>div{background:rgba(10,10,10,0.42)!important;border-color:rgba(255,255,255,0.14)!important}.dk .vbox .st span{color:rgba(255,255,255,0.85)!important}.dk .vbox .st span+span{color:#fff!important}.dk .vbox .st span+span+span{color:rgba(255,255,255,0.78)!important}
+@media (prefers-reduced-motion:reduce){.vbox{transition:none}.vbox .vv{transform:none}}
 .vbtn{opacity:0;transition:opacity .3s ease,transform .2s ease,background .2s ease}.vbtn.on,.vbtn:focus-visible{opacity:1}.vbtn:hover{opacity:1;background:rgba(255,255,255,0.24)!important;transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:none){.vbtn{opacity:1}}
 a{color:#E31119}a:hover{color:#B80D14}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
@@ -131,7 +141,7 @@ const ctaBand = (img, alt, h, p, btns) => `<section class="dk" style="background
 </div></div></div>
 </section>`;
 
-function page({ title, active, body, no, en, ex = 'const ex={};', h, w = 1440 }) {
+function page({ title, active, body, no, en, ex = 'const ex={};', h, w = 1440, mount = '' }) {
   return `<!doctype html>
 <html lang="nb">
 <head>
@@ -157,6 +167,7 @@ ${body}
 class Component extends DCLogic {
   componentDidMount() {
     try { const l = window.localStorage.getItem('skagen-lang'); if (l === 'en' || l === 'no') this.setState({ lang: l }); } catch (e) {}
+    ${mount}
   }
   dict() { return ${JSON.stringify({ no, en })}; }
   renderVals() {

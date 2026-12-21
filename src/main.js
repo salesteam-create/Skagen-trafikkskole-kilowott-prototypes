@@ -228,21 +228,22 @@ const body = `
 <div style="display:flex;justify-content:center"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if></div>
 <a class="btn btn-red" href="Bestill.dc.html" style="min-height:52px;padding:0 26px;font-size:16px">{{t.cta1}}${I.arrow}</a>
 </div>
-<div class="wrap" style="margin-top:clamp(36px,5vw,64px)">
-<div>
-<div class="hero-img" onMouseMove="{{vidMove}}" onMouseLeave="{{vidLeave}}" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><video src="${B('h_vid')}" poster="${B('h_vposter')}" autoplay muted loop playsinline preload="auto" id="skagenHeroVid" aria-label="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111"></video><button onClick="{{vidToggle}}" aria-label="{{vidLabel}}" class="{{vidCls}}" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><sc-if value="{{vidPaused}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:4px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></sc-if><sc-if value="{{vidPlaying}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/></svg></sc-if></button></div>
-</div>
-</div>
 </section>
 
-<section class="dk" style="background:#0E0E0E;color:#fff;padding:clamp(72px,10vw,140px) 0 clamp(56px,7vw,96px)">
-<div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px">
-<span class="pill pill-dk" style="align-self:center"><i></i>{{t.stmtEb}}</span>
-<p style="margin:0;font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.03em;font-size:clamp(26px,3.2vw,42px);line-height:1.18;color:#fff;max-width:960px">{{t.stmt}}</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-red" href="Om.dc.html">{{t.stmtB1}}</a><a class="btn btn-ghost" href="Lappen.dc.html">{{t.stmtB2}}</a></div>
-<div class="st" style="margin-top:clamp(24px,4vw,48px);width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#262626;border:1px solid #262626">
-<sc-for list="{{stats}}" as="x" hint-placeholder-count="4"><div style="background:#0E0E0E;padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:10px"><span style="color:#E31119;display:flex"><sc-if value="{{x.a}}" hint-placeholder-val="{{true}}">${I.award}</sc-if><sc-if value="{{x.b}}" hint-placeholder-val="{{false}}">${I.users}</sc-if><sc-if value="{{x.c}}" hint-placeholder-val="{{false}}">${I.car}</sc-if><sc-if value="{{x.d}}" hint-placeholder-val="{{false}}">${I.build}</sc-if></span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-0.04em;color:#fff;line-height:1">{{x.n}}</span><span style="font-size:13px;color:#9A9A9A;line-height:1.4">{{x.l}}</span></div></sc-for>
+<section class="dk" style="background:#fff;padding:0 0 clamp(8px,1vw,12px)">
+<div id="skVBox" class="vbox" onMouseMove="{{vidMove}}" onMouseLeave="{{vidLeave}}">
+<video src="${B('h_vid')}" poster="${B('h_vposter')}" autoplay muted loop playsinline preload="auto" id="skagenHeroVid" aria-label="{{t.altHero}}" class="vv" style="position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;background:#111"></video>
+<div class="vsh" aria-hidden="true"></div>
+<button onClick="{{vidToggle}}" aria-label="{{vidLabel}}" class="{{vidCls}} vc" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,6vw,76px);height:clamp(56px,6vw,76px);border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><sc-if value="{{vidPaused}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:4px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></sc-if><sc-if value="{{vidPlaying}}" hint-placeholder-val="{{true}}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/></svg></sc-if></button>
+<div class="vtx wrap">
+<span class="pill pill-dk" style="align-self:center;background:rgba(0,0,0,0.35)"><i></i>{{t.stmtEb}}</span>
+<p style="margin:0;font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.03em;font-size:clamp(26px,3.2vw,42px);line-height:1.18;color:#fff;max-width:960px;text-shadow:0 2px 24px rgba(0,0,0,0.35)">{{t.stmt}}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-red" href="Om.dc.html">{{t.stmtB1}}</a><a class="btn btn-ghost" href="Lappen.dc.html" style="background:rgba(0,0,0,0.3)">{{t.stmtB2}}</a></div>
+<div class="st" style="margin-top:clamp(16px,3vw,40px);width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.14);border-radius:12px;overflow:hidden">
+<sc-for list="{{stats}}" as="x" hint-placeholder-count="4"><div style="background:rgba(10,10,10,0.42);padding:clamp(18px,2.2vw,28px) 12px;display:flex;flex-direction:column;align-items:center;gap:10px"><span style="color:#E31119;display:flex"><sc-if value="{{x.a}}" hint-placeholder-val="{{true}}">${I.award}</sc-if><sc-if value="{{x.b}}" hint-placeholder-val="{{false}}">${I.users}</sc-if><sc-if value="{{x.c}}" hint-placeholder-val="{{false}}">${I.car}</sc-if><sc-if value="{{x.d}}" hint-placeholder-val="{{false}}">${I.build}</sc-if></span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-0.04em;color:#fff;line-height:1">{{x.n}}</span><span style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4">{{x.l}}</span></div></sc-for>
 </div>
+</div>
+<button onClick="{{vidToggle}}" aria-label="{{vidLabel}}" class="vk" style="position:absolute;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><sc-if value="{{vidPaused}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-left:4px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" fill="#fff"/></svg></sc-if><sc-if value="{{vidPlaying}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="#fff"/></svg></sc-if></button>
 </div>
 </section>
 
@@ -405,4 +406,14 @@ const vidMove=()=>{if(!s.vh)this.setState({vh:true});clearTimeout(this._vt);this
 const vidLeave=()=>{clearTimeout(this._vt);if(s.vh)this.setState({vh:false});};
 const vidLabel=vidPaused?(lang==='en'?'Play video':'Spill av video'):(lang==='en'?'Pause video':'Pause video');
 const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel,vidCls,vidMove,vidLeave};`;
-module.exports = page({ title: 'Skagen Trafikkskole: forside', active: 'home', body, no, en, ex, h: 6900 });
+const mount = `const boot=()=>{const box=document.getElementById('skVBox');if(!box){this._vn=(this._vn||0)+1;if(this._vn<50)setTimeout(boot,100);return;}
+if(this._vbox===box)return;this._vbox=box;
+const rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const set=(p)=>{box.setAttribute('data-j','');p=rm?1:Math.max(0,Math.min(1,p));box.style.setProperty('--p',p.toFixed(3));if(p>0.62)box.setAttribute('data-x','');else box.removeAttribute('data-x');};
+const fromVis=(vb,H)=>set((vb-H*0.25)/(H*0.6));
+const th=[];for(let i=0;i<=100;i++)th.push(i/100);
+if(window.IntersectionObserver){const vio=new IntersectionObserver((es)=>{const e=es[es.length-1];const b=e.boundingClientRect,r=e.intersectionRect;if(!e.isIntersecting){set(b.top>0?0:1);return;}fromVis(r.bottom-b.top,b.height);},{threshold:th});vio.observe(box);this._vio=vio;}
+const sc=document.scrollingElement||document.documentElement;
+if(sc.scrollHeight>window.innerHeight+80){const onS=()=>{const b=box.getBoundingClientRect();fromVis(Math.min(window.innerHeight,b.bottom)-b.top,b.height);};window.addEventListener('scroll',onS,{passive:true});onS();}};
+setTimeout(boot,0);`;
+module.exports = page({ title: 'Skagen Trafikkskole: forside', active: 'home', body, no, en, ex, mount, h: 6900 });

@@ -25,7 +25,7 @@ class Component extends DCLogic {
 </html>
 `;
 module.exports = {
-  'MobilForside.dc.html': wrap('Forside på mobil', 'Main', 18311),
+  'MobilForside.dc.html': wrap('Forside på mobil', 'Main', 18040),
   'MobilPriser.dc.html': wrap('Priser på mobil', 'Priser', 4424),
   'MobilBestill.dc.html': wrap('Bestill på mobil', 'Bestill', 3292),
 };
