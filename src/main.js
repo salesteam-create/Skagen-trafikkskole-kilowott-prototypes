@@ -148,6 +148,7 @@ Object.assign(en, {
 Object.assign(no, {
   progEb: 'Opplæringen', progH: 'Hva lærer du', progH2: 'hos oss?', progLead: 'Opplæringen kombinerer teori og praksis, så du blir en trygg og ansvarlig sjåfør.', progBtn: 'Bestill første kjøretime',
   thH: 'Teori', thAlt: 'Lærer som underviser en klasse med unge elever', th: ['Trafikalt grunnkurs med førstehjelp', 'Trafikant i mørket', 'Gratis teorifilm.no i 24 måneder (klasse B)', 'Nettbasert teorikurs, live på Teams'],
+  thLead: 'Teorien gir deg grunnlaget: trafikkregler, risikoforståelse og førstehjelp, på kurs og i ditt eget tempo.', thBtn: 'Se kurs og datoer', pcLead: 'Med en trafikklærer ved siden av bygger du trygghet bak rattet, fra første kjøretime til førerprøven.', pcBtn: 'Bestill kjøretime',
   pcH: 'Praksis', pcAlt: 'Elev som kjører bil med trafikklæreren i passasjersetet', pc: ['Kjøretimer med trafikklærer, manuell eller automat', 'Sikkerhetskurs på øvingsbane', 'Sikkerhetskurs på veg', 'Trinnvurderinger og førerprøve'],
   prEb: 'Priser', prH: 'Populære', prH2: 'kurs og priser', prLead: 'Faste priser uten bom- eller SMS-gebyr. Se alle priser og regn ut et anslag på prissiden.', book: 'Bestill time', allPrices: 'Se alle priser',
   pr: [
@@ -181,6 +182,7 @@ Object.assign(no, {
 Object.assign(en, {
   progEb: 'The training', progH: 'What you learn', progH2: 'with us', progLead: 'Our training combines theory and practice, so you become a safe and responsible driver.', progBtn: 'Book your first lesson',
   thH: 'Theory', thAlt: 'Teacher giving a class to young students', th: ['Basic traffic course with first aid', 'Night-time traffic course', 'Free teorifilm.no for 24 months (class B)', 'Online theory course, live on Teams'],
+  thLead: 'Theory gives you the foundation: traffic rules, risk awareness and first aid, in class and at your own pace.', thBtn: 'See courses and dates', pcLead: 'With an instructor beside you, you build confidence behind the wheel, from the first lesson to the driving test.', pcBtn: 'Book a driving lesson',
   pcH: 'Practice', pcAlt: 'Student driving with the instructor in the passenger seat', pc: ['Driving lessons with an instructor, manual or automatic', 'Safety course on a training track', 'Road safety course', 'Stage assessments and the driving test'],
   prEb: 'Prices', prH: 'Popular', prH2: 'courses and prices', prLead: 'Fixed prices with no toll or SMS fees. See all prices and work out an estimate on the prices page.', book: 'Book a lesson', allPrices: 'See all prices',
   pr: [
@@ -278,10 +280,63 @@ const body = `
 <section style="${sec};padding-bottom:0">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.progEb}}', '{{t.progH}}', '{{t.progLead}}', false, false, '{{t.progH2}}')}<a class="btn btn-red" href="Bestill.dc.html" style="flex:none">{{t.progBtn}}${I.arrow}</a></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px">
-<div class="dcard" style="padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0"><div style="padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px"><span style="font-weight:600;font-size:18px">{{t.thH}}</span><sc-for list="{{t.th}}" as="x" hint-placeholder-count="4"><span style="display:flex;gap:10px;font-size:16px;line-height:1.5;color:#3D3D3D"><span style="color:#E31119;flex-shrink:0;margin-top:2px;display:flex">${I.check}</span>{{x}}</span></sc-for></div><div style="overflow:hidden;aspect-ratio:16 / 8;background:#F6F6F6;margin-top:auto"><img src="${B('h_theory2')}" alt="{{t.thAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
-<div class="dcard" style="padding:0;overflow:hidden;display:flex;flex-direction:column;gap:0"><div style="padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px"><span style="font-weight:600;font-size:18px">{{t.pcH}}</span><sc-for list="{{t.pc}}" as="x" hint-placeholder-count="4"><span style="display:flex;gap:10px;font-size:16px;line-height:1.5;color:#3D3D3D"><span style="color:#E31119;flex-shrink:0;margin-top:2px;display:flex">${I.check}</span>{{x}}</span></sc-for></div><div style="overflow:hidden;aspect-ratio:16 / 8;background:#F6F6F6;margin-top:auto"><img src="${B('h_prac2')}" alt="{{t.pcAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
 </div>
+<style>
+.tp-stack{margin-top:clamp(40px,5vw,64px)}
+.tp-panel{position:sticky;top:0;height:min(100vh,760px);min-height:560px}
+.tp-in{position:relative;height:100%;overflow:hidden;border-radius:28px 28px 0 0;transform-origin:50% 0;will-change:transform}
+.tp-panel:first-child .tp-in{border-radius:0}
+.tp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100%}
+.tp-flip .tp-img{order:-1}
+.tp-tx{display:flex;align-items:center;justify-content:center;padding:clamp(32px,5vw,72px) clamp(20px,5vw,72px);box-sizing:border-box}
+.tp-txi{display:flex;flex-direction:column;gap:22px;max-width:520px;width:100%}
+.tp-red .tp-tx{background:#E31119;color:#fff}.tp-dark .tp-tx{background:#0E0E0E;color:#fff}
+.tp-num{align-self:flex-start;font:600 14px/1 Google Sans Flex,system-ui,sans-serif;letter-spacing:0.08em;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.16)}
+.tp-h{font-size:clamp(40px,4.6vw,68px);line-height:1;color:#fff}
+.tp-lead{margin:0;font-size:17px;line-height:1.6;max-width:460px}
+.tp-red .tp-lead{color:rgba(255,255,255,0.9)}.tp-dark .tp-lead{color:#A3A3A3}
+.tp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:6px 0 8px}
+.tp-li{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.45}
+.tp-ck{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-2px}
+.tp-ck svg{width:14px;height:14px;stroke-width:3}
+.tp-red .tp-ck{background:#fff;color:#E31119}.tp-dark .tp-ck{background:#E31119;color:#fff}
+.tp-red .btn{background:#0E0E0E;color:#fff;box-shadow:none}.tp-red .btn:hover{background:#000;color:#fff}
+.tp-img{position:relative;overflow:hidden;background:#161616}
+.tp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tp-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+@media (max-width:860px){
+.tp-panel{height:auto;min-height:0}
+.tp-grid{grid-template-columns:1fr;height:auto}
+.tp-flip .tp-img{order:-1}
+.tp-img{order:-1;aspect-ratio:16 / 10}
+.tp-tx{padding:32px 20px 36px}
+.tp-list{grid-template-columns:1fr;gap:12px}
+.tp-in{border-radius:24px 24px 0 0}
+}
+@media (max-height:620px),(max-width:860px) and (max-height:760px){.tp-panel{position:relative}}
+@media (prefers-reduced-motion:reduce){.tp-in{transform:none!important}.tp-dim{display:none}}
+</style>
+<div class="tp-stack">
+<div class="tp-panel tp-red"><div class="tp-in"><div class="tp-grid">
+<div class="tp-tx"><div class="tp-txi">
+<span class="tp-num">01</span>
+<h3 class="tp-h">{{t.thH}}</h3>
+<p class="tp-lead">{{t.thLead}}</p>
+<div class="tp-list"><sc-for list="{{t.th}}" as="x" hint-placeholder-count="4"><span class="tp-li"><span aria-hidden="true" class="tp-ck">${I.check}</span><span>{{x}}</span></span></sc-for></div>
+<a class="btn btn-red" href="Kurs.dc.html" style="align-self:flex-start">{{t.thBtn}}${I.arrow}</a>
+</div></div>
+<div class="tp-img"><img src="${B('h_theory3')}" alt="{{t.thAlt}}"></div>
+</div><span class="tp-dim" aria-hidden="true"></span></div></div>
+<div class="tp-panel tp-dark tp-flip"><div class="tp-in"><div class="tp-grid">
+<div class="tp-tx"><div class="tp-txi">
+<span class="tp-num">02</span>
+<h3 class="tp-h">{{t.pcH}}</h3>
+<p class="tp-lead">{{t.pcLead}}</p>
+<div class="tp-list"><sc-for list="{{t.pc}}" as="x" hint-placeholder-count="4"><span class="tp-li"><span aria-hidden="true" class="tp-ck">${I.check}</span><span>{{x}}</span></span></sc-for></div>
+<a class="btn btn-red" href="Bestill.dc.html" style="align-self:flex-start">{{t.pcBtn}}${I.arrow}</a>
+</div></div>
+<div class="tp-img"><img src="${B('h_prac3')}" alt="{{t.pcAlt}}"></div>
+</div><span class="tp-dim" aria-hidden="true"></span></div></div>
 </div>
 </section>
 
@@ -436,7 +491,7 @@ const revNext=()=>{this._rl=Date.now();this.setState({ri:ri+1});};
 const revHold=()=>{this._rp=true;};const revGo=()=>{this._rp=false;};
 const revPrevL=lang==='en'?'Previous review':'Forrige anmeldelse';const revNextL=lang==='en'?'Next review':'Neste anmeldelse';
 const ex={rev,revPrev,revNext,revHold,revGo,revPrevL,revNextL,why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel,vidCls,vidMove,vidLeave};`;
-const mount = String.raw`if(!this._rt){this._rt=setInterval(()=>{if(this._rp||document.hidden)return;if(this._rl&&Date.now()-this._rl<6500)return;this.setState({ri:((this.state&&this.state.ri)||0)+1});},6000);}
+const mount = String.raw`if(!window.__tp){window.__tp=1;const rmT=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);if(!rmT){let tk=false;const tp=()=>{tk=false;const ps=[...document.querySelectorAll('.tp-panel')];const vh=window.innerHeight;ps.forEach((p,i)=>{const n=ps[i+1];const inr=p.querySelector('.tp-in'),dm=p.querySelector('.tp-dim');if(!inr)return;let k=0;if(n&&getComputedStyle(p).position==='sticky'){const r=n.getBoundingClientRect();k=Math.min(1,Math.max(0,1-r.top/vh));}inr.style.transform=k?'scale('+(1-0.06*k).toFixed(4)+')':'';inr.style.borderRadius=k?(28*Math.min(1,k*3)).toFixed(1)+'px':'';if(dm)dm.style.opacity=(0.55*k).toFixed(3);});};window.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(tp);}},{passive:true});window.addEventListener('resize',tp);tp();}}if(!this._rt){this._rt=setInterval(()=>{if(this._rp||document.hidden)return;if(this._rl&&Date.now()-this._rl<6500)return;this.setState({ri:((this.state&&this.state.ri)||0)+1});},6000);}
 const boot=()=>{const box=document.getElementById('skVBox');if(!box){this._vn=(this._vn||0)+1;if(this._vn<50)setTimeout(boot,100);return;}
 if(this._vbox===box)return;this._vbox=box;
 const rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
