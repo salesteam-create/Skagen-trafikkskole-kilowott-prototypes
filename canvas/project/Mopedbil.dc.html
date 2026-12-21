@@ -51,6 +51,70 @@ h1,h2,h3,h4{font-family:Google Sans Flex,system-ui,sans-serif;letter-spacing:-0.
 @media (max-width:640px){.lic{flex-direction:row!important;align-items:center;padding:8px!important;gap:14px!important}.lic .th{width:96px;flex-shrink:0;aspect-ratio:1 / 1!important}
 .hs{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hs>*{scroll-snap-align:start}
 .st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}.lc{padding:16px!important}}
+
+:root{--me:cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#skm-prog{position:fixed;left:0;top:0;width:100%;height:3px;background:#E31119;transform-origin:0 50%;transform:scaleX(0);z-index:1000;pointer-events:none}
+[data-m="0"]{opacity:0;translate:0 28px}
+[data-m="1"]{opacity:1;translate:0 0;transition:opacity .9s var(--me),translate 1.1s var(--me),filter 1s var(--me)}
+h2[data-m="0"],h3[data-m="0"]{filter:blur(8px)}
+[data-m="1"][data-md="1"]{transition-delay:.08s}[data-m="1"][data-md="2"]{transition-delay:.16s}[data-m="1"][data-md="3"]{transition-delay:.24s}[data-m="1"][data-md="4"]{transition-delay:.32s}[data-m="1"][data-md="5"]{transition-delay:.4s}[data-m="1"][data-md="6"]{transition-delay:.48s}
+img[data-mz="0"]{scale:1.14}
+img[data-mz="1"]{scale:1;transition:scale 1.8s var(--me)}
+@keyframes mUp{from{opacity:0;translate:0 26px}}
+@keyframes mUpBlur{from{opacity:0;translate:0 30px;filter:blur(10px)}}
+@keyframes mFade{from{opacity:0;translate:0 -6px}}
+@keyframes mDrop{from{opacity:0;transform:translateY(-10px)}}
+@keyframes mClip{from{clip-path:inset(0 0 100% 0 round 6px)}to{clip-path:inset(0 0 0 0 round 6px)}}
+@keyframes mZoom{from{scale:1.18}}
+@keyframes mPing{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(3.2);opacity:0}}
+@keyframes mRing{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.hero-l>*{animation:mUp .9s var(--me) both}
+.hero-l>h1{animation-name:mUpBlur;animation-duration:1.1s}
+.hero-l>:nth-child(2){animation-delay:.08s}.hero-l>:nth-child(3){animation-delay:.18s}.hero-l>:nth-child(4){animation-delay:.28s}.hero-l>:nth-child(5){animation-delay:.36s}.hero-l>:nth-child(6){animation-delay:.44s}
+.hero-img{animation:mClip 1.3s var(--me) .1s both}.hero-img img{animation:mZoom 2s var(--me) .1s both}
+.vtop>*{animation:mUp 1s var(--me) both}.vtop>:nth-child(2){animation-delay:.1s}.vtop>:nth-child(3){animation-delay:.2s}.vtop>:nth-child(4){animation-delay:.3s}
+.vtop h1{animation-name:mUpBlur;animation-duration:1.2s}
+.pill i{position:relative}
+.pill i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#E31119;animation:mPing 2.6s var(--me) infinite}
+.btn,.hbk{transition:background-color .3s var(--me),color .3s var(--me),box-shadow .4s var(--me),transform .4s var(--me)}
+.btn svg,.tb svg{transition:transform .4s var(--me)}
+.btn-red,.hbk{position:relative;overflow:hidden;isolation:isolate}
+.btn-red::after,.hbk::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,0.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--me);pointer-events:none}
+header nav .nl{position:relative}
+header nav .nl::after{content:'';position:absolute;left:14px;right:14px;bottom:9px;height:2px;border-radius:2px;background:#E31119;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s var(--me)}
+a.card,a.dcard,.lc{transition:transform .5s var(--me),box-shadow .5s var(--me),background-color .3s ease}
+.card img,.mi-img img{transition:transform .9s var(--me)!important}
+footer h3~a{transition:color .3s var(--me),translate .4s var(--me)}
+.rvg .rnav{transition:background .2s ease,transform .35s var(--me)}
+.mega{animation:mDrop .45s var(--me) both}
+.mega .mi{animation:mUp .6s var(--me) both}.mega .mi:nth-child(2){animation-delay:.05s}.mega .mi:nth-child(3){animation-delay:.1s}.mega .mi:nth-child(4){animation-delay:.15s}.mega .mi:nth-child(5){animation-delay:.2s}
+.mnav{animation:mDrop .4s var(--me) both}.mnav>*{animation:mUp .5s var(--me) both}
+.mnav>:nth-child(2){animation-delay:.03s}.mnav>:nth-child(3){animation-delay:.06s}.mnav>:nth-child(4){animation-delay:.09s}.mnav>:nth-child(5){animation-delay:.12s}.mnav>:nth-child(6){animation-delay:.15s}.mnav>:nth-child(n+7){animation-delay:.18s}
+.dcard>button+p{animation:mFade .45s var(--me) both}
+.dcard>button>span:last-child{transition:transform .4s var(--me)}.dcard>button[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
+@media (hover:hover){
+.btn:hover,.hbk:hover{transform:translateY(-2px)}
+.btn:active,.hbk:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.btn:hover svg,a.tb:hover>svg:last-child{transform:translateX(3px)}
+.btn-red:hover,.hbk:hover{box-shadow:0 12px 26px rgba(227,17,25,0.34)!important}
+.btn-red:hover::after,.hbk:hover::after{transform:translateX(120%)}
+a[href^="tel"]:hover svg{animation:mRing .6s ease;transform:none!important}
+header nav .nl:hover::after{transform:scaleX(1);transform-origin:0 50%}
+a.card:hover,a.dcard:hover{transform:translateY(-4px)}
+a.dcard:hover{box-shadow:0 2px 4px rgba(0,0,0,0.04),0 24px 48px rgba(0,0,0,0.10)}
+.card:hover img{transform:scale(1.05)}
+.mi:hover .mi-img img{transform:scale(1.06)}
+footer h3~a:hover{color:#fff!important;translate:4px 0}
+.rvg .rnav:hover{transform:scale(1.08)}.rvg .rnav:active{transform:scale(.94)}
+}
+@media (prefers-reduced-motion:reduce){
+[data-m],[data-mz]{opacity:1!important;translate:none!important;scale:none!important;filter:none!important;transition:none!important}
+.hero-l>*,.hero-img,.hero-img img,.vtop>*,.mega,.mega .mi,.mnav,.mnav>*,.pill i::after,.dcard>button+p,a[href^="tel"] svg{animation:none!important}
+.btn,.hbk,.btn svg,.tb svg,a.card,a.dcard,.lc,.card img,.mi-img img,footer h3~a{transition:none!important}
+.btn:hover,.hbk:hover,a.card:hover,a.dcard:hover,.btn:hover svg,a.tb:hover>svg:last-child{transform:none!important}
+.btn-red::after,.hbk::after,#skm-prog{display:none}
+}
 </style>
 </helmet>
 <div style="font-family:Google Sans Flex,system-ui,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
@@ -111,6 +175,71 @@ h1,h2,h3,h4{font-family:Google Sans Flex,system-ui,sans-serif;letter-spacing:-0.
 class Component extends DCLogic {
   componentDidMount() {
     try { const l = window.localStorage.getItem('skagen-lang'); if (l === 'en' || l === 'no') this.setState({ lang: l }); } catch (e) {}
+    try { (function motion() {
+  var w = window, d = document;
+  if (!d.body) return;
+  var rm = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!rm && !d.getElementById('skm-prog')) {
+    var bar = d.createElement('div'); bar.id = 'skm-prog'; bar.setAttribute('aria-hidden', 'true'); d.body.appendChild(bar);
+    var tick = false;
+    var upd = function () { tick = false; var h = d.documentElement.scrollHeight - w.innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, w.scrollY / h)) : 0) + ')'; };
+    w.addEventListener('scroll', function () { if (!tick) { tick = true; w.requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+  if (rm || !w.IntersectionObserver || w.__skm) return;
+  var vh = w.innerHeight || 800;
+  var done = function (el, attr, ms) { setTimeout(function () { el.removeAttribute(attr); el.removeAttribute('data-md'); }, ms); };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el);
+      if (el.hasAttribute('data-mz')) { el.setAttribute('data-mz', '1'); done(el, 'data-mz', 2000); return; }
+      el.setAttribute('data-m', '1'); done(el, 'data-m', 1300 + (+(el.getAttribute('data-md') || 0)) * 80);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  var fixedUp = function (el) { for (var n = el; n && n !== d.body; n = n.parentElement) { var ps = getComputedStyle(n).position; if (ps === 'fixed' || ps === 'sticky') return true; } return false; };
+  var below = function (el) { var r = el.getBoundingClientRect(); return r.height > 0 && r.width > 0 && r.top > vh * 0.9; };
+  var ok = function (el) {
+    if (!el || el.nodeType !== 1 || el.hasAttribute('data-m')) return false;
+    if (/^(STYLE|SCRIPT|BR)$/.test(el.tagName)) return false;
+    var p = el.parentElement;
+    if (p && p.closest('[data-m],.vbox,.rvg,header')) return false;
+    if (el.querySelector('[data-m]')) return false;
+    return below(el) && !fixedUp(el);
+  };
+  var arm = function (el, i) { if (!ok(el)) return; el.setAttribute('data-m', '0'); if (i) el.setAttribute('data-md', String(Math.min(i, 6))); io.observe(el); };
+  var all = function (sel) { return Array.prototype.slice.call(d.querySelectorAll(sel)); };
+  var scan = function () {
+    vh = w.innerHeight || vh;
+    // 1. Section headings: pill, heading, lead and button stagger in
+    all('main h2').forEach(function (h) { var c = h.parentElement; if (!c || c.tagName === 'SECTION') { arm(h, 0); return; } Array.prototype.forEach.call(c.children, function (k, i) { arm(k, i); }); });
+    // 2. Grids of items, innermost first, staggered by column
+    all('main *, footer *').filter(function (g) { return g.children.length > 1 && getComputedStyle(g).display === 'grid'; }).reverse().forEach(function (g) {
+      var host = g.closest('section,footer'); if (host && g.getBoundingClientRect().width < host.getBoundingClientRect().width * 0.6) return;
+      var cols = (getComputedStyle(g).gridTemplateColumns || '').split(' ').filter(Boolean).length || 1;
+      Array.prototype.forEach.call(g.children, function (k, i) { if (k.querySelector('h2')) return; arm(k, (i % Math.max(cols, 1)) + Math.floor(i / Math.max(cols, 1)) % 2); });
+    });
+    // 3. Remaining top-level blocks and the review slider as a whole
+    all('main .rvg, main section .wrap>*, main section .wide>*').forEach(function (b) { arm(b, 0); });
+    // 4. Large photos settle from a slight zoom
+    all('main img').forEach(function (im) {
+      if (im.hasAttribute('data-mz') || im.closest('.vbox,.hero-img')) return;
+      var p = im.parentElement; if (!p || getComputedStyle(p).overflow !== 'hidden') return;
+      if (im.getBoundingClientRect().width < 240 || !below(im)) return;
+      im.setAttribute('data-mz', '0'); io.observe(im);
+    });
+  };
+  // At the very bottom of the page, show whatever is on screen (the last row can never pass the reveal line)
+  var endCheck = function () {
+    if (w.scrollY + w.innerHeight < d.documentElement.scrollHeight - 4) return;
+    all('[data-m="0"],[data-mz="0"]').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < w.innerHeight && r.bottom > 0) { io.unobserve(el); if (el.hasAttribute('data-mz')) { el.setAttribute('data-mz', '1'); done(el, 'data-mz', 2000); } else { el.setAttribute('data-m', '1'); done(el, 'data-m', 1300 + (+(el.getAttribute('data-md') || 0)) * 80); } } });
+  };
+  w.addEventListener('scroll', endCheck, { passive: true });
+  w.__skm = { scan: scan };
+  scan();
+  w.requestAnimationFrame(scan);
+  setTimeout(scan, 400);
+})(); } catch (e) {}
     
   }
   dict() { return {"no":{"book":"Bestill time","prices":"Se alle priser","ask":"Spør oss","ctaH":"Usikker på hva du trenger?","ctaP":"Ring eller send oss en melding, så hjelper vi deg å legge en plan.","eb":"Klasse AM147 · mopedbil","h1":"Mopedbil fra 16 år","lead":"Med førerkort klasse AM147 kan du kjøre mopedbil fra du fyller 16. Vi har en samlet pakke for opplæringen.","alt":"Hvit opplæringsbil fra Skagen Trafikkskole parkert ved et hus","facts":[{"k":"Alder","v":"Fra 16 år"},{"k":"Pakke","v":"14 200 kr"},{"k":"Krav","v":"Trafikalt grunnkurs"}],"cardsEb":"Pris","cardsH":"AM147-pakken","cardsLead":"Én pris for opplæringen, så du vet hva det koster før du starter.","cards":[{"badge":"Fast pris","bg":"#000","fg":"#fff","bd":"#2E2E2E","sub":"#D0D0D0","btnBg":"#E31119","btnFg":"#fff","name":"AM147-pakke","price":"14 200 kr","note":"Samlet pakke for førerkort på mopedbil.","items":["[Bekreft hva pakken inneholder]","[Antall kjøretimer i pakken]","[Er førerprøven inkludert?]"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Trafikalt grunnkurs","price":"1 950 kr","note":"Må være fullført før opplæringen. Kan tas fra 15 år.","items":["Inkludert førstehjelp og mørkekjøring som egne deler","Se datoer under kurs"]}],"priceNote":"Samme pris i Stavanger og Sandnes.","stEb":"Veien til AM147","stH":"Tre steg","stLead":"","steps":[{"n":"01","h":"Trafikalt grunnkurs","p":"Fra du er 15. Må være fullført før du starter opplæringen."},{"n":"02","h":"Opplæring","p":"Praktisk kjøring med trafikklærer, samlet i AM147-pakken."},{"n":"03","h":"Førerprøve","p":"Teoriprøve og praktisk prøve hos Statens vegvesen når du er 16."}]},"en":{"book":"Book a lesson","prices":"See all prices","ask":"Ask us","ctaH":"Not sure what you need?","ctaP":"Call or send us a message and we will help you make a plan.","eb":"Class AM147 · moped car","h1":"Moped car from age 16","lead":"With a class AM147 licence you can drive a moped car from the day you turn 16. We offer one package for the training.","alt":"White Skagen Trafikkskole training car parked by a house","facts":[{"k":"Age","v":"From 16"},{"k":"Package","v":"14,200 kr"},{"k":"Requires","v":"Basic traffic course"}],"cardsEb":"Price","cardsH":"The AM147 package","cardsLead":"One price for the training, so you know the cost before you start.","cards":[{"badge":"Fixed price","bg":"#000","fg":"#fff","bd":"#2E2E2E","sub":"#D0D0D0","btnBg":"#E31119","btnFg":"#fff","name":"AM147 package","price":"14,200 kr","note":"One package for a moped car licence.","items":["[Confirm what the package includes]","[Number of lessons in the package]","[Is the driving test included?]"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Basic traffic course","price":"1,950 kr","note":"Must be finished before training. Can be taken from 15.","items":["First aid and night-time traffic as separate parts","See dates under courses"]}],"priceNote":"Same price in Stavanger and Sandnes.","stEb":"The road to AM147","stH":"Three steps","stLead":"","steps":[{"n":"01","h":"Basic traffic course","p":"From age 15. Must be done before you start training."},{"n":"02","h":"Training","p":"Practical driving with an instructor, all in the AM147 package."},{"n":"03","h":"Driving test","p":"Theory test and practical test with the Norwegian Public Roads Administration at 16."}]}}; }

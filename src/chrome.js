@@ -56,7 +56,7 @@ ${logo(15, '9px 12px')}
 <sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a class="tb nl" onMouseEnter="{{licLeave}}" href="{{l.href}}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:{{l.color}}">{{l.label}}</a></sc-for>
 </nav>
 ${langToggle}
-<a class="tb" href="Bestill.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 20px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px;flex-shrink:0;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{book}}${I.arrow}</a>
+<a class="tb hbk" href="Bestill.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 20px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px;flex-shrink:0;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{book}}${I.arrow}</a>
 </sc-if>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
 <div style="margin-left:auto;display:flex;align-items:center;gap:4px">
@@ -67,7 +67,7 @@ ${langToggle.replace(/min-width:44px;height:36px;padding:0 12px/g, 'min-width:38
 </div>
 
 <sc-if value="{{lic}}" hint-placeholder-val="{{false}}">
-<div style="position:absolute;left:0;right:0;top:80px;background:#fff;border-top:1px solid #EDEDED;border-bottom:1px solid #EDEDED;box-shadow:0 30px 60px rgba(0,0,0,0.10)">
+<div class="mega" style="position:absolute;left:0;right:0;top:80px;background:#fff;border-top:1px solid #EDEDED;border-bottom:1px solid #EDEDED;box-shadow:0 30px 60px rgba(0,0,0,0.10)">
 <div style="${C};padding-top:28px;padding-bottom:28px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch">
 <div style="display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:14px;font-weight:600;color:#6B6B6B">{{licHead}}</span><a class="tb nl" href="Priser.dc.html" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#111;text-decoration:none;font-size:14px;font-weight:500">{{all}}${I.arrow}</a></div>
@@ -100,7 +100,7 @@ ${phoneRow('Sandnes', '51 66 21 84', '+4751662184')}
 </sc-if>
 
 <sc-if value="{{menu}}" hint-placeholder-val="{{false}}">
-<nav aria-label="Mobilmeny" style="position:absolute;left:0;right:0;top:80px;background:#fff;border-top:1px solid #EDEDED;box-shadow:0 30px 60px rgba(0,0,0,0.12);padding:12px 16px 20px;display:flex;flex-direction:column;gap:4px">
+<nav class="mnav" aria-label="Mobilmeny" style="position:absolute;left:0;right:0;top:80px;background:#fff;border-top:1px solid #EDEDED;box-shadow:0 30px 60px rgba(0,0,0,0.12);padding:12px 16px 20px;display:flex;flex-direction:column;gap:4px">
 <span style="font-size:14px;font-weight:600;color:#6B6B6B;text-transform:uppercase;letter-spacing:0.08em;padding:8px 4px">{{licHead}}</span>
 <sc-for list="{{lics}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 4px;border-bottom:1px solid #F0F0F0;text-decoration:none;color:#111"><span style="width:64px;height:48px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#F1F1F1"><img src="{{x.img}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:600;font-size:16px">{{x.name}}</span><span style="font-size:14px;color:#6B6B6B">{{x.meta}} · <span style="color:#E31119;font-weight:600">{{x.price}}</span></span></span><span style="color:#E31119;display:flex">${I.arrow}</span></a></sc-for>
 <span style="height:8px"></span>
