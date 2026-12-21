@@ -394,15 +394,6 @@ ${head('{{t.inEb}}', '{{t.inH}}', '{{t.inLead}}', false, false, '{{t.inH2}}')}
 </div>
 </section>
 
-<section style="${sec};background:#F6F6F6">
-<div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', false, false, '{{t.flH2}}')}
-<div class="hs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
-<sc-for list="{{t.fl}}" as="x" hint-placeholder-count="3"><div class="dcard" style="padding:0 0 22px;overflow:hidden;display:flex;flex-direction:column;gap:16px"><div style="overflow:hidden;aspect-ratio:4 / 3;background:#EDEDED"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:0 20px;display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:16px">{{x.name}}</span><span style="font-size:14px;line-height:1.55;color:#6B6B6B">{{x.p}}</span></div></div></sc-for>
-</div>
-</div>
-</section>
-
 <section class="dk" style="${sec};background:#0E0E0E;color:#fff" onMouseEnter="{{revHold}}" onMouseLeave="{{revGo}}" onFocusIn="{{revHold}}" onFocusOut="{{revGo}}">
 <style>.rvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
 .rs{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
@@ -429,19 +420,21 @@ ${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', false, false, '{{t.flH2}}')}
 </div>
 </section>
 
-<section class="dk" style="${sec};background:#0E0E0E;color:#fff;border-top:1px solid #222">
+<section style="${sec}">
+<div class="wrap" style="display:flex;flex-direction:column;gap:44px">
+${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', false, false, '{{t.flH2}}')}
+<div class="hs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<sc-for list="{{t.fl}}" as="x" hint-placeholder-count="3"><div class="dcard" style="padding:0 0 22px;overflow:hidden;display:flex;flex-direction:column;gap:16px"><div style="overflow:hidden;aspect-ratio:4 / 3;background:#EDEDED"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:0 20px;display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:16px">{{x.name}}</span><span style="font-size:14px;line-height:1.55;color:#6B6B6B">{{x.p}}</span></div></div></sc-for>
+</div>
+</div>
+</section>
+
+<section class="dk" style="${sec};background:#0E0E0E;color:#fff">
 <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.arEb}}', '{{t.arH}}', '', false, true, '{{t.arH2}}')}<a class="btn btn-ghost" href="Lappen.dc.html" style="flex:none">{{t.arAll}}${I.arrow}</a></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:1px;background:#262626;border:1px solid #262626">
 <sc-for list="{{t.ar}}" as="x" hint-placeholder-count="2"><a class="card" href="{{x.href}}" style="background:#0E0E0E;color:#fff;padding:14px;display:flex;flex-direction:row;flex-wrap:wrap;gap:20px;align-items:stretch"><span style="flex:0 0 200px;max-width:100%;border-radius:6px;overflow:hidden;aspect-ratio:4 / 3;background:#161616"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span><span style="flex:1 1 200px;display:flex;flex-direction:column;gap:10px;padding:6px 0"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:22px;line-height:1.2;color:#fff">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#A3A3A3">{{x.p}}</span><span style="margin-top:auto;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px">{{t.readMore}}</span></span></a></sc-for>
 </div>
-</div>
-</section>
-
-<section class="dk" style="background:#0E0E0E;padding:10px 0">
-<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px">
-<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;background:#000"><img src="${B('h_cta2')}" alt="{{t.altCta}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.55) 38%,rgba(0,0,0,0) 72%)"></span><div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,40px);max-width:480px"><span class="pill pill-dk" style="align-self:flex-start"><i></i>{{t.ctaEb}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.ctaH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.ctaP}}</p><a class="btn btn-red" href="Bestill.dc.html">{{t.ctaB1}}${I.arrow}</a></div></div>
-<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;background:#000"><img src="${B('h_par2')}" alt="{{t.altPar}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 35%"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.55) 38%,rgba(0,0,0,0) 72%)"></span><div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,40px);max-width:480px"><span class="pill pill-dk" style="align-self:flex-start"><i></i>{{t.parEb2}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.parH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.parP2}}</p><a class="btn btn-red" href="Foreldre.dc.html">{{t.parCta}}${I.arrow}</a></div></div>
 </div>
 </section>
 
@@ -468,6 +461,14 @@ ${head('{{t.locEb}}', '{{t.locH}}', '{{t.locLead}}', false, false, '{{t.locH2}}'
 </div>
 </div>
 </section>
+
+<section class="dk" style="background:#0E0E0E;padding:10px 0">
+<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:10px">
+<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;background:#000"><img src="${B('h_cta2')}" alt="{{t.altCta}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.55) 38%,rgba(0,0,0,0) 72%)"></span><div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,40px);max-width:480px"><span class="pill pill-dk" style="align-self:flex-start"><i></i>{{t.ctaEb}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.ctaH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.ctaP}}</p><a class="btn btn-red" href="Bestill.dc.html">{{t.ctaB1}}${I.arrow}</a></div></div>
+<div style="position:relative;border-radius:6px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;background:#000"><img src="${B('h_par2')}" alt="{{t.altPar}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 35%"><span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.55) 38%,rgba(0,0,0,0) 72%)"></span><div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,3vw,40px);max-width:480px"><span class="pill pill-dk" style="align-self:flex-start"><i></i>{{t.parEb2}}</span><h2 style="font-size:clamp(30px,3.2vw,44px);line-height:1.05;color:#fff">{{t.parH}}</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#E6E6E6">{{t.parP2}}</p><a class="btn btn-red" href="Foreldre.dc.html">{{t.parCta}}${I.arrow}</a></div></div>
+</div>
+</section>
+
 
 ${faqBlock('{{t.faqEb}}', '{{t.faqH}}').replace('background:#fff', 'background:#F6F6F6')}
 `;
