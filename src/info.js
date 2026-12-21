@@ -152,33 +152,45 @@ const kNo = {
   b1: 'Ring Stavanger', b2: 'Ring Sandnes',
   fH: 'Send oss en melding', name: 'Navn', phone: 'Telefon', email: 'E-post', office: 'Avdeling', topic: 'Hva gjelder det?', msg: 'Melding', consent: 'Jeg godtar at Skagen Trafikkskole lagrer opplysningene for å svare meg.', send: 'Send melding', req: 'Påkrevd',
   tp1: 'Bil, klasse B', tp2: 'Trafikalt grunnkurs', tp3: 'Mopedbil', tp4: 'Motorsykkel', tp5: 'Bil og henger', tp6: 'Gavekort', tp7: 'Annet',
-  hours: 'Åpningstider', hStv: [{ d: 'Mandag til fredag', v: '08.00 til 15.30' }], hSns: [{ d: 'Mandag', v: '08.30 til 14.30' }, { d: 'Tirsdag og torsdag', v: '08.30 til 15.30' }, { d: 'Onsdag og fredag', v: '08.30 til 13.30' }], student: 'Elevside i TABS', studentP: 'Se og endre timer, betal og følg progresjonen.',
+  fEb: 'Skriv til oss', fLead: 'Fyll ut skjemaet, så tar vi kontakt så snart vi kan. Haster det, er det raskest å ringe.', see: 'Se', dir: 'Veibeskrivelse', login: 'Logg inn', hours: 'Åpningstider', hStv: [{ d: 'Mandag til fredag', v: '08.00 til 15.30' }], hSns: [{ d: 'Mandag', v: '08.30 til 14.30' }, { d: 'Tirsdag og torsdag', v: '08.30 til 15.30' }, { d: 'Onsdag og fredag', v: '08.30 til 13.30' }], student: 'Elevside i TABS', studentP: 'Se og endre timer, betal og følg progresjonen.',
 };
 const kEn = {
   eb: 'Contact', h1: 'Happy to help', lead: 'Call, email or use the form. If you are already a student, you find your lessons on the student page in TABS.', alt: 'Stavanger harbour with boats and wooden houses',
   b1: 'Call Stavanger', b2: 'Call Sandnes',
   fH: 'Send us a message', name: 'Name', phone: 'Phone', email: 'Email', office: 'Office', topic: 'What is it about?', msg: 'Message', consent: 'I agree that Skagen Trafikkskole stores these details to reply to me.', send: 'Send message', req: 'Required',
   tp1: 'Car, class B', tp2: 'Basic traffic course', tp3: 'Moped car', tp4: 'Motorcycle', tp5: 'Car and trailer', tp6: 'Gift card', tp7: 'Other',
-  hours: 'Opening hours', hStv: [{ d: 'Monday to Friday', v: '08:00 to 15:30' }], hSns: [{ d: 'Monday', v: '08:30 to 14:30' }, { d: 'Tuesday and Thursday', v: '08:30 to 15:30' }, { d: 'Wednesday and Friday', v: '08:30 to 13:30' }], student: 'Student page in TABS', studentP: 'See and change lessons, pay and follow your progress.',
+  fEb: 'Write to us', fLead: 'Fill in the form and we will get back to you as soon as we can. If it is urgent, calling is fastest.', see: 'See', dir: 'Directions', login: 'Log in', hours: 'Opening hours', hStv: [{ d: 'Monday to Friday', v: '08:00 to 15:30' }], hSns: [{ d: 'Monday', v: '08:30 to 14:30' }, { d: 'Tuesday and Thursday', v: '08:30 to 15:30' }, { d: 'Wednesday and Friday', v: '08:30 to 13:30' }], student: 'Student page in TABS', studentP: 'See and change lessons, pay and follow your progress.',
 };
 const fld = 'width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid #D9D9D9;background:#fff;font:500 16px Google Sans Flex,system-ui,sans-serif;color:#000;box-sizing:border-box';
 const sel = fld + ";appearance:none;-webkit-appearance:none;padding-right:52px;cursor:pointer;background-image:url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2720%27%20height=%2720%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%23E31119%27%20stroke-width=%272.2%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%27m6%209%206%206%206-6%27/%3E%3C/svg%3E);background-repeat:no-repeat;background-position:right 18px center;background-size:20px 20px";
 const lab = 'display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:16px';
-const office = (name, addr, tel, telH, mail, href, hk) => `<div class="pad-sm" style="border-radius:16px;background:#F6F6F6;padding:28px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:28px;font-weight:500">${name}</h2><span style="display:flex;gap:8px;align-items:center;color:#6B6B6B">${I.pin}${addr}</span><a href="tel:${telH}" style="display:flex;gap:8px;align-items:center;color:#000;text-decoration:none;font-weight:700;font-size:18px;min-height:40px">${I.phone}${tel}</a><a href="mailto:${mail}" style="display:flex;gap:8px;align-items:center;color:#000;text-decoration:none;min-height:40px;word-break:break-all">${I.mail}${mail}</a><div style="display:flex;flex-direction:column;margin-top:6px;padding-top:14px;border-top:1px solid #E3E3E3"><span style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6B6B6B;margin-bottom:6px">{{t.hours}}</span><sc-for list="{{t.${hk}}}" as="x" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:16px"><span style="color:#3D3D3D">{{x.d}}</span><span style="font-weight:600;color:#000;white-space:nowrap">{{x.v}}</span></div></sc-for></div><a class="btn btn-line" href="${href}" style="align-self:flex-start;margin-top:6px">${name}${I.arrow}</a></div>`;
+const office = (name, addr, tel, telH, mail, href, hk, maps) => `<div class="kc-card"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h2 style="font-size:clamp(28px,3vw,36px);font-weight:500;margin:0">${name}</h2><span style="width:44px;height:44px;border-radius:12px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0">${I.pin}</span></div>
+<div class="kc-rows"><span class="kc-r">${I.pin}<span style="color:#3D3D3D">${addr}</span></span><a class="kc-r" href="tel:${telH}" style="font-weight:700;font-size:18px">${I.phone}${tel}</a><a class="kc-r" href="mailto:${mail}" style="word-break:break-all">${I.mail}${mail}</a></div>
+<div style="padding-top:16px;border-top:1px solid #E3E3E3"><span style="display:block;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6B6B6B;margin-bottom:6px">{{t.hours}}</span><sc-for list="{{t.${hk}}}" as="x" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:16px"><span style="color:#3D3D3D">{{x.d}}</span><span style="font-weight:600;color:#000;white-space:nowrap">{{x.v}}</span></div></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px"><a class="btn btn-red" href="${href}">{{t.see}} ${name}${I.arrow}</a><a class="btn btn-line" href="${maps}" target="_blank" rel="noopener">${I.pin}{{t.dir}}</a></div></div>`;
 const kBody = `${hero(B('kontakt'), '{{t.alt}}', '{{t.eb}}', '{{t.h1}}', '{{t.lead}}', `<a class="btn btn-red" href="tel:+4751567310">${I.phone}{{t.b1}}</a><a class="btn btn-line" href="tel:+4751662184">${I.phone}{{t.b2}}</a>`)}
-<section style="padding:clamp(40px,5vw,64px) 0 clamp(56px,8vw,104px)"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
-<div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
-${office('Stavanger', 'Kannikgata 22, 4008 Stavanger', '51 56 73 10', '+4751567310', 'kontor@skagentrafikkskole.no', 'Stavanger.dc.html', 'hStv')}
-${office('Sandnes', 'Jærveien 15, 4319 Sandnes', '51 66 21 84', '+4751662184', 'sandnes@skagentrafikkskole.no', 'Sandnes.dc.html', 'hSns')}
-<a href="https://tabselev.no/login" style="border-radius:16px;background:#0E0E0E;color:#fff;padding:28px;display:flex;flex-direction:column;gap:8px;text-decoration:none"><span style="display:flex;align-items:center;gap:8px;font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:22px;color:#fff">{{t.student}}${I.ext}</span><span style="font-size:16px;color:#A3A3A3">{{t.studentP}}</span></a>
+<style>.kc-offs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}.kc-card{border-radius:20px;background:#F6F6F6;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:20px}.kc-rows{display:flex;flex-direction:column;gap:4px}.kc-r{display:flex;align-items:center;gap:10px;min-height:40px;color:#000;text-decoration:none;font-size:16px}.kc-form{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}@media (max-width:900px){.kc-form{grid-template-columns:1fr}}</style>
+<section style="padding:clamp(40px,5vw,64px) 0 0"><div class="wrap" style="display:flex;flex-direction:column;gap:16px">
+<div class="kc-offs">
+${office('Stavanger', 'Kannikgata 22, 4008 Stavanger', '51 56 73 10', '+4751567310', 'kontor@skagentrafikkskole.no', 'Stavanger.dc.html', 'hStv', 'https://www.google.com/maps/search/?api=1&amp;query=Kannikgata+22+4008+Stavanger')}
+${office('Sandnes', 'Jærveien 15, 4319 Sandnes', '51 66 21 84', '+4751662184', 'sandnes@skagentrafikkskole.no', 'Sandnes.dc.html', 'hSns', 'https://www.google.com/maps/search/?api=1&amp;query=J%C3%A6rveien+15+4319+Sandnes')}
 </div>
-<form onSubmit="{{noop}}" class="pad-sm" style="flex:999 1 520px;min-width:0;border:1px solid #E6E6E6;border-radius:16px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px">
-<h2 style="font-size:clamp(26px,3vw,36px);font-weight:500">{{t.fH}}</h2>
+<a href="https://tabselev.no/login" style="border-radius:20px;background:#0E0E0E;color:#fff;padding:20px clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;text-decoration:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:22px;color:#fff">{{t.student}}</span><span style="font-size:16px;color:#A3A3A3">{{t.studentP}}</span></span><span class="btn" style="background:#fff;color:#000">{{t.login}}${I.ext}</span></a>
+</div></section>
+<section style="padding:clamp(56px,8vw,104px) 0"><div class="wrap kc-form">
+<div style="display:flex;flex-direction:column;gap:18px">
+${head('{{t.fEb}}', '{{t.fH}}', '{{t.fLead}}')}
+<div style="display:flex;flex-direction:column;gap:4px;padding-top:8px">
+<a class="kc-r" href="tel:+4751567310">${I.phone}<span><span style="color:#6B6B6B">Stavanger</span> <b>51 56 73 10</b></span></a>
+<a class="kc-r" href="tel:+4751662184">${I.phone}<span><span style="color:#6B6B6B">Sandnes</span> <b>51 66 21 84</b></span></a>
+</div>
+</div>
+<form onSubmit="{{noop}}" class="pad-sm" style="min-width:0;border:1px solid #E6E6E6;border-radius:20px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,0.05)">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
 <label style="${lab}">{{t.name}}<input type="text" name="name" autocomplete="name" required="required" style="${fld}"></label>
 <label style="${lab}">{{t.phone}}<input type="tel" name="phone" autocomplete="tel" required="required" style="${fld}"></label>
-<label style="${lab}">{{t.email}}<input type="email" name="email" autocomplete="email" style="${fld}"></label>
 </div>
+<label style="${lab}">{{t.email}}<input type="email" name="email" autocomplete="email" style="${fld}"></label>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
 <label style="${lab}">{{t.office}}<select name="office" style="${sel}"><option>Stavanger</option><option>Sandnes</option></select></label>
 <label style="${lab}">{{t.topic}}<select name="topic" style="${sel}"><option>{{t.tp1}}</option><option>{{t.tp2}}</option><option>{{t.tp3}}</option><option>{{t.tp4}}</option><option>{{t.tp5}}</option><option>{{t.tp6}}</option><option>{{t.tp7}}</option></select></label>
@@ -188,7 +200,6 @@ ${office('Sandnes', 'Jærveien 15, 4319 Sandnes', '51 66 21 84', '+4751662184', 
 <button type="submit" class="btn btn-red" style="align-self:flex-start">{{t.send}}${I.arrow}</button>
 </form>
 </div></section>`;
-
 // ================= AVDELINGER
 const offNo = (city) => ({
   eb: 'Avdeling ' + city, h1: 'Skagen Trafikkskole ' + city, b1: 'Bestill time her', b2: 'Veibeskrivelse',
