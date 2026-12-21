@@ -44,9 +44,9 @@ const no = {
   kursNote: 'Datoene hentes direkte fra TABS når nettsiden bygges.', signup: 'Meld deg på',
   score: '4,2', revEb: 'Anmeldelser', revH: 'Hva elevene sier', revSum: 'av 5 på Google', revSub: '44 anmeldelser i Stavanger og 4,0 (7) i Sandnes', revAll: 'Les alle på Google',
   rev: [
-    { q: '[Ekte sitat fra en Google-anmeldelse legges inn her.]', n: '[Fornavn]', o: '[Avdeling], klasse B' },
-    { q: '[Ekte sitat fra en Google-anmeldelse legges inn her.]', n: '[Fornavn]', o: '[Avdeling], motorsykkel' },
-    { q: '[Ekte sitat fra en forelder eller ledsager legges inn her.]', n: '[Fornavn]', o: '[Avdeling], forelder' },
+    { q: 'Kjørelærer Bjørn Nordal var veldig dyktig og strukturert. Han skapte et trygt og behagelig miljø under kjøretimene og var alltid tålmodig og støttende.', n: 'Donya S.', o: 'Stavanger, klasse B' },
+    { q: 'Tok førerkort klasse A her, da jeg hadde hørt at læreren på MC er dyktig. Det var helt riktig valg, lærte mye av Tom, og hadde lett valgt samme på nytt. Anbefales!', n: 'Karl André R.', o: 'Sandnes, motorsykkel klasse A' },
+    { q: 'Fantastisk kjøreskole! Alle jeg hadde kontakt med var profesjonelle, støttende og genuint engasjerte i å hjelpe meg med å lykkes. Anbefales på det sterkeste!', n: 'Haram T.', o: 'Stavanger, klasse B' },
   ],
   parEb: 'For foreldre', parH: 'Skal du være ledsager?', parLead: 'Øvelseskjøring hjemme er det som gjør mest for ungdommen. Vi hjelper deg med å gjøre det trygt og riktig.',
   par: ['Gratis ledsagerkveld, ca. to timer', 'Du får L-skilt og ekstra speil', 'Tips til god øvelseskjøring og kostnader'],
@@ -101,9 +101,9 @@ const en = {
   kursNote: 'Dates come straight from TABS when the site is built.', signup: 'Sign up',
   score: '4.2', revEb: 'Reviews', revH: 'What students say', revSum: 'out of 5 on Google', revSub: '44 reviews in Stavanger and 4.0 (7) in Sandnes', revAll: 'Read all on Google',
   rev: [
-    { q: '[A real quote from a Google review goes here.]', n: '[First name]', o: '[Office], class B' },
-    { q: '[A real quote from a Google review goes here.]', n: '[First name]', o: '[Office], motorcycle' },
-    { q: '[A real quote from a parent or supervisor goes here.]', n: '[First name]', o: '[Office], parent' },
+    { q: 'Driving instructor Bjørn Nordal was very skilled and well organised. He created a safe and comfortable atmosphere during the lessons and was always patient and supportive.', n: 'Donya S.', o: 'Stavanger, class B' },
+    { q: 'I took my class A licence here because I had heard the motorcycle instructor was good. It was absolutely the right choice. I learned a lot from Tom and would easily choose the same again. Recommended!', n: 'Karl André R.', o: 'Sandnes, motorcycle class A' },
+    { q: 'Fantastic driving school! Everyone I interacted with was professional, supportive, and genuinely invested in helping me succeed. Highly recommended!', n: 'Haram T.', o: 'Stavanger, class B' },
   ],
   parEb: 'For parents', parH: 'Will you be the supervisor?', parLead: 'Practice driving at home does the most for young drivers. We help you do it safely and correctly.',
   par: ['Free supervisor evening, about two hours', 'You get an L sign and an extra mirror', 'Tips for good practice driving and costs'],
@@ -229,7 +229,7 @@ const body = `
 <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.4vw,28px)">
 <h1 style="font-size:clamp(30px,7.6vw,78px);line-height:1.04;letter-spacing:-0.045em;color:#111;max-width:980px;text-wrap:balance">{{t.h1a}}<br><span style="color:#E31119">{{t.h1b}}</span></h1>
 <p style="margin:0;font-size:clamp(17px,1.4vw,18px);line-height:1.75;color:#6B6B6B;max-width:560px">{{t.lead}}</p>
-<div class="hcta" style="display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;margin-top:4px"><div style="display:flex;justify-content:center;align-items:center;height:56px"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if></div>
+<div class="hcta" style="display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;margin-top:4px"><div style="display:flex;justify-content:center;align-items:center;height:44px"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if></div>
 <a class="btn btn-red" href="Bestill.dc.html" style="width:100%;padding:0 24px;font-size:16px">{{t.cta1}}${I.arrow}</a></div>
 </div>
 </section>
@@ -428,7 +428,7 @@ const vidMove=()=>{if(!s.vh)this.setState({vh:true});clearTimeout(this._vt);this
 const vidLeave=()=>{clearTimeout(this._vt);if(s.vh)this.setState({vh:false});};
 const vidLabel=vidPaused?(lang==='en'?'Play video':'Spill av video'):(lang==='en'?'Pause video':'Pause video');
 const RIMG=['${B('r_b')}','${B('r_mc')}','${B('r_par')}'];
-const RALT=lang==='en'?['Smiling young driver leaning out of a car window','Smiling motorcyclist wearing a helmet','Smiling father leaning on an open car door']:['Smilende ung sjåfør som lener seg ut av bilvinduet','Smilende motorsyklist med hjelm','Smilende far som lener seg på en åpen bildør'];
+const RALT=lang==='en'?['Smiling young driver leaning out of a car window','Smiling motorcyclist wearing a helmet','Smiling driver leaning on an open car door']:['Smilende ung sjåfør som lener seg ut av bilvinduet','Smilende motorsyklist med hjelm','Smilende sjåfør som lener seg på en åpen bildør'];
 const rN=(t.rev||[]).length||1;const ri=(((s.ri||0)%rN)+rN)%rN;
 const rev=(t.rev||[]).map((r,i)=>Object.assign({},r,{img:RIMG[i%RIMG.length],alt:RALT[i%RALT.length],cls:i===ri?'rs on':'rs',icls:i===ri?'ri on':'ri',hid:i===ri?false:'true',dot:i===ri?'rdot on':'rdot',cur:i===ri?'true':false,lbl:(lang==='en'?'Show review ':'Vis anmeldelse ')+(i+1),go:()=>{this._rl=Date.now();this.setState({ri:i});}}));
 const revPrev=()=>{this._rl=Date.now();this.setState({ri:ri-1+rN});};
