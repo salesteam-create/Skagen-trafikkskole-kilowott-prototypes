@@ -147,9 +147,9 @@ Object.assign(en, {
 
 Object.assign(no, {
   progEb: 'Opplæringen', progH: 'Hva lærer du', progH2: 'hos oss?', progLead: 'Opplæringen kombinerer teori og praksis, så du blir en trygg og ansvarlig sjåfør.', progBtn: 'Bestill første kjøretime',
-  thH: 'Teori', thAlt: 'Lærer som underviser en klasse med unge elever', th: ['Trafikalt grunnkurs med førstehjelp', 'Trafikant i mørket', 'Gratis teorifilm.no i 24 måneder (klasse B)', 'Nettbasert teorikurs, live på Teams'],
+  thH: 'Teori', thAlt: 'Blått vegskilt med pil mot en lys himmel', th: ['Trafikalt grunnkurs med førstehjelp', 'Trafikant i mørket', 'Gratis teorifilm.no i 24 måneder (klasse B)', 'Nettbasert teorikurs, live på Teams'],
   thLead: 'Teorien gir deg grunnlaget: trafikkregler, risikoforståelse og førstehjelp, på kurs og i ditt eget tempo.', thBtn: 'Se kurs og datoer', pcLead: 'Med en trafikklærer ved siden av bygger du trygghet bak rattet, fra første kjøretime til førerprøven.', pcBtn: 'Bestill kjøretime',
-  pcH: 'Praksis', pcAlt: 'Elev som kjører bil med trafikklæreren i passasjersetet', pc: ['Kjøretimer med trafikklærer, manuell eller automat', 'Sikkerhetskurs på øvingsbane', 'Sikkerhetskurs på veg', 'Trinnvurderinger og førerprøve'],
+  pcH: 'Praksis', pcAlt: 'Smilende ung kvinne bak rattet i en bil', pc: ['Kjøretimer med trafikklærer, manuell eller automat', 'Sikkerhetskurs på øvingsbane', 'Sikkerhetskurs på veg', 'Trinnvurderinger og førerprøve'],
   prEb: 'Priser', prH: 'Populære', prH2: 'kurs og priser', prLead: 'Faste priser uten bom- eller SMS-gebyr. Se alle priser og regn ut et anslag på prissiden.', book: 'Bestill time', allPrices: 'Se alle priser',
   pr: [
     { name: 'Trafikalt grunnkurs', price: '1 950 kr', unit: '', badge: '', hot: false, items: ['Første steg mot lappen', 'Teori og førstehjelp', 'Kan tas fra 15 år'] },
@@ -181,9 +181,9 @@ Object.assign(no, {
 });
 Object.assign(en, {
   progEb: 'The training', progH: 'What you learn', progH2: 'with us', progLead: 'Our training combines theory and practice, so you become a safe and responsible driver.', progBtn: 'Book your first lesson',
-  thH: 'Theory', thAlt: 'Teacher giving a class to young students', th: ['Basic traffic course with first aid', 'Night-time traffic course', 'Free teorifilm.no for 24 months (class B)', 'Online theory course, live on Teams'],
+  thH: 'Theory', thAlt: 'Blue road sign with an arrow against a bright sky', th: ['Basic traffic course with first aid', 'Night-time traffic course', 'Free teorifilm.no for 24 months (class B)', 'Online theory course, live on Teams'],
   thLead: 'Theory gives you the foundation: traffic rules, risk awareness and first aid, in class and at your own pace.', thBtn: 'See courses and dates', pcLead: 'With an instructor beside you, you build confidence behind the wheel, from the first lesson to the driving test.', pcBtn: 'Book a driving lesson',
-  pcH: 'Practice', pcAlt: 'Student driving with the instructor in the passenger seat', pc: ['Driving lessons with an instructor, manual or automatic', 'Safety course on a training track', 'Road safety course', 'Stage assessments and the driving test'],
+  pcH: 'Practice', pcAlt: 'Smiling young woman behind the wheel of a car', pc: ['Driving lessons with an instructor, manual or automatic', 'Safety course on a training track', 'Road safety course', 'Stage assessments and the driving test'],
   prEb: 'Prices', prH: 'Popular', prH2: 'courses and prices', prLead: 'Fixed prices with no toll or SMS fees. See all prices and work out an estimate on the prices page.', book: 'Book a lesson', allPrices: 'See all prices',
   pr: [
     { name: 'Basic traffic course', price: '1,950 kr', unit: '', badge: '', hot: false, items: ['The first step to your licence', 'Theory and first aid', 'From age 15'] },
@@ -325,7 +325,7 @@ const body = `
 <div class="tp-list"><sc-for list="{{t.th}}" as="x" hint-placeholder-count="4"><span class="tp-li"><span aria-hidden="true" class="tp-ck">${I.check}</span><span>{{x}}</span></span></sc-for></div>
 <a class="btn btn-red" href="Kurs.dc.html" style="align-self:flex-start">{{t.thBtn}}${I.arrow}</a>
 </div></div>
-<div class="tp-img"><img src="${B('h_theory3')}" alt="{{t.thAlt}}"></div>
+<div class="tp-img"><img src="${B('h_theory4')}" alt="{{t.thAlt}}"></div>
 </div><span class="tp-dim" aria-hidden="true"></span></div></div>
 <div class="tp-panel tp-dark tp-flip"><div class="tp-in"><div class="tp-grid">
 <div class="tp-tx"><div class="tp-txi">
@@ -335,7 +335,7 @@ const body = `
 <div class="tp-list"><sc-for list="{{t.pc}}" as="x" hint-placeholder-count="4"><span class="tp-li"><span aria-hidden="true" class="tp-ck">${I.check}</span><span>{{x}}</span></span></sc-for></div>
 <a class="btn btn-red" href="Bestill.dc.html" style="align-self:flex-start">{{t.pcBtn}}${I.arrow}</a>
 </div></div>
-<div class="tp-img"><img src="${B('h_prac3')}" alt="{{t.pcAlt}}"></div>
+<div class="tp-img"><img src="${B('h_prac4')}" alt="{{t.pcAlt}}"></div>
 </div><span class="tp-dim" aria-hidden="true"></span></div></div>
 </div>
 </section>
