@@ -23,8 +23,8 @@ new = r'''<section style="${sec}">
 .om-lab{font:600 15px Google Sans Flex,system-ui,sans-serif;text-anchor:end;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;fill:#111;pointer-events:none}
 .om-pin.on .om-lab{fill:#E31119}
 .om-ov{position:absolute;right:16px;bottom:16px;width:112px;padding:10px;border-radius:16px;background:rgba(255,255,255,0.94);box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;gap:6px}
-.om-ov svg{display:block;width:100%;height:auto}
-.om-ov span{font-size:12px;line-height:1.2;color:#6B6B6B}
+.om-ov svg{display:block;width:100%;height:auto;overflow:visible}
+.om-ov span{font-size:12px;line-height:1.2;color:#6B6B6B}.om-ovr{transform-box:fill-box;transform-origin:center;animation:omPing 2.6s var(--me,ease) infinite}
 .om-attr{position:absolute;left:14px;bottom:10px;font-size:11px;color:#7A8591}
 .om-side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .om-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:#F2F2F2}
@@ -50,7 +50,7 @@ ${head('{{t.locEb}}', '{{t.locH}}', '{{t.locLead}}', false, false, '{{t.locH2}}'
 <g class="{{pinStvCls}}" onClick="{{selStv}}"><circle class="om-ring" cx="SX" cy="SY" r="7"></circle><circle class="om-dot" cx="SX" cy="SY" r="7"></circle><text class="om-lab" x="SLX" y="SLY">Stavanger</text></g>
 <g class="{{pinSnsCls}}" onClick="{{selSns}}"><circle class="om-ring" cx="NX" cy="NY" r="7"></circle><circle class="om-dot" cx="NX" cy="NY" r="7"></circle><text class="om-lab" x="NLX" y="NLY">Sandnes</text></g>
 </svg>
-<div class="om-ov" aria-hidden="true"><svg viewBox="0 0 OW OH"><path d="NOR" fill="#D5DBE1"></path><path d="ROG" fill="#E31119" opacity="0.35"></path><circle cx="BX" cy="BY" r="9" fill="none" stroke="#E31119" stroke-width="3"></circle></svg><span>{{t.mapInset}}</span></div>
+<div class="om-ov" aria-hidden="true"><svg viewBox="0 0 OW OH"><path d="NOR" fill="#D5DBE1"></path><circle cx="BX" cy="BY" r="15" fill="none" stroke="#E31119" stroke-width="3"></circle><circle class="om-ovr" cx="BX" cy="BY" r="7" fill="#E31119"></circle><circle cx="BX" cy="BY" r="7" fill="#E31119"></circle></svg><span>{{t.mapInset}}</span></div>
 <span class="om-attr">{{t.mapAttr}}</span>
 </div>
 <div class="om-side">
@@ -79,9 +79,9 @@ ${head('{{t.locEb}}', '{{t.locH}}', '{{t.locLead}}', false, false, '{{t.locH2}}'
 </section>'''
 m = json.load(open(R + 'src/mapdata.json'))
 o, d = m['ov'], m['det']
-bx = ((o['box'][0] + o['box'][2]) / 2, (o['box'][1] + o['box'][3]) / 2)
+bx = o['pt']
 sx, sy = d['pins']['stv']; nx, ny = d['pins']['sns']
-rep = {'DW': str(d['w']), 'DH': str(d['h']), 'CTX': d['ctx'], 'STV': d['stv'], 'SNS': d['sns'], 'OW': str(o['w']), 'OH': str(o['h']), 'NOR': o['nor'], 'ROG': o['rog'],
+rep = {'DW': str(d['w']), 'DH': str(d['h']), 'CTX': d['ctx'], 'STV': d['stv'], 'SNS': d['sns'], 'OW': str(o['w']), 'OH': str(o['h']), 'NOR': o['nor'], 
        'BX': f'{bx[0]:.1f}', 'BY': f'{bx[1]:.1f}', 'SLX': f'{sx-14:.1f}', 'SLY': f'{sy+5:.1f}', 'NLX': f'{nx-14:.1f}', 'NLY': f'{ny+5:.1f}', 'SX': str(sx), 'SY': str(sy), 'NX': str(nx), 'NY': str(ny)}
 for k in sorted(rep, key=len, reverse=True):
     new = re.sub(r'(?<=["\s])' + k + r'(?=["\s])', lambda _: rep[k], new)

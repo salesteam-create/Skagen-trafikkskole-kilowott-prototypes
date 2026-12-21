@@ -38,6 +38,7 @@ P = lambda lon, lat: ((sin_raw(lon, lat)[0] - x0) * s, (sin_raw(lon, lat)[1] - y
 out = {'ov': {'w': W, 'h': round(H, 1), 'nor': path(nor['geometry'], P, 0.9, 6)}}
 rog = [f for f in load('Fylker-S') if f['properties']['name'] == 'Rogaland'][0]
 out['ov']['rog'] = path(rog['geometry'], P, 0.5, 2)
+out['ov']['pt'] = [round(v, 1) for v in P(5.735, 58.91)]  # midway between Stavanger and Sandnes centres
 # Detail: equirectangular scaled by cos(59) in a 800 wide box
 LON0, LON1, LAT0, LAT1 = 5.16, 6.98, 58.70, 59.32
 k = math.cos(math.radians(59.0)); DW = 800; ds = DW / ((LON1 - LON0) * k); DH = (LAT1 - LAT0) * ds
