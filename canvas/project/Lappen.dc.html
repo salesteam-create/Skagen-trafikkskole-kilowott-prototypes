@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Veien til lappen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#E31119}a:hover{color:#B80D14}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
+.wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}
+h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.035em;color:inherit;margin:0;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1.1 Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:1px solid transparent;cursor:pointer}
+.btn-red{background:#E31119;color:#fff;box-shadow:0 6px 16px rgba(227,17,25,0.22)}.btn-red:hover{background:#B80D14;color:#fff}
+.btn-line{border-color:#D9D9D9;color:#000;background:#fff}.btn-line:hover{border-color:#000;color:#000}
+.btn-white{background:#fff;color:#000}.btn-white:hover{background:#F6F6F6;color:#000}
+.btn-ghost{border-color:#3A3A3A;color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff;color:#fff}
+.dk .btn-line{background:transparent;border-color:#3A3A3A;color:#fff}.dk .btn-line:hover{border-color:#fff}
+.bars{display:flex;flex-wrap:wrap;gap:8px}
+.bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:60px;padding:0 20px;font-size:16px;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Inter,sans-serif;color:#3D3D3D}
+.pill i{width:6px;height:6px;border-radius:50%;background:#E31119;display:inline-block}
+.pill-dk{border-color:#2B2B2B;background:#161616;color:#CFCFCF}
+.ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center}
+.dcard{background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 10px 30px rgba(0,0,0,0.04)}
+.grid-dk{display:grid;gap:1px;background:#262626;border:1px solid #262626}.grid-dk>*{background:#0E0E0E}
+.card{text-decoration:none;color:#000;display:flex;flex-direction:column}.card:hover{color:#000}.card:hover img{transform:scale(1.03)}
+.card img{transition:transform .4s ease}
+.dk .st>div{border-color:#2B2B2B!important;background:#161616}.dk .st span{color:#9A9A9A!important}.dk .st span+span{color:#fff!important}
+@media (prefers-reduced-motion: reduce){.card img{transition:none}}
+@media (max-width:640px){.lic{flex-direction:row!important;align-items:center;padding:8px!important;gap:14px!important}.lic .th{width:96px;flex-shrink:0;aspect-ratio:1 / 1!important}
+.hs{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hs>*{scroll-snap-align:start}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}}
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="lappen" hint-size="100%,116px"></dc-import>
+<main>
+<section class="dk" style="background:#0E0E0E;color:#fff;padding:10px 0">
+<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:10px">
+<div class="hero-l" style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(28px,4vw,56px) clamp(16px,3vw,48px) clamp(20px,2vw,28px);min-height:min(620px,80vh);box-sizing:border-box">
+<span class="pill pill-dk"><i></i>{{t.eb}}</span>
+<h1 style="font-size:clamp(40px,5.2vw,76px);line-height:1.0;color:#fff;max-width:680px">{{t.h1}}</h1>
+<p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:540px">{{t.lead}}</p>
+
+<div class="bars"><a class="btn btn-red" href="Bestill.dc.html">{{t.b1}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn btn-line" href="Priser.dc.html">{{t.b2}}</a></div>
+</div>
+<div class="hero-img" style="position:relative;border-radius:6px;overflow:hidden;min-height:min(620px,80vh);background:#161616"><img src="/_blob/68102db03f60b5e007d9b60256940575" alt="{{t.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+</section>
+<section style="padding:clamp(56px,8vw,104px) 0;background:#0E0E0E;color:#fff"><div class="wrap" style="display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill pill-dk"><i></i>{{t.tlEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#fff">{{t.tlH}}</h2>
+
+</div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px"><sc-for list="{{t.tl}}" as="x" hint-placeholder-count="7"><li style="display:flex;gap:18px;align-items:flex-start;padding:22px;border-radius:16px;border:1px solid #2E2E2E;background:#0D0D0D"><span style="flex-shrink:0;width:48px;height:48px;border-radius:50%;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:20px">{{x.n}}</span><div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0"><span style="font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.08em">{{x.age}}</span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:21px;color:#fff">{{x.h}}</span><span style="font-size:15px;line-height:1.6;color:#A3A3A3">{{x.p}}</span></div></li></sc-for></ol>
+</div></section>
+<section style="padding:clamp(56px,8vw,104px) 0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:start"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.ckEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.ckH}}</h2>
+
+</div><div class="pad-sm" style="border-radius:16px;background:#F6F6F6;padding:32px"><div style="display:flex;flex-direction:column;gap:12px"><sc-for list="{{t.ck}}" as="x" hint-placeholder-count="4"><div style="display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.5;font-weight:500;color:#000"><span style="flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{x}}</div></sc-for></div></div></div></section>
+<section style="padding:clamp(56px,8vw,104px) 0;padding-top:0">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div style="border-radius:16px;overflow:hidden;aspect-ratio:4 / 3;background:#F6F6F6"><img src="/_blob/495e79dc4fe13470f3e3f558ee93b534" alt="{{t.dAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="display:flex;flex-direction:column;gap:26px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.dEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.dH}}</h2>
+
+</div><div style="display:flex;flex-direction:column;gap:12px"><sc-for list="{{t.d}}" as="x" hint-placeholder-count="4"><div style="display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.5;font-weight:500;color:#000"><span style="flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{x}}</div></sc-for></div><a class="btn btn-red" href="Bestill.dc.html" style="align-self:flex-start">{{t.b1}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+
+</div></section>
+<section style="padding:clamp(56px,8vw,112px) 0;background:#fff">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.faqEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.faqH}}</h2>
+
+</div><a class="btn btn-red" href="Kontakt.dc.html" style="align-self:flex-start">{{t.askQ}}</a></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
+<div class="dcard" style="overflow:hidden">
+<button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:0;background:#fff;cursor:pointer;text-align:left;font:500 16px/1.4 Inter,sans-serif;color:#000"><span>{{f.q}}</span><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:#E31119">{{f.sign}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:0 22px 22px;font-size:15px;line-height:1.65;color:#6B6B6B">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { const l = window.localStorage.getItem('skagen-lang'); if (l === 'en' || l === 'no') this.setState({ lang: l }); } catch (e) {}
+  }
+  dict() { return {"no":{"eb":"Veien til lappen","h1":"Fra 15 år til førerkort, steg for steg","lead":"En enkel oversikt over hele løpet for klasse B. Lagre siden, så vet du alltid hva som kommer neste.","alt":"Hvitt L-skilt med rød L på asfalt","b1":"Bestill første kjøretime","b2":"Se priser","tlEb":"Tidslinje","tlH":"Sju steg til lappen","tl":[{"n":"1","age":"15 år","h":"Trafikalt grunnkurs","p":"Teori, førstehjelp og trafikant i mørket. Må være fullført før øvelseskjøring."},{"n":"2","age":"16 år","h":"Start øvelseskjøring","p":"Med ledsager og L-skilt. Ta gjerne de første kjøretimene hos oss samtidig."},{"n":"3","age":"Trinn 2","h":"Grunnleggende kjøretrening","p":"Kjøretimer og øving privat. Avsluttes med trinnvurdering."},{"n":"4","age":"Trinn 3","h":"Trafikal del","p":"Variert trafikk og sikkerhetskurs på øvingsbane. Ny trinnvurdering."},{"n":"5","age":"Teori","h":"Teoriprøven","p":"Tas hos Statens vegvesen. Bruk teorifilm.no og vårt nettbaserte teorikurs."},{"n":"6","age":"Trinn 4","h":"Sikkerhetskurs på veg","p":"13 timer obligatorisk opplæring, inkludert lang kjøring."},{"n":"7","age":"18 år","h":"Førerprøven","p":"Praktisk prøve hos Statens vegvesen, i vår bil."}],"ckEb":"Sjekkliste","ckH":"Dette må være på plass","ck":["Søknad om førerkort sendt til Statens vegvesen","Gyldig legitimasjon","All obligatorisk opplæring fullført","Bestått teoriprøve før praktisk prøve"],"dEb":"Prøvedagen","dH":"Klar for førerprøven","dAlt":"Sensor med skjema går gjennom prøven med en elev ved bilen","d":["Du kjører i bilen du har øvd i","Førerprøve med bil: 3 050 kr manuell, 2 950 kr automat","Vi tar en oppvarmingstime før prøven [bekreft]"],"faqEb":"Spørsmål og svar","faqH":"Vanlige spørsmål","faq":[{"q":"Hvor lang tid tar det å ta lappen?","a":"Det varierer. Mange starter med grunnkurs som 15-åring og øver i to år. Andre gjør det raskere. Vi legger en plan sammen med deg."},{"q":"Må jeg ta teoriprøven før jeg kjører?","a":"Nei. Du kan øvelseskjøre fra 16 år etter grunnkurset. Teoriprøven må være bestått før førerprøven."},{"q":"Hva skjer hvis jeg stryker?","a":"Du kan ta prøven på nytt. Vi hjelper deg med det du trenger å øve mer på."},{"q":"Kan jeg ta hele opplæringen på engelsk?","a":"Ja. Alle teorikurs og kjøretimer kan tas på engelsk."}]},"en":{"eb":"Road to your licence","h1":"From 15 to licence, step by step","lead":"A simple overview of the whole journey for class B. Save this page and you always know what comes next.","alt":"White learner L sign with a red L on asphalt","b1":"Book your first lesson","b2":"See prices","tlEb":"Timeline","tlH":"Seven steps to your licence","tl":[{"n":"1","age":"Age 15","h":"Basic traffic course","p":"Theory, first aid and night-time traffic. Must be done before practice driving."},{"n":"2","age":"Age 16","h":"Start practice driving","p":"With a supervisor and L sign. Take your first lessons with us at the same time."},{"n":"3","age":"Stage 2","h":"Basic vehicle control","p":"Lessons and private practice. Ends with a stage assessment."},{"n":"4","age":"Stage 3","h":"Driving in traffic","p":"Varied traffic and a safety course on a training track. New stage assessment."},{"n":"5","age":"Theory","h":"The theory test","p":"Taken at the Norwegian Public Roads Administration. Use teorifilm.no and our online course."},{"n":"6","age":"Stage 4","h":"Road safety course","p":"13 hours of mandatory training, including a long drive."},{"n":"7","age":"Age 18","h":"The driving test","p":"Practical test with the Norwegian Public Roads Administration, in our car."}],"ckEb":"Checklist","ckH":"Have this in place","ck":["Licence application sent to the Norwegian Public Roads Administration","Valid ID","All mandatory training completed","Theory test passed before the practical test"],"dEb":"Test day","dH":"Ready for the driving test","dAlt":"Examiner with a form going through the test with a student by the car","d":["You drive the car you have practised in","Driving test with car: 3,050 kr manual, 2,950 kr automatic","We do a warm-up lesson before the test [confirm]"],"faqEb":"Questions and answers","faqH":"Common questions","faq":[{"q":"How long does it take to get a licence?","a":"It varies. Many start the basic course at 15 and practise for two years. Others are quicker. We make a plan with you."},{"q":"Do I need the theory test before driving?","a":"No. You can practise driving from 16 after the basic course. The theory test must be passed before the driving test."},{"q":"What happens if I fail?","a":"You can take the test again. We help you with what you need to practise more."},{"q":"Can I do all the training in English?","a":"Yes. All theory courses and driving lessons are available in English."}]}}; }
+  renderVals() {
+    const s = this.state || {};
+    const lang = s.lang || 'no';
+    const t = Object.assign({ askQ: lang === 'en' ? 'Ask a question' : 'Still et spørsmål' }, this.dict()[lang]);
+    const setLang = (l) => { try { window.localStorage.setItem('skagen-lang', l); } catch (e) {} this.setState({ lang: l }); };
+    const faq=(t.faq||[]).map((f,i)=>{const o=(s.open===undefined?0:s.open)===i;return Object.assign({},f,{open:o,sign:o?'\u2212':'+',toggle:()=>this.setState({open:o?-1:i})});});const ex={faq};
+    return Object.assign({ t, lang, setLang }, ex);
+  }
+}
+</script>
+</body>
+</html>

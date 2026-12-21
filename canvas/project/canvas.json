@@ -1,0 +1,222 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T09:00:00Z"
+ },
+ "title": "Skagen Trafikkskole website design",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 12510,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Priser.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2870,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Bestill.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1710,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Kurs.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 3390,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Bil.dc.html": {
+   "x": 0,
+   "y": 12930,
+   "w": 1440,
+   "h": 4410,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Grunnkurs.dc.html": {
+   "x": 1520,
+   "y": 12930,
+   "w": 1440,
+   "h": 3110,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Mopedbil.dc.html": {
+   "x": 3040,
+   "y": 12930,
+   "w": 1440,
+   "h": 2980,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Motorsykkel.dc.html": {
+   "x": 4560,
+   "y": 12930,
+   "w": 1440,
+   "h": 3130,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Henger.dc.html": {
+   "x": 6080,
+   "y": 12930,
+   "w": 1440,
+   "h": 2570,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Foreldre.dc.html": {
+   "x": 0,
+   "y": 17760,
+   "w": 1440,
+   "h": 3830,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lappen.dc.html": {
+   "x": 1520,
+   "y": 17760,
+   "w": 1440,
+   "h": 4090,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Om.dc.html": {
+   "x": 3040,
+   "y": 17760,
+   "w": 1440,
+   "h": 3130,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Kontakt.dc.html": {
+   "x": 4560,
+   "y": 17760,
+   "w": 1440,
+   "h": 2290,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Stavanger.dc.html": {
+   "x": 6080,
+   "y": 17760,
+   "w": 1440,
+   "h": 2110,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sandnes.dc.html": {
+   "x": 7600,
+   "y": 17760,
+   "w": 1440,
+   "h": 2220,
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MobilForside.dc.html": {
+   "x": 0,
+   "y": 22270,
+   "w": 390,
+   "h": 17610,
+   "is_interactive": true
+  },
+  "MobilPriser.dc.html": {
+   "x": 470,
+   "y": 22270,
+   "w": 390,
+   "h": 4460,
+   "is_interactive": true
+  },
+  "MobilBestill.dc.html": {
+   "x": 940,
+   "y": 22270,
+   "w": 390,
+   "h": 3330,
+   "is_interactive": true
+  },
+  "Header.dc.html": {
+   "x": 1410,
+   "y": 22270,
+   "w": 1440,
+   "h": 116,
+   "is_interactive": true
+  },
+  "Footer.dc.html": {
+   "x": 2930,
+   "y": 22270,
+   "w": 1440,
+   "h": 520,
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Priser.dc.html",
+  "Bestill.dc.html",
+  "Kurs.dc.html",
+  "Bil.dc.html",
+  "Grunnkurs.dc.html",
+  "Mopedbil.dc.html",
+  "Motorsykkel.dc.html",
+  "Henger.dc.html",
+  "Foreldre.dc.html",
+  "Lappen.dc.html",
+  "Om.dc.html",
+  "Kontakt.dc.html",
+  "Stavanger.dc.html",
+  "Sandnes.dc.html",
+  "MobilForside.dc.html",
+  "MobilPriser.dc.html",
+  "MobilBestill.dc.html",
+  "Header.dc.html",
+  "Footer.dc.html"
+ ],
+ "notes": {
+  "r1": {
+   "x": 0,
+   "y": -260,
+   "text": "Hovedsider (desktop)",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "r2": {
+   "x": 0,
+   "y": 12670,
+   "text": "Førerkort",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "r3": {
+   "x": 0,
+   "y": 17500,
+   "text": "Informasjon og avdelinger",
+   "kind": "title1",
+   "maxW": 9040
+  },
+  "r4": {
+   "x": 0,
+   "y": 22010,
+   "text": "Mobil (390 px) og felles komponenter",
+   "kind": "title1",
+   "maxW": 4370
+  }
+ },
+ "designSystems": []
+}

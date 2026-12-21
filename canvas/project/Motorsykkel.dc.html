@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Motorsykkel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#E31119}a:hover{color:#B80D14}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
+.wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}
+h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.035em;color:inherit;margin:0;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1.1 Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:1px solid transparent;cursor:pointer}
+.btn-red{background:#E31119;color:#fff;box-shadow:0 6px 16px rgba(227,17,25,0.22)}.btn-red:hover{background:#B80D14;color:#fff}
+.btn-line{border-color:#D9D9D9;color:#000;background:#fff}.btn-line:hover{border-color:#000;color:#000}
+.btn-white{background:#fff;color:#000}.btn-white:hover{background:#F6F6F6;color:#000}
+.btn-ghost{border-color:#3A3A3A;color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff;color:#fff}
+.dk .btn-line{background:transparent;border-color:#3A3A3A;color:#fff}.dk .btn-line:hover{border-color:#fff}
+.bars{display:flex;flex-wrap:wrap;gap:8px}
+.bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:60px;padding:0 20px;font-size:16px;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Inter,sans-serif;color:#3D3D3D}
+.pill i{width:6px;height:6px;border-radius:50%;background:#E31119;display:inline-block}
+.pill-dk{border-color:#2B2B2B;background:#161616;color:#CFCFCF}
+.ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center}
+.dcard{background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 10px 30px rgba(0,0,0,0.04)}
+.grid-dk{display:grid;gap:1px;background:#262626;border:1px solid #262626}.grid-dk>*{background:#0E0E0E}
+.card{text-decoration:none;color:#000;display:flex;flex-direction:column}.card:hover{color:#000}.card:hover img{transform:scale(1.03)}
+.card img{transition:transform .4s ease}
+.dk .st>div{border-color:#2B2B2B!important;background:#161616}.dk .st span{color:#9A9A9A!important}.dk .st span+span{color:#fff!important}
+@media (prefers-reduced-motion: reduce){.card img{transition:none}}
+@media (max-width:640px){.lic{flex-direction:row!important;align-items:center;padding:8px!important;gap:14px!important}.lic .th{width:96px;flex-shrink:0;aspect-ratio:1 / 1!important}
+.hs{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hs>*{scroll-snap-align:start}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}}
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="lic" hint-size="100%,116px"></dc-import>
+<main>
+<section class="dk" style="background:#0E0E0E;color:#fff;padding:10px 0">
+<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:10px">
+<div class="hero-l" style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(28px,4vw,56px) clamp(16px,3vw,48px) clamp(20px,2vw,28px);min-height:min(620px,80vh);box-sizing:border-box">
+<span class="pill pill-dk"><i></i>{{t.eb}}</span>
+<h1 style="font-size:clamp(40px,5.2vw,76px);line-height:1.0;color:#fff;max-width:680px">{{t.h1}}</h1>
+<p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:540px">{{t.lead}}</p>
+<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:600px"><sc-for list="{{t.facts}}" as="f" hint-placeholder-count="3"><div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6B6B6B">{{f.k}}</span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:18px;color:#000">{{f.v}}</span></div></sc-for></div>
+<div class="bars"><a class="btn btn-red" href="Bestill.dc.html">{{t.book}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn btn-line" href="Priser.dc.html">{{t.prices}}</a></div>
+</div>
+<div class="hero-img" style="position:relative;border-radius:6px;overflow:hidden;min-height:min(620px,80vh);background:#161616"><img src="/_blob/9e9022fccfd88626c50a6608ce4fb699" alt="{{t.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+</section>
+<section style="padding:clamp(56px,8vw,104px) 0;background:#F6F6F6">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.cardsEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.cardsH}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#6B6B6B;max-width:620px">{{t.cardsLead}}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:stretch">
+<sc-for list="{{t.cards}}" as="p" hint-placeholder-count="3"><div class="pad-sm" style="border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;background:{{p.bg}};color:{{p.fg}};border:1px solid {{p.bd}}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:20px">{{p.name}}</span><sc-if value="{{p.badge}}" hint-placeholder-val="{{false}}"><span style="padding:6px 12px;border-radius:999px;background:#E31119;color:#fff;font-size:13px;font-weight:700">{{p.badge}}</span></sc-if></div>
+<span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:clamp(34px,3.4vw,44px);letter-spacing:-0.03em">{{p.price}}</span>
+<span style="font-size:15px;line-height:1.55;color:{{p.sub}}">{{p.note}}</span>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid {{p.bd}};padding-top:16px;flex:1"><sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><span style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5"><span style="color:#E31119;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</span></sc-for></div>
+<a href="Bestill.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;background:{{p.btnBg}};color:{{p.btnFg}}">{{t.book}}</a>
+</div></sc-for>
+</div>
+<sc-if value="{{t.priceNote}}" hint-placeholder-val="{{true}}"><p style="margin:0;font-size:14px;color:#6B6B6B;line-height:1.6">{{t.priceNote}}</p></sc-if>
+</div>
+</section>
+<section style="padding:clamp(56px,8vw,104px) 0;background:#0E0E0E;color:#fff">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill pill-dk"><i></i>{{t.stEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#fff">{{t.stH}}</h2>
+
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:#262626;border:1px solid #262626">
+<sc-for list="{{t.steps}}" as="x" hint-placeholder-count="4"><div class="pad-sm" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;background:#0E0E0E"><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:400;font-size:40px;color:#E31119;letter-spacing:-0.03em">{{x.n}}</span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:21px;color:#fff">{{x.h}}</span><span style="font-size:15px;line-height:1.6;color:#D0D0D0">{{x.p}}</span></div></sc-for>
+</div>
+</div>
+</section>
+<div style="height:clamp(56px,8vw,104px)"></div>
+<section style="padding:0 0 clamp(56px,8vw,104px)"><div class="wrap"><div class="pad-sm" style="background:#0E0E0E;color:#fff;border-radius:20px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px"><h2 style="font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:500;color:#fff">{{t.ctaH}}</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#D6D6D6">{{t.ctaP}}</p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-red" href="Bestill.dc.html">{{t.book}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn btn-ghost" href="Kontakt.dc.html">{{t.ask}}</a></div>
+</div></div></section>
+</main>
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { const l = window.localStorage.getItem('skagen-lang'); if (l === 'en' || l === 'no') this.setState({ lang: l }); } catch (e) {}
+  }
+  dict() { return {"no":{"book":"Bestill time","prices":"Se alle priser","ask":"Spør oss","ctaH":"Usikker på hva du trenger?","ctaP":"Ring eller send oss en melding, så hjelper vi deg å legge en plan.","eb":"Klasse A1, A2 og A","h1":"Ta lappen på motorsykkel","lead":"Vi har opplæring i alle MC-klasser og hjelper deg å velge riktig klasse ut fra alder og erfaring.","alt":"Motorsyklist i fart på landevei","facts":[{"k":"A1 lett MC","v":"Fra 16 år"},{"k":"A2 mellomtung","v":"Fra 18 år"},{"k":"A tung MC","v":"Fra 24 år"}],"cardsEb":"Pakker","cardsH":"Velg MC-klasse","cardsLead":"Klasse A kan tas fra 20 år hvis du har hatt A2 i minst to år.","cards":[{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Klasse A2","price":"23 990 kr","note":"Mellomtung motorsykkel. Fra 18 år.","items":["Samlet opplæringspakke","Lån av motorsykkel og utstyr [bekreft]","Erfarne MC-lærere"]},{"badge":"Full frihet","bg":"#000","fg":"#fff","bd":"#2E2E2E","sub":"#D0D0D0","btnBg":"#E31119","btnFg":"#fff","name":"Klasse A","price":"27 500 kr","note":"Tung motorsykkel uten effektgrense.","items":["Fra 24 år, eller 20 år med A2 i to år","Samlet opplæringspakke","Lån av motorsykkel [bekreft]"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Fra A1 til A2","price":"15 135 kr","note":"For deg som allerede har A1. I Sandnes 15 185 kr.","items":["Oppgradering til A2","Fra 18 år","Kortere vei til større sykkel"]}],"priceNote":"MC-teoribok: 398 kr i Stavanger, 349 kr i Sandnes. Pris for A1-pakke: [legg inn pris].","stEb":"Opplæringen","stH":"Fra grunnkurs til førerprøve","stLead":"","steps":[{"n":"01","h":"Trafikalt grunnkurs","p":"Obligatorisk for alle som ikke har førerkort fra før."},{"n":"02","h":"Grunnleggende ferdigheter","p":"Balanse, bremsing og styring på lukket område."},{"n":"03","h":"Trafikal del","p":"Kjøring i trafikk og sikkerhetskurs på bane."},{"n":"04","h":"Sikkerhetskurs på veg","p":"Avsluttende opplæring før praktisk førerprøve."}]},"en":{"book":"Book a lesson","prices":"See all prices","ask":"Ask us","ctaH":"Not sure what you need?","ctaP":"Call or send us a message and we will help you make a plan.","eb":"Class A1, A2 and A","h1":"Get your motorcycle licence","lead":"We train all motorcycle classes and help you choose the right one based on your age and experience.","alt":"Motorcyclist riding fast on a country road","facts":[{"k":"A1 light","v":"From 16"},{"k":"A2 medium","v":"From 18"},{"k":"A heavy","v":"From 24"}],"cardsEb":"Packages","cardsH":"Choose your class","cardsLead":"Class A can be taken from 20 if you have held A2 for at least two years.","cards":[{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Class A2","price":"23,990 kr","note":"Medium motorcycle. From 18.","items":["One training package","Motorcycle and gear on loan [confirm]","Experienced motorcycle instructors"]},{"badge":"Full freedom","bg":"#000","fg":"#fff","bd":"#2E2E2E","sub":"#D0D0D0","btnBg":"#E31119","btnFg":"#fff","name":"Class A","price":"27,500 kr","note":"Heavy motorcycle with no power limit.","items":["From 24, or 20 with A2 for two years","One training package","Motorcycle on loan [confirm]"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"From A1 to A2","price":"15,135 kr","note":"For riders who already hold A1. In Sandnes 15,185 kr.","items":["Upgrade to A2","From 18","A shorter road to a bigger bike"]}],"priceNote":"Motorcycle theory book: 398 kr in Stavanger, 349 kr in Sandnes. A1 package price: [add price].","stEb":"The training","stH":"From basic course to test","stLead":"","steps":[{"n":"01","h":"Basic traffic course","p":"Mandatory for anyone without a licence already."},{"n":"02","h":"Basic skills","p":"Balance, braking and steering in a closed area."},{"n":"03","h":"Driving in traffic","p":"Riding in traffic and a safety course on a track."},{"n":"04","h":"Road safety course","p":"Final training before the practical test."}]}}; }
+  renderVals() {
+    const s = this.state || {};
+    const lang = s.lang || 'no';
+    const t = Object.assign({ askQ: lang === 'en' ? 'Ask a question' : 'Still et spørsmål' }, this.dict()[lang]);
+    const setLang = (l) => { try { window.localStorage.setItem('skagen-lang', l); } catch (e) {} this.setState({ lang: l }); };
+    const ex={};
+    return Object.assign({ t, lang, setLang }, ex);
+  }
+}
+</script>
+</body>
+</html>

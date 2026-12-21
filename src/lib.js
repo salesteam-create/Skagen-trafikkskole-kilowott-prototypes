@@ -1,0 +1,170 @@
+// Shared helpers for the Skagen canvas artboards
+const B = (k) => '/_blob/' + ({
+  am_hero:'ef44b2bd4e5eb5df40233d36945e24ba', b_gear:'ca47745f4630cd3e8ec9b6241b11f650', b_hero:'215309f5ad3945d56beef665ca72b872',
+  be_hero:'ec4300b28cccec110ca3ad83f785c68d', book:'11c27d435621618c0162d790c48a6dc3', f_drive:'a225201b10c18776dd92ca4c1adc8692',
+  f_hero:'1a3cd4c14ffea356f73b4a9c473f964d', gift:'c34e8a2e558c67ad0dbae149aa984d04', h_am:'0630821a8b5e5afe7dc581d873986de4',
+  h_b:'671cd735d607f47cee4369c3526def24', h_be:'c740ade462ca7226eae0fceef01adc22', h_cta:'7d92c3edb964dea639effbc04aba0f55',
+  h_hero:'71338fb60947222e40a95102028302c0', h_mc:'43297dfff2da23f6f05c480da42a4919', h_par:'ebc99b3239e3f2b37e733c546f3fa79f',
+  h_sns:'03d084e27b6aca39d30e49241d9e5a13', h_stv:'2a02167efdd5df5804b023bfcd421fbf', h_tg:'0e385cd5554a557b7eb58b2add956296',
+  h_why:'d506b26278aaf3f9a5805d821b3cec13', k_bane:'738063633c260a1207cd66aa57591cab', k_night:'9e9f446f93049f91e7a521759085e664',
+  kontakt:'b8a8862af96b726b22ce15d541f40c47', kurs_hero:'0c64a3db2a9cd5ee9767c787468862b9', l_hero:'68102db03f60b5e007d9b60256940575',
+  l_test:'495e79dc4fe13470f3e3f558ee93b534', mc_hero:'9e9022fccfd88626c50a6608ce4fb699', om_fleet:'93632185cc003b37b183268e013fcdb1',
+  om_hero:'7f9dde959dae5af34b08837dd5dc3163', p_hero:'2bdce7ea3e05c9ae2d12ebd3b0fe2112', sns_hero:'ee60cec5e2c17a2e7d152d125d54883f',
+   h_theory:'52bdc531a6c52e1261d951e89e72fbb6', h_prac:'186801ed1b2193ac59cf770cb278c823', fl_i4:'77aa68c2703c4cd2797fc370e8e54ae0', fl_bmw:'509bd8e760ac471d3506cb614172f7e4', fl_mc:'67b7a2a60796b960539fbcd52bff690d', in_k:'0691a4b0d41799a99aca5a978d879c5f', in_a:'d803d489982b6222916df7aefe6ebca6', bl_gear:'667e5dcbd7ea910f24ac188c66e77fb7', bl_nerv:'25b60ab55860c11aac4e8367bea8810d',
+  stv_hero:'5a4a7d2e368073dc1055936bdc7ea7c4', tg_hero:'52f6e8decbb46a3c5ff38cb4e81bb38f'
+})[k];
+
+const sv = (d, size = 18, extra = '') => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
+const I = {
+  arrow: sv('<path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>'),
+  check: sv('<path d="M20 6 9 17l-5-5"></path>', 16),
+  phone: sv('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"></path>', 16),
+  mail: sv('<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path>', 16),
+  pin: sv('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>', 16),
+  cal: sv('<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>', 16),
+  clock: sv('<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>', 16),
+  ext: sv('<path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>', 16),
+  play: sv('<circle cx="12" cy="12" r="10"></circle><path d="m10 8 6 4-6 4z"></path>'),
+  tag: sv('<path d="M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4z"></path><circle cx="7" cy="7" r="1.5"></circle>'),
+  user: sv('<circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>'),
+  mobile: sv('<rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path>'),
+  globe: sv('<circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"></path>'),
+  shield: sv('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path>'),
+  users: sv('<circle cx="9" cy="8" r="4"></circle><path d="M2 21a7 7 0 0 1 14 0"></path><path d="M16 4a4 4 0 0 1 0 8"></path><path d="M22 21a7 7 0 0 0-4-6.3"></path>', 22),
+  award: sv('<circle cx="12" cy="9" r="6"></circle><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"></path>', 22),
+  car: sv('<path d="M5 17H3v-5l2-5h14l2 5v5h-2"></path><circle cx="7.5" cy="17" r="2"></circle><circle cx="16.5" cy="17" r="2"></circle><path d="M9.5 17h5"></path>', 22),
+  build: sv('<path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path>', 22),
+  checkC: sv('<circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path>'),
+  star: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#E31119" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z"></path></svg>',
+  starG: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#D9D9D9" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.1 2 9.3l6.9-1z"></path></svg>',
+};
+const stars = (n) => `<span style="display:inline-flex;gap:2px">${I.star.repeat(n)}${I.starG.repeat(5 - n)}</span>`;
+
+const FONT = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">`;
+// Merged visual language: DriveX light cards + two-tone headings, Gozy dark split hero, bar buttons and divider grids. Skagen colours only.
+const CSS = `
+body{margin:0;background:#fff}
+a{color:#E31119}a:hover{color:#B80D14}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
+.wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}
+h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.035em;color:inherit;margin:0;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1.1 Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:1px solid transparent;cursor:pointer}
+.btn-red{background:#E31119;color:#fff;box-shadow:0 6px 16px rgba(227,17,25,0.22)}.btn-red:hover{background:#B80D14;color:#fff}
+.btn-line{border-color:#D9D9D9;color:#000;background:#fff}.btn-line:hover{border-color:#000;color:#000}
+.btn-white{background:#fff;color:#000}.btn-white:hover{background:#F6F6F6;color:#000}
+.btn-ghost{border-color:#3A3A3A;color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff;color:#fff}
+.dk .btn-line{background:transparent;border-color:#3A3A3A;color:#fff}.dk .btn-line:hover{border-color:#fff}
+.bars{display:flex;flex-wrap:wrap;gap:8px}
+.bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:60px;padding:0 20px;font-size:16px;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Inter,sans-serif;color:#3D3D3D}
+.pill i{width:6px;height:6px;border-radius:50%;background:#E31119;display:inline-block}
+.pill-dk{border-color:#2B2B2B;background:#161616;color:#CFCFCF}
+.ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center}
+.dcard{background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 10px 30px rgba(0,0,0,0.04)}
+.grid-dk{display:grid;gap:1px;background:#262626;border:1px solid #262626}.grid-dk>*{background:#0E0E0E}
+.card{text-decoration:none;color:#000;display:flex;flex-direction:column}.card:hover{color:#000}.card:hover img{transform:scale(1.03)}
+.card img{transition:transform .4s ease}
+.dk .st>div{border-color:#2B2B2B!important;background:#161616}.dk .st span{color:#9A9A9A!important}.dk .st span+span{color:#fff!important}
+@media (prefers-reduced-motion: reduce){.card img{transition:none}}
+@media (max-width:640px){.lic{flex-direction:row!important;align-items:center;padding:8px!important;gap:14px!important}.lic .th{width:96px;flex-shrink:0;aspect-ratio:1 / 1!important}
+.hs{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hs>*{scroll-snap-align:start}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}}
+`;
+
+const pill = (eb, dark = false) => `<span class="pill${dark ? ' pill-dk' : ''}"><i></i>${eb}</span>`;
+
+// Section header: small outlined pill, large medium-weight heading, optional red second line (DriveX), muted lead
+const head = (eb, h, lead, center = false, dark = false, hb = '') => `<div style="display:flex;flex-direction:column;gap:16px;${center ? 'align-items:center;text-align:center;' : ''}max-width:760px${center ? ';margin:0 auto' : ''}">
+${center ? pill(eb, dark).replace('class="pill', 'style="align-self:center" class="pill') : pill(eb, dark)}
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:${dark ? '#fff' : '#000'}">${h}${hb ? `<br><span style="color:#E31119">${hb}</span>` : ''}</h2>
+${lead ? `<p style="margin:0;font-size:17px;line-height:1.6;color:${dark ? '#A3A3A3' : '#6B6B6B'};max-width:620px">${lead}</p>` : ''}
+</div>`;
+
+// Inner page hero (Gozy split): dark, text sits at the bottom left, tall photo right, buttons become full-width bars
+const hero = (img, alt, eb, h1, lead, btns, chips = '') => `<section class="dk" style="background:#0E0E0E;color:#fff;padding:10px 0">
+<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:10px">
+<div class="hero-l" style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(28px,4vw,56px) clamp(16px,3vw,48px) clamp(20px,2vw,28px);min-height:min(620px,80vh);box-sizing:border-box">
+${pill(eb, true)}
+<h1 style="font-size:clamp(40px,5.2vw,76px);line-height:1.0;color:#fff;max-width:680px">${h1}</h1>
+<p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:540px">${lead}</p>
+${chips}
+<div class="bars">${btns}</div>
+</div>
+<div class="hero-img" style="position:relative;border-radius:6px;overflow:hidden;min-height:min(620px,80vh);background:#161616"><img src="${img}" alt="${alt}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+</section>`;
+
+// Fact chips row
+const facts = (list) => `<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:600px">${list.map(([k, v]) => `<div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6B6B6B">${k}</span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:19px;color:#000">${v}</span></div>`).join('')}</div>`;
+
+// FAQ (DriveX split): heading and ask button left, outlined cards with red plus right
+const faqBlock = (eb, h) => `<section style="padding:clamp(56px,8vw,112px) 0;background:#fff">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:24px">${head(eb, h, '')}<a class="btn btn-red" href="Kontakt.dc.html" style="align-self:flex-start">{{t.askQ}}</a></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
+<div class="dcard" style="overflow:hidden">
+<button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:0;background:#fff;cursor:pointer;text-align:left;font:500 16px/1.4 Inter,sans-serif;color:#000"><span>{{f.q}}</span><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:#E31119">{{f.sign}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:0 22px 22px;font-size:15px;line-height:1.65;color:#6B6B6B">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>`;
+const FAQ_JS = `const faq=(t.faq||[]).map((f,i)=>{const o=(s.open===undefined?0:s.open)===i;return Object.assign({},f,{open:o,sign:o?'\\u2212':'+',toggle:()=>this.setState({open:o?-1:i})});});`;
+
+// Closing CTA (Gozy image panel): full-bleed dark photo, centred pill, heading and small red button
+const ctaBand = (img, alt, h, p, btns) => `<section class="dk" style="background:#0E0E0E;padding:10px 0">
+<div class="wide"><div style="position:relative;border-radius:6px;overflow:hidden;background:#000;min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center">
+<img src="${img}" alt="${alt}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5">
+<div style="position:relative;padding:clamp(28px,5vw,64px) 20px;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:640px;color:#fff">
+<h2 style="font-size:clamp(32px,4.2vw,56px);line-height:1.04;color:#fff">${h}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#E6E6E6">${p}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${btns}</div>
+</div></div></div>
+</section>`;
+
+function page({ title, active, body, no, en, ex = 'const ex={};', h, w = 1440 }) {
+  return `<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>${title}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+${FONT}
+<style>${CSS}</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="${active}" hint-size="100%,116px"></dc-import>
+<main>
+${body}
+</main>
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${w},"height":${h}}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { const l = window.localStorage.getItem('skagen-lang'); if (l === 'en' || l === 'no') this.setState({ lang: l }); } catch (e) {}
+  }
+  dict() { return ${JSON.stringify({ no, en })}; }
+  renderVals() {
+    const s = this.state || {};
+    const lang = s.lang || 'no';
+    const t = Object.assign({ askQ: lang === 'en' ? 'Ask a question' : 'Still et spørsmål' }, this.dict()[lang]);
+    const setLang = (l) => { try { window.localStorage.setItem('skagen-lang', l); } catch (e) {} this.setState({ lang: l }); };
+    ${ex}
+    return Object.assign({ t, lang, setLang }, ex);
+  }
+}
+</script>
+</body>
+</html>
+`;
+}
+
+module.exports = { B, I, stars, FONT, CSS, pill, head, hero, facts, faqBlock, FAQ_JS, ctaBand, page };
