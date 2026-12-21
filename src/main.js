@@ -6,7 +6,7 @@ const no = {
   lead: 'Vi hjelper deg trygt fram til førerkortet, fra første kjøretime til førerprøven. Manuell eller automat, på norsk eller engelsk.',
   cta1: 'Bestill første kjøretime', cta2: 'Se priser',
   rating: '4,2 av 5 på Google', ratingSub: '44 anmeldelser',
-  altHero: 'Skagen Trafikkskole sin opplæringsbil parkert ved fjorden',
+  altHero: 'Kort film: kjøring på landevei, i skog og i mørket',
   chip1: 'Manuell og automat', chip2: 'To avdelinger', chip3: 'Undervisning på engelsk',
   stats: [{ n: '1998', l: 'Har lært bort trafikk siden' }, { n: '10 000+', l: 'Elever har tatt klasse B hos oss' }, { n: '23', l: 'Erfarne trafikklærere' }, { n: '2', l: 'Avdelinger, Stavanger og Sandnes' }],
   licEb: 'Velg førerkort', licH: 'Hva vil du ta lappen på?', licLead: 'Velg det som passer deg. Du ser alder, hva du trenger og pris med en gang.',
@@ -63,7 +63,7 @@ const en = {
   lead: 'We help you get your licence safely, from your first lesson to the driving test. Manual or automatic, in Norwegian or English.',
   cta1: 'Book your first lesson', cta2: 'See prices',
   rating: '4.2 out of 5 on Google', ratingSub: '44 reviews',
-  altHero: 'Skagen Trafikkskole training car parked by the fjord',
+  altHero: 'Short film: driving on country roads, through forest and at night',
   chip1: 'Manual and automatic', chip2: 'Two offices', chip3: 'Lessons in English',
   stats: [{ n: '1998', l: 'Teaching traffic since' }, { n: '10,000+', l: 'Class B students trained' }, { n: '23', l: 'Experienced instructors' }, { n: '2', l: 'Offices, Stavanger and Sandnes' }],
   licEb: 'Choose your licence', licH: 'What do you want to drive?', licLead: 'Pick what suits you. You see the age, what you need and the price straight away.',
@@ -230,7 +230,7 @@ const body = `
 </div>
 <div class="wrap" style="margin-top:clamp(36px,5vw,64px)">
 <div>
-<div class="hero-img" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><img src="${B('h_hero')}" alt="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<div class="hero-img" style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16 / 8;min-height:280px;background:#F6F6F6"><video src="${B('h_vid')}" poster="${B('h_vposter')}" autoplay muted loop playsinline preload="auto" aria-label="{{t.altHero}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111"></video></div>
 </div>
 </div>
 </section>
