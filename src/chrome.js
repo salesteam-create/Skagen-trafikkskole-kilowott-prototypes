@@ -33,7 +33,7 @@ const HT = {
   en: { lic: 'Licences', book: 'Book a lesson', student: 'Student login (TABS)', gift: 'Gift card', road: 'Road to your licence', langLabel: 'Choose language', menuOpen: 'Open menu', menuClose: 'Close menu', licHead: 'Choose your licence', all: 'See all prices', helpH: 'Not sure what you need?', helpP: 'Call us and we will help you choose.', quick: 'Shortcuts', more: 'Read more' },
 };
 const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{chevRot}};transition:transform .2s"><path d="m6 9 6 6 6-6"></path></svg>';
-const phoneRow = (city, num, tel) => `<a href="tel:${tel}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;min-height:44px;padding:0 14px;border-radius:10px;background:#1A1A1A;color:#fff;text-decoration:none;font-size:14px"><span style="color:#A3A3A3">${city}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">${I.phone}${num}</span></a>`;
+const phoneRow = (city, num, tel) => `<a href="tel:${tel}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;min-height:44px;padding:0 14px;border-radius:10px;background:#1A1A1A;color:#fff;text-decoration:none;font-size:16px"><span style="color:#A3A3A3">${city}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">${I.phone}${num}</span></a>`;
 
 const header = `<!doctype html>
 <html lang="nb">
@@ -57,7 +57,7 @@ ${logo(15, '9px 12px')}
 <sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a class="nl" href="{{l.href}}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:{{l.color}}">{{l.label}}</a></sc-for>
 </nav>
 ${langToggle}
-<a href="Bestill.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 20px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:15px;flex-shrink:0;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{book}}${I.arrow}</a>
+<a href="Bestill.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 20px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px;flex-shrink:0;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{book}}${I.arrow}</a>
 </sc-if>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
 <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
@@ -106,7 +106,7 @@ ${phoneRow('Sandnes', '51 66 21 84', '+4751662184')}
 <a href="tel:+4751567310" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:12px;color:#6B6B6B">Stavanger</span><span style="font-weight:600;font-size:15px">51 56 73 10</span></a>
 <a href="tel:+4751662184" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:12px;color:#6B6B6B">Sandnes</span><span style="font-weight:600;font-size:15px">51 66 21 84</span></a>
 </div>
-<a href="Bestill.dc.html" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:17px">{{book}}${I.arrow}</a>
+<a href="Bestill.dc.html" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px">{{book}}${I.arrow}</a>
 </nav>
 </sc-if>
 </header>
@@ -188,7 +188,7 @@ ${FONT}
 <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
 ${logo(15, '9px 12px')}
 <p style="margin:0;font-size:14px;line-height:1.6;color:#A3A3A3;max-width:280px">{{about}}</p>
-<a href="https://tabselev.no/login" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2E2E2E;color:#fff;text-decoration:none;font-weight:500;font-size:14px;box-sizing:border-box">{{student}}${I.ext}</a>
+<a href="https://tabselev.no/login" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2E2E2E;color:#fff;text-decoration:none;font-weight:500;font-size:16px;box-sizing:border-box">{{student}}${I.ext}</a>
 </div>
 <div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{licH}}</h3><sc-for list="{{lic}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
 <div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{infoH}}</h3><sc-for list="{{info}}" as="x" hint-placeholder-count="7"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
@@ -199,8 +199,8 @@ ${logo(15, '9px 12px')}
 </div>
 <div style="${C};padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A8A8A"><span>{{copy}}</span><span>{{ctaTitle}}</span></div>
 <div style="max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px) 10px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px">
-<a href="tel:+4751567310" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:17px;background:#E31119">{{callStv}}${I.phone}</a>
-<a href="tel:+4751662184" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:17px;background:#1A1A1A">{{callSns}}${I.phone}</a>
+<a href="tel:+4751567310" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:16px;background:#E31119">{{callStv}}${I.phone}</a>
+<a href="tel:+4751662184" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:16px;background:#1A1A1A">{{callSns}}${I.phone}</a>
 </div>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}"><div style="height:76px"></div></sc-if>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
