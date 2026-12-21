@@ -1,10 +1,10 @@
 const { B, I, FONT } = require('./lib');
 
 const C = 'max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box';
-const logo = (size, pad) => `<a href="Main.dc.html" aria-label="Skagen Trafikkskole" style="display:inline-flex;align-items:center;text-decoration:none;background:#E31119;color:#fff;border-radius:10px;padding:${pad};font-family:Google Sans Flex,system-ui,sans-serif;font-size:${size}px;letter-spacing:0.01em;flex-shrink:0;min-height:44px;box-sizing:border-box"><span style="font-weight:500">SKAGEN</span><span style="font-weight:800">TRAFIKKSKOLE</span></a>`;
+const logo = (size, pad) => `<a href="Main.dc.html" aria-label="Skagen Trafikkskole" class="hlogo" style="display:inline-flex;align-items:center;text-decoration:none;background:#E31119;color:#fff;border-radius:10px;padding:${pad};font-family:Google Sans Flex,system-ui,sans-serif;font-size:${size}px;letter-spacing:0.01em;flex-shrink:0;min-height:44px;box-sizing:border-box"><span style="font-weight:500">SKAGEN</span><span style="font-weight:800">TRAFIKKSKOLE</span></a>`;
 const langToggle = `<div role="group" aria-label="{{langLabel}}" class="lsw" style="display:inline-flex;align-items:center;gap:2px;flex-shrink:0;height:44px;padding:4px;border-radius:999px;background:#F2F2F2;box-sizing:border-box;font:600 14px Google Sans Flex,system-ui,sans-serif">
-<button class="tb" onClick="{{setNo}}" aria-pressed="{{isNo}}" lang="nb" style="min-width:44px;height:36px;padding:0 12px;border:0;border-radius:999px;background:{{noBg}};color:{{noFg}};font:inherit;letter-spacing:0.02em;cursor:pointer;transition:background .2s,color .2s">NO</button>
-<button class="tb" onClick="{{setEn}}" aria-pressed="{{isEn}}" lang="en" style="min-width:44px;height:36px;padding:0 12px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font:inherit;letter-spacing:0.02em;cursor:pointer;transition:background .2s,color .2s">EN</button>
+<button class="tb" onClick="{{setNo}}" aria-pressed="{{isNo}}" lang="nb" class="lgb" style="min-width:44px;height:36px;padding:0 12px;border:0;border-radius:999px;background:{{noBg}};color:{{noFg}};font:inherit;letter-spacing:0.02em;cursor:pointer;transition:background .2s,color .2s">NO</button>
+<button class="tb" onClick="{{setEn}}" aria-pressed="{{isEn}}" lang="en" class="lgb" style="min-width:44px;height:36px;padding:0 12px;border:0;border-radius:999px;background:{{enBg}};color:{{enFg}};font:inherit;letter-spacing:0.02em;cursor:pointer;transition:background .2s,color .2s">EN</button>
 </div>`;
 
 const LIC = {
@@ -48,7 +48,7 @@ ${FONT}
 <style>body{margin:0}.lsw button[aria-pressed="false"]:hover{color:#111!important;background:#E6E6E6!important}.lsw button:focus-visible{outline:2px solid #E31119;outline-offset:2px}.nl:hover{color:#E31119!important}.mi:hover .mi-img img{transform:scale(1.04)}.mi-img img{transition:transform .35s ease}.mi-ar{transition:background .2s ease,color .2s ease}.mi:hover .mi-ar{background:#E31119;color:#fff!important}.mi:focus-visible{outline:3px solid #E31119;outline-offset:3px}@media (prefers-reduced-motion: reduce){.mi-img img{transition:none}}</style>
 </helmet>
 <header onMouseLeave="{{licLeave}}" style="font-family:Google Sans Flex,system-ui,sans-serif;background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #EDEDED;color:#111">
-<div style="${C};height:80px;display:flex;align-items:center;gap:12px">
+<div class="hin" style="${C};height:80px;display:flex;align-items:center;gap:12px">
 ${logo(15, '9px 12px')}
 <sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
 <nav aria-label="Hovedmeny" style="display:flex;align-items:center;gap:4px;margin:0 auto">
@@ -119,7 +119,7 @@ ${phoneRow('Sandnes', '51 66 21 84', '+4751662184')}
 <script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["no","en"],"default":"no"},"active":{"editor":"text","default":"home"},"onLang":{"editor":null},"$preview":{"width":1440,"height":80}}'>
 class Component extends DCLogic {
   componentDidMount() {
-    this._r = () => { const n = window.innerWidth < 1100; if (n !== !!(this.state || {}).narrow) this.setState({ narrow: n }); };
+    this._r = () => { const n = window.innerWidth < 1200; if (n !== !!(this.state || {}).narrow) this.setState({ narrow: n }); };
     this._r();
     window.addEventListener('resize', this._r);
     this._k = (e) => { if (e.key === 'Escape' && (this.state || {}).lic) { clearTimeout(this._lt); this.setState({ lic: false }); } };

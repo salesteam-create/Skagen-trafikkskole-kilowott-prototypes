@@ -134,21 +134,21 @@
    "x": 0,
    "y": 25343,
    "w": 390,
-   "h": 21358,
+   "h": 21306,
    "is_interactive": true
   },
   "MobilPriser.dc.html": {
    "x": 470,
    "y": 25343,
    "w": 390,
-   "h": 5189,
+   "h": 5227,
    "is_interactive": true
   },
   "MobilBestill.dc.html": {
    "x": 940,
    "y": 25343,
    "w": 390,
-   "h": 3394,
+   "h": 3432,
    "is_interactive": true
   },
   "Header.dc.html": {
