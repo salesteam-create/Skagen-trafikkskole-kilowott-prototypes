@@ -12,6 +12,7 @@ const { B } = require('./lib');
 const blobs = {};
 for (const [id, name] of Object.entries(map)) blobs[id] = `../assets/images/${name}.jpg`;
 blobs[B('xmas').split('/_blob/')[1]] = '../assets/images/xmas_tree.webp';
+blobs[B('sleigh').split('/_blob/')[1]] = '../assets/images/xmas_sleigh.webp';
 blobs[B('h_vid').split('/_blob/')[1]] = '../assets/video/skagen-hero.mp4';
 const runtime = `window.__DC_BLOBS=${JSON.stringify(blobs)};\n` + fs.readFileSync(path.join(__dirname, 'dc-runtime.js'), 'utf8');
 fs.writeFileSync(path.join(out, 'support.js'), runtime);
