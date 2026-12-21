@@ -6,11 +6,11 @@ const OPT = `const opt=(arr,cur,key,dark)=>arr.map(([v,l])=>({label:l,on:cur===v
 
 // ================= PRISER
 const PR = {
-  b: [['Kjøretime, manuell', 'Driving lesson, manual', 1015, 1015], ['Kjøretime, automat', 'Driving lesson, automatic', 985, 985], ['Førerprøve med bil, manuell', 'Driving test with car, manual', 3050, 3050], ['Førerprøve med bil, automat', 'Driving test with car, automatic', 2950, 2950], ['Sikkerhetskurs på øvingsbane', 'Safety course on a training track', 7100, 7100], ['Trinnvurderinger og sikkerhetskurs på veg', 'Stage assessments and road safety course', null, null]],
+  b: [['Kjøretime, manuell', 'Driving lesson, manual', 1015, 1015], ['Kjøretime, automat', 'Driving lesson, automatic', 985, 985], ['Trinnvurdering trinn 2', 'Stage assessment 2', 1015, 1015], ['Trinnvurdering trinn 3', 'Stage assessment 3', 1355, 1355], ['Forbikjøring, inkl. teori', 'Overtaking, incl. theory', 2100, 2100], ['Sikkerhetskurs på øvingsbane, inkl. baneleie', 'Safety course on a training track, incl. track hire', 7100, 7100], ['4.1.1 Bilkjøringens risiko', '4.1.1 The risks of driving', 1100, 1100], ['4.1.2 Kjøring i landeveismiljø', '4.1.2 Driving on country roads', 5200, 5200], ['4.1.3 Planlegging og kjøring i variert miljø', '4.1.3 Planning and driving in varied settings', 4150, 4150], ['4.1.4 Refleksjon og oppsummering', '4.1.4 Reflection and summary', 1100, 1100], ['Kjøretentamen', 'Mock driving test', 2030, 2030], ['Førerprøve med bil, manuell', 'Driving test with car, manual', 3050, 3050], ['Førerprøve med bil, automat', 'Driving test with car, automatic', 2950, 2950], ['TABSgo undervisningsmateriell og filmer', 'TABSgo learning material and videos', 250, 250]],
   kurs: [['Trafikalt grunnkurs', 'Basic traffic course', 1950, 1950], ['Førstehjelp', 'First aid', 900, 900], ['Trafikant i mørket', 'Night-time traffic course', 2200, 2200], ['Nettbasert teorikurs', 'Online theory course', 2490, 2490], ['Nettbasert teorikurs på engelsk', 'Online theory course in English', 2900, 2900], ['Grunnkurs på engelsk', 'Basic course in English', 2300, 2300], ['Ledsagerkveld', 'Supervisor evening', 0, 0]],
-  mc: [['Klasse A, pakke', 'Class A, package', 27500, 27500], ['Klasse A2, pakke', 'Class A2, package', 23990, 23990], ['Fra A1 til A2', 'From A1 to A2', 15135, 15185], ['MC-teoribok', 'Motorcycle theory book', 398, 349], ['Klasse A1, pakke', 'Class A1, package', null, null]],
-  henger: [['Klasse BE, pakke', 'Class BE, package', 9500, 9500], ['Klasse B96, pakke', 'Class B96, package', 6500, 6500], ['Lastsikringskurs', 'Load securing course', 990, 1050]],
-  moped: [['Mopedbil AM147, pakke', 'Moped car AM147, package', 14200, 14200]],
+  mc: [['Klasse A, pakke', 'Class A, package', 27500, 27500], ['Klasse A2, pakke', 'Class A2, package', 23990, 23990], ['Fra A1 til A2', 'From A1 to A2', 15135, 15185], ['MC-teoribok', 'Motorcycle theory book', 398, 349], ['Grunnkurs MC', 'Motorcycle basic course', 1200, 1200], ['Kjøretime MC', 'Motorcycle riding lesson', 1150, 1150], ['Kjøretentamen A1', 'Mock test A1', 2300, 2300], ['Utvidelse fra A2 til A', 'Upgrade from A2 to A', 6250, 6250], ['Intercom Tour audiokit', 'Intercom Tour audio kit', 499, 499]],
+  henger: [['Klasse BE, pakke', 'Class BE, package', 9500, 9500], ['Klasse B96, pakke', 'Class B96, package', 6500, 6500], ['Lastsikringskurs', 'Load securing course', 990, 1050], ['Kjøretime med henger', 'Driving lesson with trailer', 1050, 1050], ['Sikkerhetskurs på veg', 'Safety course on the road', 3130, 3130], ['Førerprøve BE', 'Driving test BE', 3130, 3130]],
+  moped: [['Mopedbil AM147, pakke', 'Moped car AM147, package', 14200, 14200], ['Kjøretime mopedbil', 'Moped car driving lesson', 1015, 1015]],
 };
 const prNo = {
   eb: 'Priser 2026', h1: 'Hva koster lappen?', lead: 'Alle priser samlet på ett sted. Velg avdeling og førerkort, eller regn ut et anslag for klasse B.', alt: 'Ratt og instrumentpanel i en BMW fra Skagen Trafikkskole',
@@ -20,8 +20,8 @@ const prNo = {
   tabs: [['b', 'Klasse B'], ['kurs', 'Teori og kurs'], ['mc', 'Motorsykkel'], ['henger', 'Henger'], ['moped', 'Mopedbil']],
   calcEb: 'Priskalkulator', calcH: 'Regn ut et anslag for klasse B', calcLead: 'Antall kjøretimer varierer fra elev til elev. Flytt glidebryteren for å se hva det betyr for prisen.',
   gearL: 'Girkasse', gears: [['manual', 'Manuell'], ['auto', 'Automat']], lessonsL: 'Antall kjøretimer', lessonsU: 'timer',
-  lines: ['Kjøretimer', 'Trafikalt grunnkurs', 'Førstehjelp', 'Trafikant i mørket', 'Sikkerhetskurs på øvingsbane', 'Førerprøve med bil'],
-  total: 'Anslått totalpris', calcNote: 'Trinnvurderinger, sikkerhetskurs på veg og gebyrer til Statens vegvesen kommer i tillegg. [Legg inn priser fra TABS.]',
+  lines: ['Kjøretimer', 'Trafikalt grunnkurs', 'Førstehjelp', 'Trafikant i mørket', 'Trinnvurdering trinn 2 og 3', 'Sikkerhetskurs på øvingsbane', 'Sikkerhetskurs på veg (4.1.1 til 4.1.4)', 'Førerprøve med bil'],
+  total: 'Anslått totalpris', calcNote: 'Gebyrer til Statens vegvesen for teoriprøve, førerprøve og førerkort kommer i tillegg. Prisene er hentet fra prislisten vår.',
   sum: 'Ditt anslag', sumBtn: 'Bestill første kjøretime', officeNames: { stv: 'Stavanger', sns: 'Sandnes' },
 };
 const prEn = {
@@ -32,8 +32,8 @@ const prEn = {
   tabs: [['b', 'Class B'], ['kurs', 'Theory and courses'], ['mc', 'Motorcycle'], ['henger', 'Trailer'], ['moped', 'Moped car']],
   calcEb: 'Price calculator', calcH: 'Estimate your class B cost', calcLead: 'The number of lessons varies from student to student. Move the slider to see what it means for the price.',
   gearL: 'Gearbox', gears: [['manual', 'Manual'], ['auto', 'Automatic']], lessonsL: 'Number of driving lessons', lessonsU: 'lessons',
-  lines: ['Driving lessons', 'Basic traffic course', 'First aid', 'Night-time traffic course', 'Safety course on a training track', 'Driving test with car'],
-  total: 'Estimated total', calcNote: 'Stage assessments, the road safety course and fees to the Norwegian Public Roads Administration come on top. [Add prices from TABS.]',
+  lines: ['Driving lessons', 'Basic traffic course', 'First aid', 'Night-time traffic course', 'Stage assessments 2 and 3', 'Safety course on a training track', 'Safety course on the road (4.1.1 to 4.1.4)', 'Driving test with car'],
+  total: 'Estimated total', calcNote: 'Fees to the Norwegian Public Roads Administration for the theory test, driving test and licence come on top. Prices are from our price list.',
   sum: 'Your estimate', sumBtn: 'Book your first lesson', officeNames: { stv: 'Stavanger', sns: 'Sandnes' },
 };
 const priserBody = `${hero(B('p_hero'), '{{t.alt}}', '{{t.eb}}', '{{t.h1}}', '{{t.lead}}', `<a class="btn btn-red" href="#kalkulator">{{t.calcBtn}}${I.arrow}</a><a class="btn btn-line" href="Bestill.dc.html">{{t.book}}</a>`)}
@@ -74,7 +74,7 @@ const office=s.office||'stv', tab=s.tab||'b', gear=s.gear||'manual', lessons=s.l
 const en=lang==='en'; const fmt=(n)=>(en?n.toLocaleString('en-US'):n.toLocaleString('nb-NO').replace(/[\\u00a0\\u202f]/g,' '))+' kr';
 const rows=PR[tab].map(r=>{const v=office==='sns'?r[3]:r[2];return {name:en?r[1]:r[0],price:v===null?t.tbd:(v===0?t.free:fmt(v)),color:v===null?'#616161':'#000',diff:r[2]!==r[3]};});
 const lp=gear==='auto'?985:1015, tp=gear==='auto'?2950:3050;
-const vals=[lessons*lp,1950,900,2200,7100,tp];
+const vals=[lessons*lp,1950,900,2200,lp+(gear==='auto'?1315:1355),7100,11550,tp];
 const lines=t.lines.map((k,i)=>({k:i===0?(k+' ('+lessons+' × '+fmt(lp)+')'):k,v:fmt(vals[i])}));
 const ex={rows,lines,lessons,total:fmt(vals.reduce((a,b)=>a+b,0)),isSns:office==='sns',officeName:t.officeNames[office],
  offices:[['stv','Stavanger'],['sns','Sandnes']].map(([v,l])=>({label:l,on:office===v,bg:office===v?'#E31119':'transparent',pick:()=>this.setState({office:v})})),

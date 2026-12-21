@@ -8,7 +8,7 @@ const no = {
   rating: '4,2 av 5 på Google', ratingSub: '44 anmeldelser',
   altHero: 'Kort film fra luften: boligområde ved fjorden og en bro over vannet i skumringen',
   chip1: 'Manuell og automat', chip2: 'To avdelinger', chip3: 'Undervisning på engelsk',
-  stats: [{ n: '1998', l: 'Har lært bort trafikk siden' }, { n: '10 000+', l: 'Elever har tatt klasse B hos oss' }, { n: '23', l: 'Erfarne trafikklærere' }, { n: '2', l: 'Avdelinger, Stavanger og Sandnes' }],
+  stats: [{ n: '10 355', l: 'Elever i klasse B siden 1998' }, { n: '5 967', l: 'Elever på trafikalt grunnkurs' }, { n: '977', l: 'Elever på BE og B96' }, { n: '110 %', l: 'Service, alltid' }],
   licEb: 'Velg førerkort', licH: 'Hva vil du ta lappen på?', licLead: 'Velg det som passer deg. Du ser alder, hva du trenger og pris med en gang.',
   lic: [
     { name: 'Bil, klasse B', age: 'Øvelseskjøring fra 16 år', price: 'Fra 985 kr per time', desc: 'Manuell eller automat. Trafikklæreren tilpasser timene til deg.', href: 'Bil.dc.html', img: B('h_b'), alt: 'Hvit opplæringsbil fra Skagen Trafikkskole på landevei' },
@@ -65,7 +65,7 @@ const en = {
   rating: '4.2 out of 5 on Google', ratingSub: '44 reviews',
   altHero: 'Short aerial film: a neighbourhood by the fjord and a bridge over the water at dusk',
   chip1: 'Manual and automatic', chip2: 'Two offices', chip3: 'Lessons in English',
-  stats: [{ n: '1998', l: 'Teaching traffic since' }, { n: '10,000+', l: 'Class B students trained' }, { n: '23', l: 'Experienced instructors' }, { n: '2', l: 'Offices, Stavanger and Sandnes' }],
+  stats: [{ n: '10,355', l: 'Class B students since 1998' }, { n: '5,967', l: 'Students on the basic traffic course' }, { n: '977', l: 'Students on BE and B96' }, { n: '110%', l: 'Service, always' }],
   licEb: 'Choose your licence', licH: 'What do you want to drive?', licLead: 'Pick what suits you. You see the age, what you need and the price straight away.',
   lic: [
     { name: 'Car, class B', age: 'Practice driving from 16', price: 'From 985 kr per lesson', desc: 'Manual or automatic. Your instructor adapts the lessons to you.', href: 'Bil.dc.html', img: B('h_b'), alt: 'White Skagen Trafikkskole training car on a country road' },

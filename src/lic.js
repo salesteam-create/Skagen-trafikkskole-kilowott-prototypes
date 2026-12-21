@@ -74,6 +74,7 @@ const bil = mk({
     { q: 'Når kan jeg begynne?', a: 'Du kan ta trafikalt grunnkurs fra du er 15 og øvelseskjøre fra 16 år. Det lønner seg å starte tidlig.' },
     { q: 'Kan jeg kjøre før eller etter skolen?', a: 'Ja. Vi kan ta timer tidlig om morgenen, i fritimer eller etter skolen. Du bestiller selv i TABS-appen.' },
     { q: 'Kan jeg ha timene på engelsk?', a: 'Ja, alle teorikurs og kjøretimer kan tas på engelsk.' },
+    { q: 'Hvordan lærer jeg sikkerhetskontroll?', a: 'Som elev hos oss logger du inn på teorifilm.no og ser filmen om sikkerhetskontroll. Der finner du også filmer og teorioppgaver til alle øvelsene i læreplanen.' },
     { q: 'Hva koster lappen totalt?', a: 'Det avhenger av hvor mange timer du trenger. Bruk priskalkulatoren på prissiden for et anslag.' },
   ],
 }, {
@@ -104,6 +105,7 @@ const bil = mk({
     { q: 'When can I start?', a: 'You can take the basic traffic course from 15 and practise driving from 16. It pays to start early.' },
     { q: 'Can I drive before or after school?', a: 'Yes. We can do lessons early in the morning, in free periods or after school. You book yourself in the TABS app.' },
     { q: 'Can I have lessons in English?', a: 'Yes, all theory courses and driving lessons are available in English.' },
+    { q: 'How do I learn the safety check?', a: 'As our student you log in to teorifilm.no and watch the video about the safety check. There you also find videos and theory questions for every exercise in the curriculum.' },
     { q: 'What does the licence cost in total?', a: 'It depends on how many lessons you need. Use the price calculator on the prices page for an estimate.' },
   ],
 });
@@ -160,7 +162,7 @@ const am = mk({
   facts: [{ k: 'Alder', v: 'Fra 16 år' }, { k: 'Pakke', v: '14 200 kr' }, { k: 'Krav', v: 'Trafikalt grunnkurs' }],
   cardsEb: 'Pris', cardsH: 'AM147-pakken', cardsLead: 'Én pris for opplæringen, så du vet hva det koster før du starter.',
   cards: [
-    card({ name: 'AM147-pakke', price: '14 200 kr', badge: 'Fast pris', note: 'Samlet pakke for førerkort på mopedbil.', items: ['[Bekreft hva pakken inneholder]', '[Antall kjøretimer i pakken]', '[Er førerprøven inkludert?]'] }, K),
+    card({ name: 'AM147-pakke', price: '14 200 kr', badge: 'Fast pris', note: 'Samlet pakke for førerkort på mopedbil.', items: ['Grunnleggende kjøretøybehandling', 'Sikkerhetskurs i trafikk, del 1 og 2', 'Sikkerhetskurs på veg', 'Kjøretimer ved behov kommer i tillegg'] }, K),
     card({ name: 'Trafikalt grunnkurs', price: '1 950 kr', note: 'Må være fullført før opplæringen. Kan tas fra 15 år.', items: ['Inkludert førstehjelp og mørkekjøring som egne deler', 'Se datoer under kurs'] }),
   ],
   priceNote: 'Samme pris i Stavanger og Sandnes.',
@@ -171,7 +173,7 @@ const am = mk({
   facts: [{ k: 'Age', v: 'From 16' }, { k: 'Package', v: '14,200 kr' }, { k: 'Requires', v: 'Basic traffic course' }],
   cardsEb: 'Price', cardsH: 'The AM147 package', cardsLead: 'One price for the training, so you know the cost before you start.',
   cards: [
-    card({ name: 'AM147 package', price: '14,200 kr', badge: 'Fixed price', note: 'One package for a moped car licence.', items: ['[Confirm what the package includes]', '[Number of lessons in the package]', '[Is the driving test included?]'] }, K),
+    card({ name: 'AM147 package', price: '14,200 kr', badge: 'Fixed price', note: 'One package for a moped car licence.', items: ['Basic vehicle handling', 'Safety course in traffic, parts 1 and 2', 'Safety course on the road', 'Extra lessons if needed cost extra'] }, K),
     card({ name: 'Basic traffic course', price: '1,950 kr', note: 'Must be finished before training. Can be taken from 15.', items: ['First aid and night-time traffic as separate parts', 'See dates under courses'] }),
   ],
   priceNote: 'Same price in Stavanger and Sandnes.',
@@ -189,11 +191,11 @@ const mc = mk({
   facts: [{ k: 'A1 lett MC', v: 'Fra 16 år' }, { k: 'A2 mellomtung', v: 'Fra 18 år' }, { k: 'A tung MC', v: 'Fra 24 år' }],
   cardsEb: 'Pakker', cardsH: 'Velg MC-klasse', cardsLead: 'Klasse A kan tas fra 20 år hvis du har hatt A2 i minst to år.',
   cards: [
-    card({ name: 'Klasse A2', price: '23 990 kr', note: 'Mellomtung motorsykkel. Fra 18 år.', items: ['Samlet opplæringspakke', 'Lån av motorsykkel og utstyr [bekreft]', 'Erfarne MC-lærere'] }),
-    card({ name: 'Klasse A', price: '27 500 kr', badge: 'Full frihet', note: 'Tung motorsykkel uten effektgrense.', items: ['Fra 24 år, eller 20 år med A2 i to år', 'Samlet opplæringspakke', 'Lån av motorsykkel [bekreft]'] }, K),
-    card({ name: 'Fra A1 til A2', price: '15 135 kr', note: 'For deg som allerede har A1. I Sandnes 15 185 kr.', items: ['Oppgradering til A2', 'Fra 18 år', 'Kortere vei til større sykkel'] }),
+    card({ name: 'Klasse A2', price: '23 990 kr', note: 'Mellomtung motorsykkel. Fra 18 år.', items: ['Grunnkurs og 5 kjøretimer', 'Trinnvurdering trinn 2 og 3', 'Sikkerhetskurs i presis kjøreteknikk og på veg', 'Førerprøve'] }),
+    card({ name: 'Klasse A', price: '27 500 kr', badge: 'Full frihet', note: 'Tung motorsykkel uten effektgrense.', items: ['Grunnkurs og 5 kjøretimer', 'Trinnvurdering trinn 2 og 3', 'Sikkerhetskurs i presis kjøreteknikk og på veg', 'Førerprøve'] }, K),
+    card({ name: 'Fra A1 til A2', price: '15 135 kr', note: 'For deg som allerede har A1. I Sandnes 15 185 kr.', items: ['Utvidelseskurs uten ny førerprøve', 'Sikkerhetskurs i presis kjøreteknikk inkl. baneleie', 'Sikkerhetskurs på veg', 'Kan starte når du har hatt A1 i ett år'] }),
   ],
-  priceNote: 'MC-teoribok: 398 kr i Stavanger, 349 kr i Sandnes. Pris for A1-pakke: [legg inn pris].',
+  priceNote: 'Pakkene forutsetter at hele beløpet betales ved oppstart. Ekstra kjøretimer, baneleie hos KNA Kartring og gebyr til trafikkstasjonen kommer i tillegg. A1 tas med enkelttimer og kurs, se prislisten. Tips: Se filmen «Full Kontroll» fra NMCU (Norsk Motorsykkel Union), gjerne sammen med ledsager.',
   stEb: 'Opplæringen', stH: 'Fra grunnkurs til førerprøve', stLead: '',
   steps: [{ n: '01', h: 'Trafikalt grunnkurs', p: 'Obligatorisk for alle som ikke har førerkort fra før.' }, { n: '02', h: 'Grunnleggende ferdigheter', p: 'Balanse, bremsing og styring på lukket område.' }, { n: '03', h: 'Trafikal del', p: 'Kjøring i trafikk og sikkerhetskurs på bane.' }, { n: '04', h: 'Sikkerhetskurs på veg', p: 'Avsluttende opplæring før praktisk førerprøve.' }],
 }, {
@@ -201,11 +203,11 @@ const mc = mk({
   facts: [{ k: 'A1 light', v: 'From 16' }, { k: 'A2 medium', v: 'From 18' }, { k: 'A heavy', v: 'From 24' }],
   cardsEb: 'Packages', cardsH: 'Choose your class', cardsLead: 'Class A can be taken from 20 if you have held A2 for at least two years.',
   cards: [
-    card({ name: 'Class A2', price: '23,990 kr', note: 'Medium motorcycle. From 18.', items: ['One training package', 'Motorcycle and gear on loan [confirm]', 'Experienced motorcycle instructors'] }),
-    card({ name: 'Class A', price: '27,500 kr', badge: 'Full freedom', note: 'Heavy motorcycle with no power limit.', items: ['From 24, or 20 with A2 for two years', 'One training package', 'Motorcycle on loan [confirm]'] }, K),
-    card({ name: 'From A1 to A2', price: '15,135 kr', note: 'For riders who already hold A1. In Sandnes 15,185 kr.', items: ['Upgrade to A2', 'From 18', 'A shorter road to a bigger bike'] }),
+    card({ name: 'Class A2', price: '23,990 kr', note: 'Medium motorcycle. From 18.', items: ['Basic course and 5 riding lessons', 'Stage assessments 2 and 3', 'Safety courses in precise riding technique and on the road', 'Driving test'] }),
+    card({ name: 'Class A', price: '27,500 kr', badge: 'Full freedom', note: 'Heavy motorcycle with no power limit.', items: ['Basic course and 5 riding lessons', 'Stage assessments 2 and 3', 'Safety courses in precise riding technique and on the road', 'Driving test'] }, K),
+    card({ name: 'From A1 to A2', price: '15,135 kr', note: 'For riders who already hold A1. In Sandnes 15,185 kr.', items: ['Upgrade course with no new driving test', 'Precise riding technique course, track hire included', 'Safety course on the road', 'Start once you have held A1 for one year'] }),
   ],
-  priceNote: 'Motorcycle theory book: 398 kr in Stavanger, 349 kr in Sandnes. A1 package price: [add price].',
+  priceNote: 'Packages are paid in full when lessons start. Extra lessons, track hire at KNA Kartring and the traffic station fee come on top. A1 is taken with single lessons and courses, see the price list. Tip: watch the film «Full Kontroll» from NMCU (the Norwegian Motorcycle Union), ideally with your supervisor.',
   stEb: 'The training', stH: 'From basic course to test', stLead: '',
   steps: [{ n: '01', h: 'Basic traffic course', p: 'Mandatory for anyone without a licence already.' }, { n: '02', h: 'Basic skills', p: 'Balance, braking and steering in a closed area.' }, { n: '03', h: 'Driving in traffic', p: 'Riding in traffic and a safety course on a track.' }, { n: '04', h: 'Road safety course', p: 'Final training before the practical test.' }],
 });
@@ -221,8 +223,8 @@ const be = mk({
   facts: [{ k: 'Krav', v: 'Førerkort klasse B' }, { k: 'B96', v: 'Fra 6 500 kr' }, { k: 'BE', v: 'Fra 9 500 kr' }],
   cardsEb: 'Velg klasse', cardsH: 'B96 eller BE?', cardsLead: 'Vi hjelper deg å finne ut hva du trenger ut fra bilen og hengeren du skal bruke.',
   cards: [
-    card({ name: 'B96', price: '6 500 kr', note: 'Når bil og henger til sammen veier mellom 3 500 og 4 250 kg.', items: ['Kurs uten førerprøve', 'Passer for mange campingvogner', 'Krever klasse B'] }),
-    card({ name: 'BE', price: '9 500 kr', badge: 'Mest fleksibel', note: 'Tyngre henger, opptil 3 500 kg tillatt totalvekt på hengeren.', items: ['Opplæring og førerprøve', 'Hestehenger, store båter og maskiner', 'Krever klasse B'] }, K),
+    card({ name: 'B96', price: '6 500 kr', note: 'Når bil og henger til sammen veier mellom 3 500 og 4 250 kg.', items: ['Trinnvurdering trinn 2 og 3', 'Sikkerhetskurs på veg', 'Lastsikringskurs', 'Ingen førerprøve'] }),
+    card({ name: 'BE', price: '9 500 kr', badge: 'Mest fleksibel', note: 'Tyngre henger, opptil 3 500 kg tillatt totalvekt på hengeren.', items: ['Trinnvurdering trinn 2 og 3', 'Sikkerhetskurs på veg', 'Lastsikringskurs', 'Førerprøve'] }, K),
     card({ name: 'Lastsikringskurs', price: '990 kr', note: 'Lær å sikre last riktig. I Sandnes 1 050 kr.', items: ['Teori og praksis', 'Nyttig for alle som frakter last'] }),
   ],
   priceNote: 'Vektgrensene er forenklet. Sjekk vognkortet til bil og henger, eller spør oss.',
@@ -231,8 +233,8 @@ const be = mk({
   facts: [{ k: 'Requires', v: 'Class B licence' }, { k: 'B96', v: 'From 6,500 kr' }, { k: 'BE', v: 'From 9,500 kr' }],
   cardsEb: 'Choose your class', cardsH: 'B96 or BE?', cardsLead: 'We help you work out what you need based on the car and trailer you will use.',
   cards: [
-    card({ name: 'B96', price: '6,500 kr', note: 'When car and trailer together weigh between 3,500 and 4,250 kg.', items: ['Course without a driving test', 'Fits many caravans', 'Requires class B'] }),
-    card({ name: 'BE', price: '9,500 kr', badge: 'Most flexible', note: 'Heavier trailers, up to 3,500 kg permitted total weight on the trailer.', items: ['Training and driving test', 'Horse trailers, big boats and machines', 'Requires class B'] }, K),
+    card({ name: 'B96', price: '6,500 kr', note: 'When car and trailer together weigh between 3,500 and 4,250 kg.', items: ['Stage assessments 2 and 3', 'Safety course on the road', 'Load securing course', 'No driving test'] }),
+    card({ name: 'BE', price: '9,500 kr', badge: 'Most flexible', note: 'Heavier trailers, up to 3,500 kg permitted total weight on the trailer.', items: ['Stage assessments 2 and 3', 'Safety course on the road', 'Load securing course', 'Driving test'] }, K),
     card({ name: 'Load securing course', price: '990 kr', note: 'Learn to secure loads properly. In Sandnes 1,050 kr.', items: ['Theory and practice', 'Useful for anyone carrying loads'] }),
   ],
   priceNote: 'Weight limits are simplified. Check the registration documents for your car and trailer, or ask us.',
