@@ -4,7 +4,7 @@ const no = {
   eyebrow: 'Stavanger og Sandnes · siden 1998',
   h1a: 'Trafikkskole i Stavanger og Sandnes', h1b: 'siden 1998',
   lead: 'Vi hjelper deg trygt fram til førerkortet, fra første kjøretime til førerprøven. Manuell eller automat, på norsk eller engelsk.',
-  cta1: 'Bestill første kjøretime', cta2: 'Se priser',
+  cta1: 'Bestill første kjøretime', cta2: 'Se priser', giftChip: 'Julegavetips: kjøp gavekort', gcEb: 'Julegavetips', gcH: 'Gi bort et gavekort', gcP: 'Gi bort kjøretimer, kurs eller et valgfritt beløp. Vi sender gavekortet digitalt, eller du kan hente det hos oss.', gcBtn: 'Bestill gavekort', gcMore: 'Les mer', gcCard: 'Gavekort', gcAmt: 'Du velger beløpet',
   rating: '4,2 av 5 på Google', ratingSub: '44 anmeldelser',
   altHero: 'Kort film fra luften: boligområde ved fjorden og en bro over vannet i skumringen',
   chip1: 'Manuell og automat', chip2: 'To avdelinger', chip3: 'Undervisning på engelsk',
@@ -61,7 +61,7 @@ const en = {
   eyebrow: 'Stavanger and Sandnes · since 1998',
   h1a: 'Driving school in Stavanger and Sandnes', h1b: 'since 1998',
   lead: 'We help you get your licence safely, from your first lesson to the driving test. Manual or automatic, in Norwegian or English.',
-  cta1: 'Book your first lesson', cta2: 'See prices',
+  cta1: 'Book your first lesson', cta2: 'See prices', giftChip: 'Christmas gift idea: buy a gift card', gcEb: 'Christmas gift idea', gcH: 'Give a gift card', gcP: 'Give driving lessons, a course or any amount. We send the gift card digitally, or you can pick it up from us.', gcBtn: 'Order a gift card', gcMore: 'Read more', gcCard: 'Gift card', gcAmt: 'You choose the amount',
   rating: '4.2 out of 5 on Google', ratingSub: '44 reviews',
   altHero: 'Short aerial film: a neighbourhood by the fjord and a bridge over the water at dusk',
   chip1: 'Manual and automatic', chip2: 'Two offices', chip3: 'Lessons in English',
@@ -229,6 +229,7 @@ const tile = (img, alt, label, href) => `<a class="card" href="${href}" style="p
 const body = `
 <section style="background:#fff;padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,56px)">
 <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.4vw,28px)">
+<a href="#gavekort" style="display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 8px 0 16px;border-radius:999px;background:#FFF1F1;color:#000;text-decoration:none;font-size:15px;font-weight:500"><span style="width:7px;height:7px;border-radius:50%;background:#E31119"></span>{{t.giftChip}}<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#E31119;color:#fff">${I.arrow}</span></a>
 <h1 style="font-size:clamp(30px,7.6vw,78px);line-height:1.04;letter-spacing:-0.045em;color:#111;max-width:980px;text-wrap:balance">{{t.h1a}}<br><span style="color:#E31119">{{t.h1b}}</span></h1>
 <p style="margin:0;font-size:clamp(17px,1.4vw,18px);line-height:1.75;color:#6B6B6B;max-width:560px">{{t.lead}}</p>
 <div class="hcta" style="display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;margin-top:4px"><div style="display:flex;justify-content:center;align-items:center;height:44px"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if></div>
@@ -374,6 +375,24 @@ ${head('{{t.stepsEb}}', '{{t.stepsH}}', '{{t.stepsLead}}', true, true, '{{t.step
 </div>
 </section>
 
+<section id="gavekort" style="${sec};padding-top:0;scroll-margin-top:96px"><div class="wrap">
+<style>.gc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);border-radius:24px;background:#E31119;color:#fff;padding:clamp(28px,5vw,64px);overflow:hidden}.gc-art{position:relative;height:300px}@media (max-width:900px){.gc{grid-template-columns:1fr}.gc-art{height:230px}}</style>
+<div class="gc">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<span style="padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.16);font-size:14px;font-weight:600;color:#fff">{{t.gcEb}}</span>
+<h2 style="font-size:clamp(32px,4.2vw,56px);line-height:1.04;letter-spacing:-0.03em;color:#fff;margin:0">{{t.gcH}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#FFE3E4;max-width:460px">{{t.gcP}}</p>
+<div class="bars" style="margin-top:6px"><a class="btn" href="Kontakt.dc.html" style="background:#fff;color:#000;flex:0 1 auto">{{t.gcBtn}}${I.arrow}</a><a class="btn" href="Om.dc.html#gavekort" style="background:rgba(0,0,0,0.18);color:#fff;flex:0 1 auto">{{t.gcMore}}</a></div>
+</div>
+<div class="gc-art" aria-hidden="true">
+<div style="position:absolute;right:4%;top:6%;width:min(340px,78%);aspect-ratio:1.586;border-radius:18px;transform:rotate(8deg);background:#0E0E0E;box-shadow:0 24px 50px rgba(0,0,0,0.25)"></div>
+<div style="position:absolute;left:6%;bottom:6%;width:min(340px,78%);aspect-ratio:1.586;border-radius:18px;transform:rotate(-6deg);background:#fff;color:#000;box-shadow:0 28px 60px rgba(0,0,0,0.3);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700;letter-spacing:0.02em"><span style="color:#E31119">SKAGEN</span>TRAFIKKSKOLE</span><span style="width:10px;height:10px;border-radius:50%;background:#E31119"></span></div>
+<div><div style="font-family:Google Sans Flex,system-ui,sans-serif;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-0.02em">{{t.gcCard}}</div><div style="font-size:13px;color:#6B6B6B;margin-top:4px">{{t.gcAmt}}</div></div>
+</div>
+</div>
+</div>
+</div></section>
 <section class="dk" style="${sec};background:#0E0E0E;color:#fff">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.kursEb}}', '{{t.kursH}}', '{{t.kursNote}}', false, true, '{{t.kursH2}}')}<a class="btn btn-ghost" href="Kurs.dc.html" style="flex:none">{{t.kursAll}}${I.arrow}</a></div>
