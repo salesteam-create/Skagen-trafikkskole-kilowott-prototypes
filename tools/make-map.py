@@ -1,6 +1,7 @@
 # Builds src/mapdata.json (SVG paths) from Kartverket boundaries (via robhop/fylker-og-kommuner, CC BY 4.0).
 # usage: python3 tools/make-map.py <dir with Norge-S, Fylker-S, Kommuner-M geojson>
 import json, math, sys, os
+from shapely.geometry import Polygon, shape, mapping
 D = sys.argv[1]
 def load(n): return json.load(open(os.path.join(D, n + '.geojson')))['features']
 def polys(g): return [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
@@ -50,6 +51,9 @@ Q = lambda lon, lat: ((lon - LON0) * k * ds, (LAT1 - lat) * ds)
 Qc = lambda lon, lat: (min(max(Q(lon, lat)[0], -30), DW + 30), min(max(Q(lon, lat)[1], -30), DH + 30))
 bx = [P(LON0, LAT1), P(LON1, LAT1), P(LON1, LAT0), P(LON0, LAT0)]
 out['ov']['box'] = [round(min(p[0] for p in bx), 1), round(min(p[1] for p in bx), 1), round(max(p[0] for p in bx), 1), round(max(p[1] for p in bx), 1)]
+# Sandnes town outline as Google Maps draws it (Forus south to Ganddal, Lura to Stangeland), traced by hand;
+# intersected with the Kartverket boundary so the fjord shore stays exact
+SNS = [(5.7187, 58.88643), (5.7478, 58.88193), (5.74666, 58.87873), (5.74345, 58.87398), (5.74162, 58.87161), (5.74482, 58.86901), (5.75009, 58.86687), (5.75009, 58.85383), (5.74437, 58.85146), (5.74551, 58.85051), (5.7352, 58.84079), (5.72603, 58.83013), (5.71687, 58.81827), (5.71114, 58.81057), (5.70541, 58.81353), (5.69854, 58.81946), (5.6935, 58.8242), (5.69395, 58.83724), (5.70358, 58.84672), (5.70495, 58.85265), (5.70495, 58.85798), (5.70999, 58.86569), (5.71458, 58.87161), (5.71687, 58.87873)]
 det = {'w': DW, 'h': round(DH, 1), 'ctx': ''}
 for f in load('Kommuner-L'):
     n = f['properties']['name']; inb = False
@@ -59,9 +63,11 @@ for f in load('Kommuner-L'):
         if inb: break
     if not inb: continue
     # Towns only: Stavanger city (mainland plus Hundvag and Buoy, not Rennesoy, Finnoy or the outer islands);
-    # Sandnes west of Hogsfjorden (the old Forsand municipality along Lysefjorden is left out)
+    # Sandnes as the town outline below
     if n == 'Stavanger': det['stv'] = path(f['geometry'], Q, 0.45, 3, lambda x, y: y < 59.02 and x < 5.80); det['ctx'] += path(f['geometry'], Qc, 0.8, 4, lambda x, y: not (y < 59.02 and x < 5.80))
-    elif n == 'Sandnes': det['sns'] = path(f['geometry'], Q, 0.45, 3, lambda x, y: x < 6.0); det['ctx'] += path(f['geometry'], Qc, 0.8, 4, lambda x, y: x >= 6.0)
+    elif n == 'Sandnes':
+        g = shape(f['geometry']); town = Polygon(SNS)
+        det['sns'] = path(mapping(g.intersection(town)), Q, 0.45, 20); det['ctx'] += path(mapping(g.difference(town)), Qc, 0.8, 4)
     else: det['ctx'] += path(f['geometry'], Qc, 0.8, 4)
 # Office pins (approximate street positions) and label anchors
 det['pins'] = {'stv': [round(v, 1) for v in Q(5.7389, 58.9717)], 'sns': [round(v, 1) for v in Q(5.7348, 58.8519)]}

@@ -25,6 +25,7 @@ new = r'''<section style="${sec}">
 .om-ov{position:absolute;right:16px;bottom:16px;width:112px;padding:10px;border-radius:16px;background:rgba(255,255,255,0.94);box-shadow:0 10px 30px rgba(0,0,0,0.08);display:flex;flex-direction:column;gap:6px}
 .om-ov svg{display:block;width:100%;height:auto;overflow:visible}
 .om-ov span{font-size:12px;line-height:1.2;color:#6B6B6B}.om-ovr{transform-box:fill-box;transform-origin:center;animation:omPing 2.6s var(--me,ease) infinite}
+.om-gm{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#000;font:500 16px Google Sans Flex,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.10);transition:transform .3s var(--me,ease),box-shadow .3s ease}.om-gm:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,0.14)}.om-gm:focus-visible{outline:2px solid #E31119;outline-offset:2px}.om-gm svg{width:18px;height:18px;color:#E31119}
 .om-attr{position:absolute;left:14px;bottom:10px;font-size:11px;color:#7A8591}
 .om-side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .om-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:#F2F2F2}
@@ -36,7 +37,7 @@ new = r'''<section style="${sec}">
 .om-card.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .05s,transform .6s var(--me,ease) .05s,visibility 0s}
 .om-card .om-img img{transform:scale(1.06);transition:transform 1.2s var(--me,ease)}
 .om-card.on .om-img img{transform:none}
-@media (max-width:900px){.om-grid{grid-template-columns:1fr}.om-map{min-height:0;aspect-ratio:800 / 621}.om-ov{width:60px;padding:6px;right:10px;bottom:10px;border-radius:12px}.om-ov span{display:none}.om-lab{font-size:28px;stroke-width:7px}.om-pin circle{r:12px}.om-attr{font-size:10px}}
+@media (max-width:900px){.om-grid{grid-template-columns:1fr}.om-map{min-height:0;aspect-ratio:800 / 621}.om-ov{width:60px;padding:6px;right:10px;bottom:10px;border-radius:12px}.om-ov span{display:none}.om-lab{font-size:28px;stroke-width:7px}.om-pin circle{r:12px}.om-attr{font-size:10px}.om-gm{top:10px;right:10px;padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.om-card,.om-card.on,.om-card .om-img img,.om-reg{transition:none}.om-pin.on .om-ring{animation:none}}
 </style>
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
@@ -51,6 +52,7 @@ ${head('{{t.locEb}}', '{{t.locH}}', '{{t.locLead}}', false, false, '{{t.locH2}}'
 <g class="{{pinSnsCls}}" onClick="{{selSns}}"><circle class="om-ring" cx="NX" cy="NY" r="7"></circle><circle class="om-dot" cx="NX" cy="NY" r="7"></circle><text class="om-lab" x="NLX" y="NLY">Sandnes</text></g>
 </svg>
 <div class="om-ov" aria-hidden="true"><svg viewBox="0 0 OW OH"><path d="NOR" fill="#D5DBE1"></path><circle cx="BX" cy="BY" r="15" fill="none" stroke="#E31119" stroke-width="3"></circle><circle class="om-ovr" cx="BX" cy="BY" r="7" fill="#E31119"></circle><circle cx="BX" cy="BY" r="7" fill="#E31119"></circle></svg><span>{{t.mapInset}}</span></div>
+<a class="om-gm" href="{{gmHref}}" target="_blank" rel="noopener" aria-label="{{gmAria}}">${I.pin}{{t.mapOpen}}</a>
 <span class="om-attr">{{t.mapAttr}}</span>
 </div>
 <div class="om-side">
@@ -89,9 +91,15 @@ s = s[:a] + new + s[b:]
 # texts
 if 'mapLabel' not in s: s = s.replace("offer: '15 % rabatt", "mapLabel: 'Kart over Stavanger og Sandnes. Velg en avdeling.', mapInset: 'Stavanger-regionen i Rogaland', mapAttr: 'Kart: Kartverket (CC BY 4.0)', offer: '15 % rabatt", 1)
 if s.count('mapLabel') < 2: s = s.replace("offer: '15% off", "mapLabel: 'Map of Stavanger and Sandnes. Choose an office.', mapInset: 'The Stavanger region in Rogaland', mapAttr: 'Map: Kartverket (CC BY 4.0)', offer: '15% off", 1)
+if "mapOpen: '" not in s:
+    s = s.replace("mapLabel: 'Kart over", "mapOpen: 'Åpne i Google Maps', mapLabel: 'Kart over", 1)
+    s = s.replace("mapLabel: 'Map of", "mapOpen: 'Open in Google Maps', mapLabel: 'Map of", 1)
 # logic
 lg = "const off=s.off||'stv';const selStv=()=>this.setState({off:'stv'});const selSns=()=>this.setState({off:'sns'});const kk=(f)=>(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}};const offIsStv=off==='stv',offIsSns=off==='sns';const offStvCls='om-reg'+(offIsStv?' on':''),offSnsCls='om-reg'+(offIsSns?' on':''),pinStvCls='om-pin'+(offIsStv?' on':''),pinSnsCls='om-pin'+(offIsSns?' on':''),cardStvCls='om-card'+(offIsStv?' on':''),cardSnsCls='om-card'+(offIsSns?' on':''),keyStv=kk(selStv),keySns=kk(selSns),offPS=offIsStv?'true':'false',offPN=offIsSns?'true':'false';"
 a2 = "const ex={rev,"
 if 'const off=s.off' not in s: s = s.replace(a2, lg + "const ex={offPS,offPN,selStv,selSns,keyStv,keySns,offIsStv,offIsSns,offStvCls,offSnsCls,pinStvCls,pinSnsCls,cardStvCls,cardSnsCls,rev,")
+open(R + 'src/main.js', 'w').write(s)
+if 'const gmHref' not in s:
+    s = s.replace("const ex={offPS,", "const gmHref='https://www.google.com/maps/search/?api=1&query='+(offIsStv?'Skagen+Trafikkskole+Kannikgata+22+4008+Stavanger':'Skagen+Trafikkskole+J%C3%A6rveien+15+4319+Sandnes');const gmAria=t.mapOpen+': '+(offIsStv?'Stavanger':'Sandnes');const ex={gmHref,gmAria,offPS,", 1)
 open(R + 'src/main.js', 'w').write(s)
 print('ok', 'DW' in new, len(new))
