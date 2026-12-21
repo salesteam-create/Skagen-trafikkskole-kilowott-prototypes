@@ -11,11 +11,11 @@ const no = {
   stats: [{ n: '1998', l: 'Har lært bort trafikk siden' }, { n: '10 000+', l: 'Elever har tatt klasse B hos oss' }, { n: '23', l: 'Erfarne trafikklærere' }, { n: '2', l: 'Avdelinger, Stavanger og Sandnes' }],
   licEb: 'Velg førerkort', licH: 'Hva vil du ta lappen på?', licLead: 'Velg det som passer deg. Du ser alder, hva du trenger og pris med en gang.',
   lic: [
-    { name: 'Bil, klasse B', age: 'Øvelseskjøring fra 16 år', price: 'Fra 985 kr per time', href: 'Bil.dc.html', img: B('h_b'), alt: 'Hvit opplæringsbil fra Skagen Trafikkskole på landevei' },
-    { name: 'Trafikalt grunnkurs', age: 'Fra 15 år, første steg', price: 'Fra 1 950 kr', href: 'Grunnkurs.dc.html', img: B('h_tg'), alt: 'Ung elev som studerer teori på laptop' },
-    { name: 'Mopedbil, AM147', age: 'Fra 16 år', price: 'Pakke 14 200 kr', href: 'Mopedbil.dc.html', img: B('h_am'), alt: 'Liten elbil fra Skagen Trafikkskole i bygate' },
-    { name: 'Motorsykkel', age: 'A1 fra 16 år, A2 fra 18 år', price: 'A2 fra 23 990 kr', href: 'Motorsykkel.dc.html', img: B('h_mc'), alt: 'Opplæringsmotorsykkel parkert foran hvitt hus' },
-    { name: 'Bil og henger', age: 'BE og B96, når du har B', price: 'Fra 6 500 kr', href: 'Henger.dc.html', img: B('h_be'), alt: 'Bil som trekker campingvogn på åpen vei' },
+    { name: 'Bil, klasse B', age: 'Øvelseskjøring fra 16 år', price: 'Fra 985 kr per time', desc: 'Manuell eller automat. Trafikklæreren tilpasser timene til deg.', href: 'Bil.dc.html', img: B('h_b'), alt: 'Hvit opplæringsbil fra Skagen Trafikkskole på landevei' },
+    { name: 'Trafikalt grunnkurs', age: 'Fra 15 år, første steg', price: 'Fra 1 950 kr', desc: 'Teori, førstehjelp og trafikant i mørket. Første steg mot lappen.', href: 'Grunnkurs.dc.html', img: B('h_tg'), alt: 'Ung elev som studerer teori på laptop' },
+    { name: 'Mopedbil, AM147', age: 'Fra 16 år', price: 'Pakke 14 200 kr', desc: 'Førerkort for mopedbil, en trygg start på egne hjul.', href: 'Mopedbil.dc.html', img: B('h_am'), alt: 'Liten elbil fra Skagen Trafikkskole i bygate' },
+    { name: 'Motorsykkel', age: 'A1 fra 16 år, A2 fra 18 år', price: 'A2 fra 23 990 kr', desc: 'Opplæring i klasse A1, A2 og A med erfarne trafikklærere.', href: 'Motorsykkel.dc.html', img: B('h_mc'), alt: 'Opplæringsmotorsykkel parkert foran hvitt hus' },
+    { name: 'Bil og henger', age: 'BE og B96, når du har B', price: 'Fra 6 500 kr', desc: 'For deg som skal trekke tilhenger eller campingvogn.', href: 'Henger.dc.html', img: B('h_be'), alt: 'Bil som trekker campingvogn på åpen vei' },
   ],
   whyEb: 'Hvorfor Skagen', whyH: 'Mer enn kjøretimer', whyLead: 'Dette får du hos oss, uten at du må spørre om det.',
   altWhy: 'Trafikklærerne i Skagen Trafikkskole samlet foran kontoret',
@@ -68,11 +68,11 @@ const en = {
   stats: [{ n: '1998', l: 'Teaching traffic since' }, { n: '10,000+', l: 'Class B students trained' }, { n: '23', l: 'Experienced instructors' }, { n: '2', l: 'Offices, Stavanger and Sandnes' }],
   licEb: 'Choose your licence', licH: 'What do you want to drive?', licLead: 'Pick what suits you. You see the age, what you need and the price straight away.',
   lic: [
-    { name: 'Car, class B', age: 'Practice driving from 16', price: 'From 985 kr per lesson', href: 'Bil.dc.html', img: B('h_b'), alt: 'White Skagen Trafikkskole training car on a country road' },
-    { name: 'Basic traffic course', age: 'From 15, the first step', price: 'From 1,950 kr', href: 'Grunnkurs.dc.html', img: B('h_tg'), alt: 'Young student studying theory on a laptop' },
-    { name: 'Moped car, AM147', age: 'From 16', price: 'Package 14,200 kr', href: 'Mopedbil.dc.html', img: B('h_am'), alt: 'Small Skagen Trafikkskole electric car in a city street' },
-    { name: 'Motorcycle', age: 'A1 from 16, A2 from 18', price: 'A2 from 23,990 kr', href: 'Motorsykkel.dc.html', img: B('h_mc'), alt: 'Training motorcycle parked in front of a white house' },
-    { name: 'Car and trailer', age: 'BE and B96, once you have B', price: 'From 6,500 kr', href: 'Henger.dc.html', img: B('h_be'), alt: 'Car towing a caravan on an open road' },
+    { name: 'Car, class B', age: 'Practice driving from 16', price: 'From 985 kr per lesson', desc: 'Manual or automatic. Your instructor adapts the lessons to you.', href: 'Bil.dc.html', img: B('h_b'), alt: 'White Skagen Trafikkskole training car on a country road' },
+    { name: 'Basic traffic course', age: 'From 15, the first step', price: 'From 1,950 kr', desc: 'Theory, first aid and night-time traffic. The first step to your licence.', href: 'Grunnkurs.dc.html', img: B('h_tg'), alt: 'Young student studying theory on a laptop' },
+    { name: 'Moped car, AM147', age: 'From 16', price: 'Package 14,200 kr', desc: 'A moped car licence, a safe start on your own wheels.', href: 'Mopedbil.dc.html', img: B('h_am'), alt: 'Small Skagen Trafikkskole electric car in a city street' },
+    { name: 'Motorcycle', age: 'A1 from 16, A2 from 18', price: 'A2 from 23,990 kr', desc: 'Training for class A1, A2 and A with experienced instructors.', href: 'Motorsykkel.dc.html', img: B('h_mc'), alt: 'Training motorcycle parked in front of a white house' },
+    { name: 'Car and trailer', age: 'BE and B96, once you have B', price: 'From 6,500 kr', desc: 'For anyone who needs to tow a trailer or caravan.', href: 'Henger.dc.html', img: B('h_be'), alt: 'Car towing a caravan on an open road' },
   ],
   whyEb: 'Why Skagen', whyH: 'More than driving lessons', whyLead: 'This is included with us, without you having to ask.',
   altWhy: 'The Skagen Trafikkskole instructors gathered outside the office',
@@ -249,16 +249,24 @@ const body = `
 </div>
 </section>
 
-<section style="${sec};background:#F6F6F6">
+<section style="${sec}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">${head('{{t.licEb}}', '{{t.licH}}', '{{t.licLead}}', false, false, '{{t.licH2}}')}<a class="btn btn-line" href="Priser.dc.html">{{t.licAll}}${I.arrow}</a></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:1px;background:#E3E3E3;border:1px solid #E3E3E3;border-radius:16px;overflow:hidden">
-<sc-for list="{{t.lic}}" as="x" hint-placeholder-count="5"><div class="lic" style="background:#fff;padding:20px;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1"><a href="{{x.href}}" style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:21px;line-height:1.15;color:#000;text-decoration:none">{{x.name}}</a><span style="font-size:14px;color:#6B6B6B;line-height:1.45">{{x.age}}</span>
-<span style="font-size:15px;font-weight:600;color:#000;margin-top:6px">{{x.price}}</span>
-<span style="display:flex;gap:8px;margin-top:6px"><a href="Bestill.dc.html" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:6px;background:#E31119;color:#fff;text-decoration:none;font-size:14px;font-weight:500">{{t.pick}}</a><a href="{{x.href}}" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;color:#000;text-decoration:none;font-size:14px;font-weight:500">{{t.more}}</a></span></div>
-<a class="card th" href="{{x.href}}" style="border-radius:10px;overflow:hidden;aspect-ratio:4 / 3;background:#F6F6F6"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></a>
-</div></sc-for>
+<div class="lcg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px">
+<sc-for list="{{t.lic}}" as="x" hint-placeholder-count="5"><a class="card lc" href="{{x.href}}" style="background:#F1F1F1;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:22px;color:#111">
+<span style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+<span style="display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#111;padding-top:2px"><span aria-hidden="true" style="width:12px;height:12px;border-radius:3px;background:#E31119;flex-shrink:0"></span>{{x.age}}</span>
+<span class="lc-img" style="width:min(250px,48%);flex-shrink:0;aspect-ratio:25 / 12;border-radius:6px;overflow:hidden;background:#E3E3E3"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span>
+</span>
+<span style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:auto">
+<span style="display:flex;flex-direction:column;gap:10px;min-width:0">
+<span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.035em;font-size:clamp(26px,2.4vw,32px);line-height:1.1">{{x.name}}</span>
+<span style="font-size:16px;line-height:1.55;color:#3D3D3D;max-width:340px">{{x.desc}}</span>
+<span style="font-size:15px;font-weight:600;color:#E31119">{{x.price}}</span>
+</span>
+<span aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0">${I.arrow}</span>
+</span>
+</a></sc-for>
 </div>
 </div>
 </section>

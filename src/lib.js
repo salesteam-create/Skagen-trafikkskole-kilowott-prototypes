@@ -64,11 +64,12 @@ h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.035em;c
 .grid-dk{display:grid;gap:1px;background:#262626;border:1px solid #262626}.grid-dk>*{background:#0E0E0E}
 .card{text-decoration:none;color:#000;display:flex;flex-direction:column}.card:hover{color:#000}.card:hover img{transform:scale(1.03)}
 .card img{transition:transform .4s ease}
+.lc:hover{background:#EAEAEA!important}.lcg>.lc:last-child:nth-child(odd){grid-column:1 / -1}
 .dk .st>div{border-color:#2B2B2B!important;background:#161616}.dk .st span{color:#9A9A9A!important}.dk .st span+span{color:#fff!important}
 @media (prefers-reduced-motion: reduce){.card img{transition:none}}
 @media (max-width:640px){.lic{flex-direction:row!important;align-items:center;padding:8px!important;gap:14px!important}.lic .th{width:96px;flex-shrink:0;aspect-ratio:1 / 1!important}
 .hs{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hs>*{scroll-snap-align:start}
-.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}.lc{padding:16px!important}}
 `;
 
 const pill = (eb, dark = false) => `<span class="pill${dark ? ' pill-dk' : ''}"><i></i>${eb}</span>`;
