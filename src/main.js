@@ -117,7 +117,7 @@ const en = {
 
 
 Object.assign(no, {
-  h1a: 'Ta førerkortet med trygghet i', h1b: 'Stavanger og Sandnes',
+  h1a: 'Ta lappen trygt i', h1b: 'Stavanger og Sandnes',
   tileA: 'Se alle priser', tileB: 'Møt trafikklærerne',
   stmtEb: 'Hvem vi er',
   stmt: 'Skagen Trafikkskole har lært bort trafikk i Stavanger og Sandnes siden 1998. Erfarne trafikklærere, manuell og automat, og undervisning på norsk eller engelsk.',
@@ -131,7 +131,7 @@ Object.assign(no, {
   ctaEb: 'Kom i gang', parEb2: 'For foreldre', parP2: 'Gratis ledsagerkveld på ca. to timer. Du får L-skilt, ekstra speil og tips til god øvelseskjøring.',
 });
 Object.assign(en, {
-  h1a: 'Get your driving licence with confidence in', h1b: 'Stavanger and Sandnes',
+  h1a: 'Learn to drive safely in', h1b: 'Stavanger and Sandnes',
   tileA: 'See all prices', tileB: 'Meet the instructors',
   stmtEb: 'Who we are',
   stmt: 'Skagen Trafikkskole has taught traffic in Stavanger and Sandnes since 1998. Experienced instructors, manual and automatic, and lessons in Norwegian or English.',
@@ -223,10 +223,10 @@ const tile = (img, alt, label, href) => `<a class="card" href="${href}" style="p
 const body = `
 <section style="background:#fff;padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,56px)">
 <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,2.4vw,28px)">
-<h1 style="font-size:clamp(40px,5.4vw,78px);line-height:1.04;letter-spacing:-0.045em;color:#111;max-width:980px">{{t.h1a}}<br><span style="color:#E31119">{{t.h1b}}</span></h1>
+<h1 style="font-size:clamp(30px,7.6vw,78px);line-height:1.04;letter-spacing:-0.045em;color:#111;max-width:980px;text-wrap:balance">{{t.h1a}}<br><span style="color:#E31119">{{t.h1b}}</span></h1>
 <p style="margin:0;font-size:clamp(16px,1.35vw,18px);line-height:1.75;color:#6B6B6B;max-width:560px">{{t.lead}}</p>
 <div style="display:flex;justify-content:center"><sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadge('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadge('Google Rating', '4.2', 4, 20)}</sc-if></div>
-<a class="btn btn-red" href="Bestill.dc.html" style="min-height:52px;padding:0 26px;font-size:16px">{{t.cta1}}${I.arrow}</a>
+<a class="btn btn-red" href="Bestill.dc.html" style="padding:0 24px;font-size:16px">{{t.cta1}}${I.arrow}</a>
 </div>
 </section>
 
@@ -238,11 +238,11 @@ const body = `
 <div class="vtx wrap">
 <div class="vtop">
 <span class="pill pill-dk" style="background:rgba(0,0,0,0.35)"><i></i>{{t.stmtEb}}</span>
-<p style="margin:0;font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.03em;font-size:clamp(24px,2.5vw,34px);line-height:1.2;color:#fff;max-width:600px;text-shadow:0 2px 20px rgba(0,0,0,0.35)">{{t.stmt}}</p>
+<p style="margin:0;font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.03em;font-size:clamp(24px,2.5vw,34px);line-height:1.2;color:#fff;max-width:600px;text-shadow:0 2px 20px rgba(0,0,0,0.35)">{{t.stmt}}</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red" href="Om.dc.html">{{t.stmtB1}}</a><a class="btn btn-ghost" href="Lappen.dc.html" style="background:rgba(0,0,0,0.3)">{{t.stmtB2}}</a></div>
 </div>
 <div class="st vst">
-<sc-for list="{{stats}}" as="x" hint-placeholder-count="4"><div style="padding:clamp(16px,1.8vw,22px) clamp(14px,1.6vw,22px) 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;border-top:1px solid rgba(255,255,255,0.32)"><span style="color:#E31119;display:flex"><sc-if value="{{x.a}}" hint-placeholder-val="{{true}}">${I.award}</sc-if><sc-if value="{{x.b}}" hint-placeholder-val="{{false}}">${I.users}</sc-if><sc-if value="{{x.c}}" hint-placeholder-val="{{false}}">${I.car}</sc-if><sc-if value="{{x.d}}" hint-placeholder-val="{{false}}">${I.build}</sc-if></span><span class="vn" style="font-family:'Inter Tight',Inter,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,48px);letter-spacing:-0.04em;color:#fff;line-height:1;font-variant-numeric:tabular-nums">{{x.n}}</span><span style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4">{{x.l}}</span></div></sc-for>
+<sc-for list="{{stats}}" as="x" hint-placeholder-count="4"><div style="padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span class="vn" style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:400;font-size:clamp(40px,4.4vw,60px);letter-spacing:-0.04em;color:#fff;line-height:1;font-variant-numeric:tabular-nums">{{x.n}}</span><span style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.4">{{x.l}}</span></div></sc-for>
 </div>
 </div>
 
@@ -260,7 +260,7 @@ const body = `
 </span>
 <span style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:auto">
 <span style="display:flex;flex-direction:column;gap:10px;min-width:0">
-<span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.035em;font-size:clamp(26px,2.4vw,32px);line-height:1.1">{{x.name}}</span>
+<span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.035em;font-size:clamp(26px,2.4vw,32px);line-height:1.1">{{x.name}}</span>
 <span style="font-size:16px;line-height:1.55;color:#3D3D3D;max-width:340px">{{x.desc}}</span>
 <span style="font-size:15px;font-weight:600;color:#E31119">{{x.price}}</span>
 </span>
@@ -294,7 +294,7 @@ ${head('{{t.whyEb}}', '{{t.whyH}}', '{{t.whyLead}}', true, false, '{{t.whyH2}}')
 <div class="wrap" style="display:flex;flex-direction:column;gap:48px;align-items:center">
 ${head('{{t.stepsEb}}', '{{t.stepsH}}', '{{t.stepsLead}}', true, true, '{{t.stepsH2}}')}
 <div style="width:100%;max-width:960px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1px;background:#262626;border:1px solid #262626">
-<sc-for list="{{t.steps}}" as="x" hint-placeholder-count="4"><div class="pad-sm" style="background:#0E0E0E;padding:40px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px"><span style="width:44px;height:44px;border-radius:10px;border:1px solid #2E2E2E;color:#E31119;display:flex;align-items:center;justify-content:center;font:500 15px Inter,sans-serif">{{x.n}}</span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:22px;color:#fff">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#A3A3A3;max-width:340px">{{x.p}}</span></div></sc-for>
+<sc-for list="{{t.steps}}" as="x" hint-placeholder-count="4"><div class="pad-sm" style="background:#0E0E0E;padding:40px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px"><span style="width:44px;height:44px;border-radius:10px;border:1px solid #2E2E2E;color:#E31119;display:flex;align-items:center;justify-content:center;font:500 15px Google Sans Flex,system-ui,sans-serif">{{x.n}}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:22px;color:#fff">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#A3A3A3;max-width:340px">{{x.p}}</span></div></sc-for>
 </div>
 <a class="btn btn-red" href="Lappen.dc.html">{{t.stepsCta}}${I.arrow}</a>
 </div>
@@ -308,7 +308,7 @@ ${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', true, false, '{{t.prH2}}')}
 <sc-if value="{{p.hot}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:#E31119;color:#fff;font-size:12px;font-weight:600;white-space:nowrap">{{p.badge}}</span></sc-if>
 <span style="font-weight:600;font-size:17px">{{p.name}}</span>
 <div style="display:flex;flex-direction:column;gap:10px;flex:1"><sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><span style="display:flex;gap:10px;font-size:14px;line-height:1.5;color:#3D3D3D"><span style="color:#E31119;flex-shrink:0;margin-top:2px;display:flex">${I.check}</span>{{it}}</span></sc-for></div>
-<span style="display:flex;align-items:baseline;gap:6px"><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.03em;font-size:34px">{{p.price}}</span><span style="font-size:14px;color:#6B6B6B">{{p.unit}}</span></span>
+<span style="display:flex;align-items:baseline;gap:6px"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.03em;font-size:34px">{{p.price}}</span><span style="font-size:14px;color:#6B6B6B">{{p.unit}}</span></span>
 <a class="btn btn-red" href="Bestill.dc.html" style="width:100%">{{t.book}}</a>
 </div></sc-for>
 </div>
@@ -320,7 +320,7 @@ ${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', true, false, '{{t.prH2}}')}
 <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
 <div style="display:flex;flex-direction:column;gap:24px;position:sticky;top:24px">${head('{{t.kursEb}}', '{{t.kursH}}', '{{t.kursNote}}', false, false, '{{t.kursH2}}')}<a class="btn btn-red" href="Kurs.dc.html" style="align-self:flex-start">{{t.kursAll}}${I.arrow}</a></div>
 <div style="display:flex;flex-direction:column;gap:12px">
-<sc-for list="{{t.kurs}}" as="x" hint-placeholder-count="3"><div class="dcard pad-sm" style="padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><span class="ic" style="width:56px;height:56px;border-radius:12px;flex-direction:column;gap:0"><span style="font:600 15px Inter,sans-serif">{{x.d}}</span><span style="font:500 11px Inter,sans-serif;opacity:.85">{{x.m}}</span></span><div style="flex:1 1 200px;display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:16px;color:#000">{{x.h}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6B6B6B">${I.pin}{{x.o}} · {{x.p}}</span></div><a class="btn btn-line" href="Kurs.dc.html" style="min-height:44px">{{t.signup}}</a></div></sc-for>
+<sc-for list="{{t.kurs}}" as="x" hint-placeholder-count="3"><div class="dcard pad-sm" style="padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><span class="ic" style="width:56px;height:56px;border-radius:12px;flex-direction:column;gap:0"><span style="font:600 15px Google Sans Flex,system-ui,sans-serif">{{x.d}}</span><span style="font:500 11px Google Sans Flex,system-ui,sans-serif;opacity:.85">{{x.m}}</span></span><div style="flex:1 1 200px;display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:16px;color:#000">{{x.h}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6B6B6B">${I.pin}{{x.o}} · {{x.p}}</span></div><a class="btn btn-line" href="Kurs.dc.html" style="min-height:44px">{{t.signup}}</a></div></sc-for>
 </div>
 </div>
 </section>
@@ -329,9 +329,9 @@ ${head('{{t.prEb}}', '{{t.prH}}', '{{t.prLead}}', true, false, '{{t.prH2}}')}
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
 ${head('{{t.inEb}}', '{{t.inH}}', '{{t.inLead}}', true, false, '{{t.inH2}}')}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
-<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#EDEDED"><img src="${B('in_k')}" alt="{{t.inAltK}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Kristine Thunestveit</span><span style="font-size:15px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;min-height:52px;margin-top:16px">{{t.bookWith}} Kristine</a></div></div></div>
-<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#EDEDED"><img src="${B('in_a')}" alt="{{t.inAltA}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Annette Skagen</span><span style="font-size:15px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;min-height:52px;margin-top:16px">{{t.bookWith}} Annette</a></div></div></div>
-<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#0E0E0E;color:#fff;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#161616"><img src="${B('h_why')}" alt="{{t.altWhy}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px">{{t.inTeamN}} {{t.inTeam}}</span><span style="font-size:15px;line-height:1.6;color:#A3A3A3;flex:1">{{t.inTeamP}}</span><a class="btn btn-red" href="Om.dc.html" style="width:100%;min-height:52px;margin-top:16px">{{t.inTeamB}}${I.arrow}</a></div></div></div>
+<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#EDEDED"><img src="${B('in_k')}" alt="{{t.inAltK}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Kristine Thunestveit</span><span style="font-size:15px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;margin-top:16px">{{t.bookWith}} Kristine</a></div></div></div>
+<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#F8F8F8;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#EDEDED"><img src="${B('in_a')}" alt="{{t.inAltA}}" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;filter:grayscale(1)"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;color:#111">Annette Skagen</span><span style="font-size:15px;line-height:1.6;color:#6B6B6B;flex:1">{{t.inNote}}</span><a class="btn btn-red" href="Bestill.dc.html" style="width:100%;margin-top:16px">{{t.bookWith}} Annette</a></div></div></div>
+<div style="padding:10px;border-radius:26px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04),0 16px 40px rgba(0,0,0,0.06);display:flex"><div style="flex:1;border-radius:18px;background:#0E0E0E;color:#fff;display:flex;flex-direction:column;overflow:hidden"><div style="aspect-ratio:37 / 29;border-radius:18px;overflow:hidden;background:#161616"><img src="${B('h_why')}" alt="{{t.altWhy}}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div style="padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px">{{t.inTeamN}} {{t.inTeam}}</span><span style="font-size:15px;line-height:1.6;color:#A3A3A3;flex:1">{{t.inTeamP}}</span><a class="btn btn-red" href="Om.dc.html" style="width:100%;margin-top:16px">{{t.inTeamB}}${I.arrow}</a></div></div></div>
 </div>
 </div>
 </section>
@@ -358,7 +358,7 @@ ${head('{{t.revEb}}', '{{t.revH}}', '', true, false, '{{t.revH2}}')}
 <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">${head('{{t.arEb}}', '{{t.arH}}', '', false, true, '{{t.arH2}}')}<a class="btn btn-ghost" href="Lappen.dc.html">{{t.arAll}}${I.arrow}</a></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:1px;background:#262626;border:1px solid #262626">
-<sc-for list="{{t.ar}}" as="x" hint-placeholder-count="2"><a class="card" href="{{x.href}}" style="background:#0E0E0E;color:#fff;padding:14px;display:flex;flex-direction:row;flex-wrap:wrap;gap:20px;align-items:stretch"><span style="flex:0 0 200px;max-width:100%;border-radius:6px;overflow:hidden;aspect-ratio:4 / 3;background:#161616"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span><span style="flex:1 1 200px;display:flex;flex-direction:column;gap:10px;padding:6px 0"><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:22px;line-height:1.2;color:#fff">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#A3A3A3">{{x.p}}</span><span style="margin-top:auto;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px">{{t.readMore}}</span></span></a></sc-for>
+<sc-for list="{{t.ar}}" as="x" hint-placeholder-count="2"><a class="card" href="{{x.href}}" style="background:#0E0E0E;color:#fff;padding:14px;display:flex;flex-direction:row;flex-wrap:wrap;gap:20px;align-items:stretch"><span style="flex:0 0 200px;max-width:100%;border-radius:6px;overflow:hidden;aspect-ratio:4 / 3;background:#161616"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"></span><span style="flex:1 1 200px;display:flex;flex-direction:column;gap:10px;padding:6px 0"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:22px;line-height:1.2;color:#fff">{{x.h}}</span><span style="font-size:14px;line-height:1.6;color:#A3A3A3">{{x.p}}</span><span style="margin-top:auto;font-size:14px;color:#fff;text-decoration:underline;text-underline-offset:4px">{{t.readMore}}</span></span></a></sc-for>
 </div>
 </div>
 </section>
@@ -408,11 +408,13 @@ const vidMove=()=>{if(!s.vh)this.setState({vh:true});clearTimeout(this._vt);this
 const vidLeave=()=>{clearTimeout(this._vt);if(s.vh)this.setState({vh:false});};
 const vidLabel=vidPaused?(lang==='en'?'Play video':'Spill av video'):(lang==='en'?'Pause video':'Pause video');
 const ex={why,stats,pr,faq,isNo:lang==='no',isEn:lang==='en',vidPaused,vidPlaying:!vidPaused,vidToggle,vidLabel,vidCls,vidMove,vidLeave};`;
-const mount = `const boot=()=>{const box=document.getElementById('skVBox');if(!box){this._vn=(this._vn||0)+1;if(this._vn<50)setTimeout(boot,100);return;}
+const mount = String.raw`const boot=()=>{const box=document.getElementById('skVBox');if(!box){this._vn=(this._vn||0)+1;if(this._vn<50)setTimeout(boot,100);return;}
 if(this._vbox===box)return;this._vbox=box;
 const rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-const set=(p)=>{box.setAttribute('data-j','');p=rm?1:Math.max(0,Math.min(1,p));box.style.setProperty('--p',p.toFixed(3));if(p>0.62){box.setAttribute('data-x','');count();}else box.removeAttribute('data-x');};
-const count=()=>{if(this._vc||rm)return;this._vc=true;const els=[].slice.call(box.querySelectorAll('.vn'));els.forEach((el)=>{const txt=el.textContent.trim();const m=txt.match(/^([\d\s.,\u00a0]+)(.*)$/);if(!m)return;const sep=(m[1].match(/[\s.,\u00a0]/)||[''])[0];const to=parseInt(m[1].replace(/\D/g,''),10);if(!(to>0))return;const from=(to>1900&&to<2100)?to-40:0;const fmt=(v)=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,sep)+m[2];const t0=performance.now(),d=1600;const step=(now)=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step);else el.textContent=txt;};el.textContent=fmt(from);requestAnimationFrame(step);});};
+const set=(p)=>{box.setAttribute('data-j','');p=rm?1:Math.max(0,Math.min(1,p));box.style.setProperty('--p',p.toFixed(3));if(p>0.62){box.setAttribute('data-x','');}else box.removeAttribute('data-x');};
+const count=()=>{const els=[].slice.call(box.querySelectorAll('.vn'));els.forEach((el)=>{const txt=el.getAttribute('data-n')||el.textContent.trim();el.setAttribute('data-n',txt);if(rm){el.textContent=txt;return;}const m=txt.match(/^([\d\s.,\u00a0]+)(.*)$/);if(!m)return;const sep=(m[1].match(/[\s.,\u00a0]/)||[''])[0];const to=parseInt(m[1].replace(/\D/g,''),10);if(!(to>0))return;const from=(to>1900&&to<2100)?to-40:0;const fmt=(v)=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,sep)+m[2];const t0=performance.now(),d=1800;const step=(now)=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step);else el.textContent=txt;};el.textContent=fmt(from);requestAnimationFrame(step);});};
+const row=box.querySelector('.vst');let shown=false;
+if(row&&window.IntersectionObserver){const cio=new IntersectionObserver((es)=>{const e=es[es.length-1];if(e.intersectionRatio>=0.6&&!shown){shown=true;setTimeout(count,250);}else if(e.intersectionRatio===0){shown=false;}},{threshold:[0,0.6,1]});cio.observe(row);this._cio=cio;}
 const fromVis=(vb,H)=>set((vb-H*0.25)/(H*0.6));
 const th=[];for(let i=0;i<=100;i++)th.push(i/100);
 if(window.IntersectionObserver){const vio=new IntersectionObserver((es)=>{const e=es[es.length-1];const b=e.boundingClientRect,r=e.intersectionRect;if(!e.isIntersecting){set(b.top>0?0:1);return;}fromVis(r.bottom-b.top,b.height);},{threshold:th});vio.observe(box);this._vio=vio;}

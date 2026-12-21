@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>For foreldre</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+@property --p{syntax:'<number>';inherits:true;initial-value:1}
+.vbox{--p:1;--t:clamp(0,calc((var(--p) - 0.45) * 4.5),1);position:relative;width:100%;min-height:clamp(640px,94vh,880px);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;background:#111;clip-path:inset(0 calc((1 - var(--p)) * max(16px,(100vw - 1240px) / 2 + 20px)) round calc((1 - var(--p)) * 20px));transition:--p .22s linear}
+.vbox .vv{transform:translateY(calc((var(--p) - 0.5) * -6%)) scale(calc(1.22 - var(--p) * 0.22));transform-origin:50% 50%;will-change:transform}
+.vsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.35) 45%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 22%,rgba(0,0,0,0) 42%),linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0) 22%);opacity:var(--t);pointer-events:none}
+.vtx{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-top:clamp(40px,6vw,88px)!important;padding-bottom:clamp(28px,3.4vw,48px)!important;opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 28px));pointer-events:none;text-shadow:0 1px 14px rgba(0,0,0,0.45)}.vtx a{pointer-events:auto}.vtop{display:flex;flex-direction:column;align-items:flex-start;gap:22px}.vst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.vbox[data-j]:not([data-x]) .vtx{pointer-events:none}.vbox[data-j]:not([data-x]) .vtx a{visibility:hidden}
+.vbox .vc{z-index:2}
+.vk{z-index:2;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:var(--t);transition:background .2s}.vk:hover{background:rgba(255,255,255,0.26)}.vbox[data-j]:not([data-x]) .vk{visibility:hidden}.vk:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dk .vbox .st>div{background:transparent!important;border-color:rgba(255,255,255,0.32)!important}.dk .vbox .st span{color:#fff!important}.dk .vbox .st span+span{color:rgba(255,255,255,0.88)!important;font-size:14px!important}
+@media (max-width:720px){.vtx{position:relative;inset:auto;width:100%;min-height:clamp(640px,94vh,880px)}.vst{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:20px!important}.vst>*{padding:0!important}}
+@media (prefers-reduced-motion:reduce){.vbox{transition:none}.vbox .vv{transform:none}}
+.vbtn{opacity:0;transition:opacity .3s ease,transform .2s ease,background .2s ease}.vbtn.on,.vbtn:focus-visible{opacity:1}.vbtn:hover{opacity:1;background:rgba(255,255,255,0.24)!important;transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:none){.vbtn{opacity:1}}
+a{color:#E31119}a:hover{color:#B80D14}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
+.wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}
+h1,h2,h3,h4{font-family:Google Sans Flex,system-ui,sans-serif;letter-spacing:-0.035em;color:inherit;margin:0;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px!important;padding:0 22px;border-radius:999px;font:500 15px/1.1 Google Sans Flex,system-ui,sans-serif;text-decoration:none;box-sizing:border-box;border:1px solid transparent;cursor:pointer}
+.btn-red{background:#E31119;color:#fff;box-shadow:0 6px 16px rgba(227,17,25,0.22)}.btn-red:hover{background:#B80D14;color:#fff}
+.btn-line{border-color:#D9D9D9;color:#000;background:#fff}.btn-line:hover{border-color:#000;color:#000}
+.btn-white{background:#fff;color:#000}.btn-white:hover{background:#F6F6F6;color:#000}
+.btn-ghost{border-color:#3A3A3A;color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff;color:#fff}
+.dk .btn-line{background:transparent;border-color:#3A3A3A;color:#fff}.dk .btn-line:hover{border-color:#fff}
+.bars{display:flex;flex-wrap:wrap;gap:8px}
+.bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:44px;padding:0 20px;font-size:16px;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Google Sans Flex,system-ui,sans-serif;color:#3D3D3D}
+.pill i{width:6px;height:6px;border-radius:50%;background:#E31119;display:inline-block}
+.pill-dk{border-color:#2B2B2B;background:#161616;color:#CFCFCF}
+.ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center}
+.dcard{background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 10px 30px rgba(0,0,0,0.04)}
+.grid-dk{display:grid;gap:1px;background:#262626;border:1px solid #262626}.grid-dk>*{background:#0E0E0E}
+.card{text-decoration:none;color:#000;display:flex;flex-direction:column}.card:hover{color:#000}.card:hover img{transform:scale(1.03)}
+.card img{transition:transform .4s ease}
+.lc:hover{background:#EAEAEA!important}.lcg>.lc:last-child:nth-child(odd){grid-column:1 / -1}
+.dk .st>div{border-color:#2B2B2B!important;background:#161616}.dk .st span{color:#9A9A9A!important}.dk .st span+span{color:#fff!important}
+@media (prefers-reduced-motion: reduce){.card img{transition:none}}
+@media (max-width:640px){.lic{flex-direction:row!important;align-items:center;padding:8px!important;gap:14px!important}.lic .th{width:96px;flex-shrink:0;aspect-ratio:1 / 1!important}
+.hs{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hs>*{scroll-snap-align:start}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}.lc{padding:16px!important}}
+</style>
+</helmet>
+<div style="font-family:Google Sans Flex,system-ui,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="foreldre" hint-size="100%,80px"></dc-import>
+<main>
+<section class="dk" style="background:#0E0E0E;color:#fff;padding:10px 0">
+<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:10px">
+<div class="hero-l" style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(28px,4vw,56px) clamp(16px,3vw,48px) clamp(20px,2vw,28px);min-height:min(620px,80vh);box-sizing:border-box">
+<span class="pill pill-dk"><i></i>{{t.eb}}</span>
+<h1 style="font-size:clamp(40px,5.2vw,76px);line-height:1.0;color:#fff;max-width:680px">{{t.h1}}</h1>
+<p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:540px">{{t.lead}}</p>
+
+<div class="bars"><a class="btn btn-red" href="Kurs.dc.html">{{t.b1}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn btn-line" href="Priser.dc.html">{{t.b2}}</a></div>
+</div>
+<div class="hero-img" style="position:relative;border-radius:6px;overflow:hidden;min-height:min(620px,80vh);background:#161616"><img src="../assets/images/f_hero.jpg" alt="{{t.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+</section>
+<section style="padding:clamp(56px,8vw,104px) 0;background:#0E0E0E;color:#fff">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill pill-dk"><i></i>{{t.ledEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#fff">{{t.ledH}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#A3A3A3;max-width:620px">{{t.ledLead}}</p>
+</div><a class="btn btn-red" href="Kurs.dc.html" style="align-self:flex-start">{{t.ledBtn}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div>
+<div class="pad-sm" style="border:1px solid #2E2E2E;border-radius:16px;padding:32px;background:#0D0D0D"><div style="display:flex;flex-direction:column;gap:12px"><sc-for list="{{t.led}}" as="x" hint-placeholder-count="4"><div style="display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.5;font-weight:500;color:#fff"><span style="flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{x}}</div></sc-for></div></div>
+</div></section>
+<section style="padding:clamp(56px,8vw,104px) 0"><div class="wrap" style="display:flex;flex-direction:column;gap:36px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.rEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.rH}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#6B6B6B;max-width:620px">{{t.rLead}}</p>
+</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px"><sc-for list="{{t.rules}}" as="x" hint-placeholder-count="4"><div class="pad-sm" style="border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #EDEDED;box-shadow:0 10px 30px rgba(0,0,0,0.04)"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:22px;color:#000">{{x.h}}</span><span style="font-size:15px;line-height:1.6;color:#616161">{{x.p}}</span></div></sc-for></div></div></section>
+<section style="padding:clamp(56px,8vw,104px) 0;padding-top:0">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+
+<div style="display:flex;flex-direction:column;gap:26px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.tEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.tH}}</h2>
+
+</div><div style="display:flex;flex-direction:column;gap:12px"><sc-for list="{{t.tips}}" as="x" hint-placeholder-count="4"><div style="display:flex;align-items:flex-start;gap:12px;font-size:17px;line-height:1.5;font-weight:500;color:#000"><span style="flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{x}}</div></sc-for></div></div>
+<div style="border-radius:16px;overflow:hidden;aspect-ratio:4 / 3;background:#F6F6F6"><img src="../assets/images/f_drive.jpg" alt="{{t.tAlt}}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+</div></section>
+<section style="padding:0 0 clamp(56px,8vw,104px)"><div class="wrap"><div class="pad-sm" style="border-radius:20px;background:#F6F6F6;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="max-width:640px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.cEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.cH}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#6B6B6B;max-width:620px">{{t.cLead}}</p>
+</div><span style="font-size:14px;color:#6B6B6B">{{t.pay}}</span></div>
+<a class="btn btn-red" href="Priser.dc.html">{{t.cBtn}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a></div></div></section>
+<section style="padding:clamp(56px,8vw,112px) 0;background:#fff">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:40px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:24px"><div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.faqEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.faqH}}</h2>
+
+</div><a class="btn btn-red" href="Kontakt.dc.html" style="align-self:flex-start">{{t.askQ}}</a></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
+<div class="dcard" style="overflow:hidden">
+<button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:0;background:#fff;cursor:pointer;text-align:left;font:500 16px/1.4 Google Sans Flex,system-ui,sans-serif;color:#000"><span>{{f.q}}</span><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:#E31119">{{f.sign}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:0 22px 22px;font-size:15px;line-height:1.65;color:#6B6B6B">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { const l = window.localStorage.getItem('skagen-lang'); if (l === 'en' || l === 'no') this.setState({ lang: l }); } catch (e) {}
+    
+  }
+  dict() { return {"no":{"eb":"For foreldre og ledsagere","h1":"Slik hjelper du ungdommen til lappen","lead":"Øvelseskjøring hjemme gjør stor forskjell, både for sikkerheten og for prisen. Her er det du trenger å vite som forelder.","alt":"Mor og datter sitter sammen i en bil","b1":"Meld deg på ledsagerkveld","b2":"Se hva lappen koster","ledEb":"Gratis for ledsagere","ledH":"Ledsagerkveld hos Skagen","ledLead":"En kveld på omtrent to timer der vi går gjennom hvordan du øvelseskjører trygt og effektivt sammen med ungdommen.","led":["Gratis for foreldre og andre ledsagere","Omtrent to timer, i Stavanger og Sandnes","Du får L-skilt og ekstra speil","Hva trafikklæreren jobber med på hvert trinn"],"ledBtn":"Se datoer for ledsagerkveld","rEb":"Krav til ledsager","rH":"Kan du være ledsager?","rLead":"Reglene for øvelseskjøring med klasse B, kort fortalt.","rules":[{"h":"Fylt 25 år","p":"Ledsageren må være minst 25 år gammel."},{"h":"Førerkort i 5 år","p":"Du må ha hatt førerkort for bil sammenhengende i minst fem år."},{"h":"L-skilt på bilen","p":"Bilen skal være merket med L-skilt bak når dere øver."},{"h":"Fullført grunnkurs","p":"Ungdommen må ha fullført trafikalt grunnkurs før dere øver."}],"tEb":"Tips til øvelseskjøring","tH":"Få mest ut av hver tur","tAlt":"Ung sjåfør med hendene på rattet under øvelseskjøring","tips":["Øv på det samme som dere jobbet med i siste kjøretime","Start på rolige steder før dere tar trafikken","Korte turer ofte er bedre enn én lang tur","Bruk teorifilm.no sammen før dere kjører"],"cEb":"Kostnader","cH":"Hva koster det?","cLead":"Prisen avhenger mest av antall kjøretimer. Jo mer dere øver hjemme, jo færre timer trengs ofte.","cBtn":"Åpne priskalkulatoren","pay":"[Bekreft betaling: faktura, Vipps eller delbetaling]","faqEb":"Spørsmål fra foreldre","faqH":"Det foreldre lurer på","faq":[{"q":"Når kan ungdommen begynne å øvelseskjøre?","a":"Fra 16 år, når trafikalt grunnkurs er fullført."},{"q":"Må vi ta ledsagerkveld?","a":"Det er frivillig, men vi anbefaler det. Det er gratis, og dere får L-skilt og ekstra speil."},{"q":"Hvor mye bør vi øve hjemme?","a":"Så mye som mulig. Mengdetrening privat mellom timene er det som gjør mest for trygghet og pris."},{"q":"Kan jeg følge med på progresjonen?","a":"[Bekreft om foreldre kan se progresjon i TABS-appen.] Spør gjerne trafikklæreren etter en time."}]},"en":{"eb":"For parents and supervisors","h1":"How to help your teen get their licence","lead":"Practice driving at home makes a big difference, both for safety and for the price. Here is what you need to know as a parent.","alt":"Mother and daughter sitting together in a car","b1":"Sign up for a supervisor evening","b2":"See what a licence costs","ledEb":"Free for supervisors","ledH":"Supervisor evening at Skagen","ledLead":"An evening of about two hours where we show how to practise driving safely and effectively with your teen.","led":["Free for parents and other supervisors","About two hours, in Stavanger and Sandnes","You get an L sign and an extra mirror","What the instructor works on at each stage"],"ledBtn":"See dates for supervisor evenings","rEb":"Supervisor requirements","rH":"Can you be the supervisor?","rLead":"The rules for class B practice driving, in short.","rules":[{"h":"Aged 25 or over","p":"The supervisor must be at least 25 years old."},{"h":"Licence for 5 years","p":"You must have held a car licence continuously for at least five years."},{"h":"L sign on the car","p":"The car must have an L sign at the back when you practise."},{"h":"Basic course done","p":"Your teen must have finished the basic traffic course before you practise."}],"tEb":"Practice driving tips","tH":"Get the most from every drive","tAlt":"Young driver with hands on the steering wheel during practice","tips":["Practise what you worked on in the last lesson","Start in quiet places before you take on traffic","Short drives often are better than one long drive","Watch teorifilm.no together before you drive"],"cEb":"Costs","cH":"What does it cost?","cLead":"The price depends mostly on the number of lessons. The more you practise at home, the fewer lessons are often needed.","cBtn":"Open the price calculator","pay":"[Confirm payment: invoice, Vipps or instalments]","faqEb":"Questions from parents","faqH":"What parents ask","faq":[{"q":"When can my teen start practice driving?","a":"From 16, once the basic traffic course is done."},{"q":"Do we have to attend the supervisor evening?","a":"It is optional, but we recommend it. It is free, and you get an L sign and an extra mirror."},{"q":"How much should we practise at home?","a":"As much as possible. Private practice between lessons does the most for confidence and price."},{"q":"Can I follow their progress?","a":"[Confirm whether parents can see progress in the TABS app.] Feel free to ask the instructor after a lesson."}]}}; }
+  renderVals() {
+    const s = this.state || {};
+    const lang = s.lang || 'no';
+    const t = Object.assign({ askQ: lang === 'en' ? 'Ask a question' : 'Still et spørsmål' }, this.dict()[lang]);
+    const setLang = (l) => { try { window.localStorage.setItem('skagen-lang', l); } catch (e) {} this.setState({ lang: l }); };
+    const faq=(t.faq||[]).map((f,i)=>{const o=(s.open===undefined?0:s.open)===i;return Object.assign({},f,{open:o,sign:o?'\u2212':'+',toggle:()=>this.setState({open:o?-1:i})});});const ex={faq};
+    return Object.assign({ t, lang, setLang }, ex);
+  }
+}
+</script>
+</body>
+</html>

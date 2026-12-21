@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Trafikalt grunnkurs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+@property --p{syntax:'<number>';inherits:true;initial-value:1}
+.vbox{--p:1;--t:clamp(0,calc((var(--p) - 0.45) * 4.5),1);position:relative;width:100%;min-height:clamp(640px,94vh,880px);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;background:#111;clip-path:inset(0 calc((1 - var(--p)) * max(16px,(100vw - 1240px) / 2 + 20px)) round calc((1 - var(--p)) * 20px));transition:--p .22s linear}
+.vbox .vv{transform:translateY(calc((var(--p) - 0.5) * -6%)) scale(calc(1.22 - var(--p) * 0.22));transform-origin:50% 50%;will-change:transform}
+.vsh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.35) 45%,rgba(0,0,0,0) 72%),linear-gradient(0deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.45) 22%,rgba(0,0,0,0) 42%),linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0) 22%);opacity:var(--t);pointer-events:none}
+.vtx{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-top:clamp(40px,6vw,88px)!important;padding-bottom:clamp(28px,3.4vw,48px)!important;opacity:var(--t);transform:translateY(calc((1 - var(--t)) * 28px));pointer-events:none;text-shadow:0 1px 14px rgba(0,0,0,0.45)}.vtx a{pointer-events:auto}.vtop{display:flex;flex-direction:column;align-items:flex-start;gap:22px}.vst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.vbox[data-j]:not([data-x]) .vtx{pointer-events:none}.vbox[data-j]:not([data-x]) .vtx a{visibility:hidden}
+.vbox .vc{z-index:2}
+.vk{z-index:2;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:var(--t);transition:background .2s}.vk:hover{background:rgba(255,255,255,0.26)}.vbox[data-j]:not([data-x]) .vk{visibility:hidden}.vk:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dk .vbox .st>div{background:transparent!important;border-color:rgba(255,255,255,0.32)!important}.dk .vbox .st span{color:#fff!important}.dk .vbox .st span+span{color:rgba(255,255,255,0.88)!important;font-size:14px!important}
+@media (max-width:720px){.vtx{position:relative;inset:auto;width:100%;min-height:clamp(640px,94vh,880px)}.vst{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:20px!important}.vst>*{padding:0!important}}
+@media (prefers-reduced-motion:reduce){.vbox{transition:none}.vbox .vv{transform:none}}
+.vbtn{opacity:0;transition:opacity .3s ease,transform .2s ease,background .2s ease}.vbtn.on,.vbtn:focus-visible{opacity:1}.vbtn:hover{opacity:1;background:rgba(255,255,255,0.24)!important;transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:none){.vbtn{opacity:1}}
+a{color:#E31119}a:hover{color:#B80D14}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
+.wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}
+h1,h2,h3,h4{font-family:Google Sans Flex,system-ui,sans-serif;letter-spacing:-0.035em;color:inherit;margin:0;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px!important;padding:0 22px;border-radius:999px;font:500 15px/1.1 Google Sans Flex,system-ui,sans-serif;text-decoration:none;box-sizing:border-box;border:1px solid transparent;cursor:pointer}
+.btn-red{background:#E31119;color:#fff;box-shadow:0 6px 16px rgba(227,17,25,0.22)}.btn-red:hover{background:#B80D14;color:#fff}
+.btn-line{border-color:#D9D9D9;color:#000;background:#fff}.btn-line:hover{border-color:#000;color:#000}
+.btn-white{background:#fff;color:#000}.btn-white:hover{background:#F6F6F6;color:#000}
+.btn-ghost{border-color:#3A3A3A;color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff;color:#fff}
+.dk .btn-line{background:transparent;border-color:#3A3A3A;color:#fff}.dk .btn-line:hover{border-color:#fff}
+.bars{display:flex;flex-wrap:wrap;gap:8px}
+.bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:44px;padding:0 20px;font-size:16px;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Google Sans Flex,system-ui,sans-serif;color:#3D3D3D}
+.pill i{width:6px;height:6px;border-radius:50%;background:#E31119;display:inline-block}
+.pill-dk{border-color:#2B2B2B;background:#161616;color:#CFCFCF}
+.ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center}
+.dcard{background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 10px 30px rgba(0,0,0,0.04)}
+.grid-dk{display:grid;gap:1px;background:#262626;border:1px solid #262626}.grid-dk>*{background:#0E0E0E}
+.card{text-decoration:none;color:#000;display:flex;flex-direction:column}.card:hover{color:#000}.card:hover img{transform:scale(1.03)}
+.card img{transition:transform .4s ease}
+.lc:hover{background:#EAEAEA!important}.lcg>.lc:last-child:nth-child(odd){grid-column:1 / -1}
+.dk .st>div{border-color:#2B2B2B!important;background:#161616}.dk .st span{color:#9A9A9A!important}.dk .st span+span{color:#fff!important}
+@media (prefers-reduced-motion: reduce){.card img{transition:none}}
+@media (max-width:640px){.lic{flex-direction:row!important;align-items:center;padding:8px!important;gap:14px!important}.lic .th{width:96px;flex-shrink:0;aspect-ratio:1 / 1!important}
+.hs{display:grid!important;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.hs>*{scroll-snap-align:start}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.st>*{padding:16px!important}.pad-sm{padding:20px!important}.hero-img{min-height:300px!important}.hero-l{min-height:0!important;padding-top:40px!important}.lc{padding:16px!important}}
+</style>
+</helmet>
+<div style="font-family:Google Sans Flex,system-ui,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
+<dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="lic" hint-size="100%,80px"></dc-import>
+<main>
+<section class="dk" style="background:#0E0E0E;color:#fff;padding:10px 0">
+<div class="wide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:10px">
+<div class="hero-l" style="display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding:clamp(28px,4vw,56px) clamp(16px,3vw,48px) clamp(20px,2vw,28px);min-height:min(620px,80vh);box-sizing:border-box">
+<span class="pill pill-dk"><i></i>{{t.eb}}</span>
+<h1 style="font-size:clamp(40px,5.2vw,76px);line-height:1.0;color:#fff;max-width:680px">{{t.h1}}</h1>
+<p style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.6;color:#A3A3A3;max-width:540px">{{t.lead}}</p>
+<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:600px"><sc-for list="{{t.facts}}" as="f" hint-placeholder-count="3"><div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6B6B6B">{{f.k}}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:18px;color:#000">{{f.v}}</span></div></sc-for></div>
+<div class="bars"><a class="btn btn-red" href="Kurs.dc.html">{{t.datesBtn}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn btn-line" href="Priser.dc.html">{{t.prices}}</a></div>
+</div>
+<div class="hero-img" style="position:relative;border-radius:6px;overflow:hidden;min-height:min(620px,80vh);background:#161616"><img src="../assets/images/tg_hero.jpg" alt="{{t.alt}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div>
+</div>
+</section>
+<section style="padding:clamp(56px,8vw,104px) 0;background:#F6F6F6">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.cardsEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.cardsH}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#6B6B6B;max-width:620px">{{t.cardsLead}}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;align-items:stretch">
+<sc-for list="{{t.cards}}" as="p" hint-placeholder-count="3"><div class="pad-sm" style="border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;background:{{p.bg}};color:{{p.fg}};border:1px solid {{p.bd}}">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:20px">{{p.name}}</span><sc-if value="{{p.badge}}" hint-placeholder-val="{{false}}"><span style="padding:6px 12px;border-radius:999px;background:#E31119;color:#fff;font-size:13px;font-weight:700">{{p.badge}}</span></sc-if></div>
+<span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:clamp(34px,3.4vw,44px);letter-spacing:-0.03em">{{p.price}}</span>
+<span style="font-size:15px;line-height:1.55;color:{{p.sub}}">{{p.note}}</span>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid {{p.bd}};padding-top:16px;flex:1"><sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><span style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5"><span style="color:#E31119;flex-shrink:0;margin-top:2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>{{it}}</span></sc-for></div>
+<a href="Bestill.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;background:{{p.btnBg}};color:{{p.btnFg}}">{{t.book}}</a>
+</div></sc-for>
+</div>
+<sc-if value="{{t.priceNote}}" hint-placeholder-val="{{true}}"><p style="margin:0;font-size:14px;color:#6B6B6B;line-height:1.6">{{t.priceNote}}</p></sc-if>
+</div>
+</section>
+<section style="padding:clamp(56px,8vw,104px) 0;">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="pill"><i></i>{{t.stEb}}</span>
+<h2 style="font-size:clamp(32px,4vw,54px);line-height:1.04;color:#000">{{t.stH}}</h2>
+
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+<sc-for list="{{t.steps}}" as="x" hint-placeholder-count="4"><div class="pad-sm" style="padding:32px 28px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid #EDEDED;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.04)"><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:400;font-size:40px;color:#E31119;letter-spacing:-0.03em">{{x.n}}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:21px;color:#000">{{x.h}}</span><span style="font-size:15px;line-height:1.6;color:#616161">{{x.p}}</span></div></sc-for>
+</div>
+</div>
+</section>
+<section style="padding:0 0 clamp(56px,8vw,104px)"><div class="wrap"><div class="pad-sm" style="background:#0E0E0E;color:#fff;border-radius:20px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px"><h2 style="font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:500;color:#fff">{{t.ctaH}}</h2><p style="margin:0;font-size:17px;line-height:1.6;color:#D6D6D6">{{t.ctaP}}</p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-red" href="Bestill.dc.html">{{t.book}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a><a class="btn btn-ghost" href="Kontakt.dc.html">{{t.ask}}</a></div>
+</div></div></section>
+</main>
+<dc-import name="Footer" lang="{{lang}}" hint-size="100%,620px"></dc-import>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { const l = window.localStorage.getItem('skagen-lang'); if (l === 'en' || l === 'no') this.setState({ lang: l }); } catch (e) {}
+    
+  }
+  dict() { return {"no":{"book":"Bestill time","prices":"Se alle priser","ask":"Spør oss","ctaH":"Usikker på hva du trenger?","ctaP":"Ring eller send oss en melding, så hjelper vi deg å legge en plan.","eb":"Trafikalt grunnkurs","h1":"Første steg mot lappen","lead":"Trafikalt grunnkurs er obligatorisk for alle som skal ta førerkort, og må være fullført før du kan øvelseskjøre. Du kan ta kurset fra du er 15 år.","alt":"Kursdeltakere øver på hjerte-lunge-redning utendørs","facts":[{"k":"Alder","v":"Fra 15 år"},{"k":"Pris","v":"Fra 1 950 kr"},{"k":"Språk","v":"Norsk og engelsk"}],"cardsEb":"Kursets deler","cardsH":"Dette består kurset av","cardsLead":"Du kan ta delene samlet eller hver for seg. Datoer finner du under kurs og datoer.","cards":[{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Trafikalt grunnkurs","price":"1 950 kr","note":"Grunnleggende teori om trafikk, ansvar og holdninger.","items":["Obligatorisk for alle klasser","Undervisning i klasserom","Kan tas fra 15 år"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Førstehjelp","price":"900 kr","note":"Hva du gjør hvis du kommer først til en ulykke.","items":["Praktiske øvelser","Del av grunnkurset","Gjelder alle førerkortklasser"]},{"badge":"Obligatorisk","bg":"#000","fg":"#fff","bd":"#2E2E2E","sub":"#D0D0D0","btnBg":"#E31119","btnFg":"#fff","name":"Trafikant i mørket","price":"2 200 kr","note":"Demonstrasjon av hvor lite du ser i mørket, og hvordan du blir sett.","items":["Gjennomføres når det er mørkt","Teori og praksis","Del av grunnkurset"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Grunnkurs på engelsk","price":"2 300 kr","note":"Trafikalt grunnkurs undervist på engelsk.","items":["Samme innhold som på norsk","For deg som foretrekker engelsk","Spør om neste dato"]}],"priceNote":"Prisene gjelder både Stavanger og Sandnes.","stEb":"Påmelding","stH":"Slik melder du deg på","stLead":"","steps":[{"n":"01","h":"Finn en dato","p":"Se kommende kurs i Stavanger og Sandnes under kurs og datoer."},{"n":"02","h":"Meld deg på i TABS","p":"Opprett bruker og velg kurset. Du får bekreftelse på e-post."},{"n":"03","h":"Møt opp","p":"Ta med legitimasjon. Etter fullført kurs kan du begynne å øvelseskjøre."}],"datesBtn":"Se kurs og datoer"},"en":{"book":"Book a lesson","prices":"See all prices","ask":"Ask us","ctaH":"Not sure what you need?","ctaP":"Call or send us a message and we will help you make a plan.","eb":"Basic traffic course","h1":"The first step to your licence","lead":"The basic traffic course is mandatory for everyone getting a licence and must be finished before you can practise driving. You can take it from age 15.","alt":"Course participants practising CPR outdoors","facts":[{"k":"Age","v":"From 15"},{"k":"Price","v":"From 1,950 kr"},{"k":"Language","v":"Norwegian and English"}],"cardsEb":"Course parts","cardsH":"What the course includes","cardsLead":"You can take the parts together or one by one. Find dates under courses and dates.","cards":[{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Basic traffic course","price":"1,950 kr","note":"Basic theory about traffic, responsibility and attitudes.","items":["Mandatory for all classes","Classroom teaching","From age 15"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"First aid","price":"900 kr","note":"What to do if you are first at the scene of an accident.","items":["Hands-on practice","Part of the basic course","Valid for all licence classes"]},{"badge":"Mandatory","bg":"#000","fg":"#fff","bd":"#2E2E2E","sub":"#D0D0D0","btnBg":"#E31119","btnFg":"#fff","name":"Night-time traffic","price":"2,200 kr","note":"Shows how little you see in the dark, and how to be seen.","items":["Held when it is dark","Theory and practice","Part of the basic course"]},{"badge":"","bg":"#fff","fg":"#000","bd":"#E6E6E6","sub":"#616161","btnBg":"#000","btnFg":"#fff","name":"Basic course in English","price":"2,300 kr","note":"The basic traffic course taught in English.","items":["Same content as in Norwegian","For those who prefer English","Ask for the next date"]}],"priceNote":"Prices are the same in Stavanger and Sandnes.","stEb":"Sign up","stH":"How to sign up","stLead":"","steps":[{"n":"01","h":"Find a date","p":"See upcoming courses in Stavanger and Sandnes under courses and dates."},{"n":"02","h":"Sign up in TABS","p":"Create a user and choose the course. You get a confirmation by email."},{"n":"03","h":"Show up","p":"Bring ID. Once the course is done you can start practice driving."}],"datesBtn":"See courses and dates"}}; }
+  renderVals() {
+    const s = this.state || {};
+    const lang = s.lang || 'no';
+    const t = Object.assign({ askQ: lang === 'en' ? 'Ask a question' : 'Still et spørsmål' }, this.dict()[lang]);
+    const setLang = (l) => { try { window.localStorage.setItem('skagen-lang', l); } catch (e) {} this.setState({ lang: l }); };
+    const ex={};
+    return Object.assign({ t, lang, setLang }, ex);
+  }
+}
+</script>
+</body>
+</html>

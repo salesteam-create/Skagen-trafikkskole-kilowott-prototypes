@@ -42,10 +42,10 @@ const I = {
 // Google rating badge: G logo, "Google Rating", score and five stars (last one filled to the decimal)
 const GLOGO = '<svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"></path><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"></path></svg>';
 const STAR = (fill) => `<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="${fill}" d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"></path></svg>`;
-const gBadge = (label, score, full, part) => `<span style="display:inline-flex;align-items:center;gap:16px;text-align:left" role="img" aria-label="${label} ${score} / 5">${GLOGO}<span style="display:flex;flex-direction:column;gap:2px"><span style="font:400 21px/1.2 Arial,Helvetica,sans-serif;color:#222">${label}</span><span style="display:flex;align-items:center;gap:12px"><span style="font:400 27px/1 Arial,Helvetica,sans-serif;color:#E7711B">${score}</span><span style="display:flex;gap:4px">${STAR('#E7711B').repeat(full)}${part ? `<span style="position:relative;display:flex">${STAR('#DADADA')}<span style="position:absolute;left:0;top:0;width:${part}%;overflow:hidden;display:flex">${STAR('#E7711B')}</span></span>` : ''}${STAR('#DADADA').repeat(Math.max(0, 5 - full - (part ? 1 : 0)))}</span></span></span></span>`;
+const gBadge = (label, score, full, part) => `<span style="display:inline-flex;align-items:center;gap:16px;text-align:left" role="img" aria-label="${label} ${score} / 5">${GLOGO}<span style="display:flex;flex-direction:column;gap:2px"><span style="font:400 21px/1.2 Google Sans Flex,system-ui,sans-serif;color:#222">${label}</span><span style="display:flex;align-items:center;gap:12px"><span style="font:400 27px/1 Google Sans Flex,system-ui,sans-serif;color:#E7711B">${score}</span><span style="display:flex;gap:4px">${STAR('#E7711B').repeat(full)}${part ? `<span style="position:relative;display:flex">${STAR('#DADADA')}<span style="position:absolute;left:0;top:0;width:${part}%;overflow:hidden;display:flex">${STAR('#E7711B')}</span></span>` : ''}${STAR('#DADADA').repeat(Math.max(0, 5 - full - (part ? 1 : 0)))}</span></span></span></span>`;
 const stars = (n) => `<span style="display:inline-flex;gap:2px">${I.star.repeat(n)}${I.starG.repeat(5 - n)}</span>`;
 
-const FONT = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">`;
+const FONT = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&amp;display=swap">`;
 // Merged visual language: DriveX light cards + two-tone headings, Gozy dark split hero, bar buttons and divider grids. Skagen colours only.
 const CSS = `
 body{margin:0;background:#fff}
@@ -57,23 +57,23 @@ body{margin:0;background:#fff}
 .vbox[data-j]:not([data-x]) .vtx{pointer-events:none}.vbox[data-j]:not([data-x]) .vtx a{visibility:hidden}
 .vbox .vc{z-index:2}
 .vk{z-index:2;border-radius:50%;border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:var(--t);transition:background .2s}.vk:hover{background:rgba(255,255,255,0.26)}.vbox[data-j]:not([data-x]) .vk{visibility:hidden}.vk:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.dk .vbox .st>div{background:transparent!important;border-color:rgba(255,255,255,0.32)!important}.dk .vbox .st span{color:rgba(255,255,255,0.85)!important}.dk .vbox .st span+span{color:#fff!important}.dk .vbox .st span+span+span{color:rgba(255,255,255,0.9)!important;font-size:14px!important}
-@media (max-width:720px){.vtx{position:relative;inset:auto;width:100%;min-height:clamp(640px,94vh,880px)}.vst{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:20px!important}.vst>*{padding:14px 0 0!important}}
+.dk .vbox .st>div{background:transparent!important;border-color:rgba(255,255,255,0.32)!important}.dk .vbox .st span{color:#fff!important}.dk .vbox .st span+span{color:rgba(255,255,255,0.88)!important;font-size:14px!important}
+@media (max-width:720px){.vtx{position:relative;inset:auto;width:100%;min-height:clamp(640px,94vh,880px)}.vst{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:20px!important}.vst>*{padding:0!important}}
 @media (prefers-reduced-motion:reduce){.vbox{transition:none}.vbox .vv{transform:none}}
 .vbtn{opacity:0;transition:opacity .3s ease,transform .2s ease,background .2s ease}.vbtn.on,.vbtn:focus-visible{opacity:1}.vbtn:hover{opacity:1;background:rgba(255,255,255,0.24)!important;transform:translate(-50%,-50%) scale(1.06)!important}.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}@media (hover:none){.vbtn{opacity:1}}
 a{color:#E31119}a:hover{color:#B80D14}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box}
 .wide{max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px);box-sizing:border-box}
-h1,h2,h3,h4{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.035em;color:inherit;margin:0;font-weight:500}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1.1 Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:1px solid transparent;cursor:pointer}
+h1,h2,h3,h4{font-family:Google Sans Flex,system-ui,sans-serif;letter-spacing:-0.035em;color:inherit;margin:0;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px!important;padding:0 22px;border-radius:999px;font:500 15px/1.1 Google Sans Flex,system-ui,sans-serif;text-decoration:none;box-sizing:border-box;border:1px solid transparent;cursor:pointer}
 .btn-red{background:#E31119;color:#fff;box-shadow:0 6px 16px rgba(227,17,25,0.22)}.btn-red:hover{background:#B80D14;color:#fff}
 .btn-line{border-color:#D9D9D9;color:#000;background:#fff}.btn-line:hover{border-color:#000;color:#000}
 .btn-white{background:#fff;color:#000}.btn-white:hover{background:#F6F6F6;color:#000}
 .btn-ghost{border-color:#3A3A3A;color:#fff;background:transparent}.btn-ghost:hover{border-color:#fff;color:#fff}
 .dk .btn-line{background:transparent;border-color:#3A3A3A;color:#fff}.dk .btn-line:hover{border-color:#fff}
 .bars{display:flex;flex-wrap:wrap;gap:8px}
-.bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:60px;padding:0 20px;font-size:16px;box-shadow:none}
-.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Inter,sans-serif;color:#3D3D3D}
+.bars .btn{flex:1 1 220px;justify-content:space-between;border-radius:6px;min-height:44px;padding:0 20px;font-size:16px;box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid #E6E6E6;background:#fff;font:500 13px/1.2 Google Sans Flex,system-ui,sans-serif;color:#3D3D3D}
 .pill i{width:6px;height:6px;border-radius:50%;background:#E31119;display:inline-block}
 .pill-dk{border-color:#2B2B2B;background:#161616;color:#CFCFCF}
 .ic{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#E31119;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -113,7 +113,7 @@ ${chips}
 </section>`;
 
 // Fact chips row
-const facts = (list) => `<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:600px">${list.map(([k, v]) => `<div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6B6B6B">${k}</span><span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;font-size:19px;color:#000">${v}</span></div>`).join('')}</div>`;
+const facts = (list) => `<div class="st" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;max-width:600px">${list.map(([k, v]) => `<div style="border:1px solid #E6E6E6;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#6B6B6B">${k}</span><span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:19px;color:#000">${v}</span></div>`).join('')}</div>`;
 
 // FAQ (DriveX split): heading and ask button left, outlined cards with red plus right
 const faqBlock = (eb, h) => `<section style="padding:clamp(56px,8vw,112px) 0;background:#fff">
@@ -122,7 +122,7 @@ const faqBlock = (eb, h) => `<section style="padding:clamp(56px,8vw,112px) 0;bac
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{faq}}" as="f" hint-placeholder-count="4">
 <div class="dcard" style="overflow:hidden">
-<button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:0;background:#fff;cursor:pointer;text-align:left;font:500 16px/1.4 Inter,sans-serif;color:#000"><span>{{f.q}}</span><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:#E31119">{{f.sign}}</span></button>
+<button onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:0;background:#fff;cursor:pointer;text-align:left;font:500 16px/1.4 Google Sans Flex,system-ui,sans-serif;color:#000"><span>{{f.q}}</span><span aria-hidden="true" style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:400;color:#E31119">{{f.sign}}</span></button>
 <sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:0 22px 22px;font-size:15px;line-height:1.65;color:#6B6B6B">{{f.a}}</p></sc-if>
 </div>
 </sc-for>
@@ -156,7 +156,7 @@ function page({ title, active, body, no, en, ex = 'const ex={};', h, w = 1440, m
 ${FONT}
 <style>${CSS}</style>
 </helmet>
-<div style="font-family:Inter,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
+<div style="font-family:Google Sans Flex,system-ui,sans-serif;color:#000;background:#fff;min-width:0;overflow-x:hidden">
 <dc-import name="Header" lang="{{lang}}" on-lang="{{setLang}}" active="${active}" hint-size="100%,80px"></dc-import>
 <main>
 ${body}

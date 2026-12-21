@@ -12,7 +12,7 @@ const wrap = (title, name, h) => `<!doctype html>
 ${FONT}
 <style>body{margin:0}</style>
 </helmet>
-<div style="width:390px;min-height:${h}px;background:#fff;font-family:Inter,sans-serif">
+<div style="width:390px;min-height:${h}px;background:#fff;font-family:Google Sans Flex,system-ui,sans-serif">
 <dc-import name="${name}" hint-size="390px,${h}px"></dc-import>
 </div>
 </x-dc>
@@ -25,7 +25,7 @@ class Component extends DCLogic {
 </html>
 `;
 module.exports = {
-  'MobilForside.dc.html': wrap('Forside på mobil', 'Main', 18040),
-  'MobilPriser.dc.html': wrap('Priser på mobil', 'Priser', 4424),
-  'MobilBestill.dc.html': wrap('Bestill på mobil', 'Bestill', 3292),
+  'MobilForside.dc.html': wrap('Forside på mobil', 'Main', 17812),
+  'MobilPriser.dc.html': wrap('Priser på mobil', 'Priser', 4348),
+  'MobilBestill.dc.html': wrap('Bestill på mobil', 'Bestill', 3242),
 };

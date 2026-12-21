@@ -12,6 +12,8 @@ Live design canvas: https://claude.ai/artifact/XyXFZAcMaUG1zr2xGMLU2U
 | `canvas/project/` | The built pages (`*.dc.html`) and the canvas layout (`canvas.json`), as uploaded to the design canvas. |
 | `assets/images/` | Every photo used. Each photo is used on one page only. |
 | `previews/` | Full-page screenshots of the home page (desktop and 390 px mobile). |
+| `site/` | The same pages as a normal website that runs in any browser (used for GitHub Pages). The root `index.html` opens `site/Main.dc.html`. |
+| `assets/video/` | The hero video (18 seconds, no sound). |
 
 ## Pages
 
@@ -43,6 +45,12 @@ Rebuild all pages:
 
 ```bash
 node src/build.js "$(node -e "console.log(Object.keys(require('./src/heights.json')).join(','))")"
+```
+
+Update the browsable website in `site/` after a build:
+
+```bash
+node src/export-site.js
 ```
 
 Render a page locally (page, width, language, output file):

@@ -1,8 +1,8 @@
 const { B, I, FONT } = require('./lib');
 
 const C = 'max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);box-sizing:border-box';
-const logo = (size, pad) => `<a href="Main.dc.html" aria-label="Skagen Trafikkskole" style="display:inline-flex;align-items:center;text-decoration:none;background:#E31119;color:#fff;border-radius:10px;padding:${pad};font-family:'Inter Tight',Inter,sans-serif;font-size:${size}px;letter-spacing:0.01em;flex-shrink:0;min-height:44px;box-sizing:border-box"><span style="font-weight:500">SKAGEN</span><span style="font-weight:800">TRAFIKKSKOLE</span></a>`;
-const langToggle = `<div role="group" aria-label="{{langLabel}}" style="display:inline-flex;align-items:center;flex-shrink:0;font:600 13px Inter,sans-serif">
+const logo = (size, pad) => `<a href="Main.dc.html" aria-label="Skagen Trafikkskole" style="display:inline-flex;align-items:center;text-decoration:none;background:#E31119;color:#fff;border-radius:10px;padding:${pad};font-family:Google Sans Flex,system-ui,sans-serif;font-size:${size}px;letter-spacing:0.01em;flex-shrink:0;min-height:44px;box-sizing:border-box"><span style="font-weight:500">SKAGEN</span><span style="font-weight:800">TRAFIKKSKOLE</span></a>`;
+const langToggle = `<div role="group" aria-label="{{langLabel}}" style="display:inline-flex;align-items:center;flex-shrink:0;font:600 13px Google Sans Flex,system-ui,sans-serif">
 <button onClick="{{setNo}}" aria-pressed="{{isNo}}" lang="nb" style="min-width:40px;min-height:44px;padding:0 6px;border:0;background:transparent;color:{{noFg}};font:inherit;cursor:pointer;text-decoration:{{noUl}};text-underline-offset:6px;text-decoration-thickness:2px">NO</button>
 <span aria-hidden="true" style="color:#D0D0D0">/</span>
 <button onClick="{{setEn}}" aria-pressed="{{isEn}}" lang="en" style="min-width:40px;min-height:44px;padding:0 6px;border:0;background:transparent;color:{{enFg}};font:inherit;cursor:pointer;text-decoration:{{enUl}};text-underline-offset:6px;text-decoration-thickness:2px">EN</button>
@@ -33,7 +33,7 @@ const HT = {
   en: { lic: 'Licences', book: 'Book a lesson', student: 'Student login (TABS)', gift: 'Gift card', road: 'Road to your licence', langLabel: 'Choose language', menuOpen: 'Open menu', menuClose: 'Close menu', licHead: 'Choose your licence', all: 'See all prices', helpH: 'Not sure what you need?', helpP: 'Call us and we will help you choose.', quick: 'Shortcuts', more: 'Read more' },
 };
 const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:{{chevRot}};transition:transform .2s"><path d="m6 9 6 6 6-6"></path></svg>';
-const phoneRow = (city, num, tel) => `<a href="tel:${tel}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;border-radius:10px;background:#1A1A1A;color:#fff;text-decoration:none;font-size:14px"><span style="color:#A3A3A3">${city}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">${I.phone}${num}</span></a>`;
+const phoneRow = (city, num, tel) => `<a href="tel:${tel}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;min-height:44px;padding:0 14px;border-radius:10px;background:#1A1A1A;color:#fff;text-decoration:none;font-size:14px"><span style="color:#A3A3A3">${city}</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:600">${I.phone}${num}</span></a>`;
 
 const header = `<!doctype html>
 <html lang="nb">
@@ -48,16 +48,16 @@ const header = `<!doctype html>
 ${FONT}
 <style>body{margin:0}.nl:hover{color:#E31119!important}.mi:hover .mi-img img{transform:scale(1.04)}.mi-img img{transition:transform .35s ease}.mi:hover{background:#F6F6F6}@media (prefers-reduced-motion: reduce){.mi-img img{transition:none}}</style>
 </helmet>
-<header style="font-family:Inter,sans-serif;background:#fff;position:relative;z-index:30;border-bottom:1px solid #EDEDED;color:#111">
+<header style="font-family:Google Sans Flex,system-ui,sans-serif;background:#fff;position:relative;z-index:30;border-bottom:1px solid #EDEDED;color:#111">
 <div style="${C};height:80px;display:flex;align-items:center;gap:20px">
 ${logo(15, '9px 12px')}
 <sc-if value="{{wide}}" hint-placeholder-val="{{true}}">
 <nav aria-label="Hovedmeny" style="display:flex;align-items:center;gap:4px;margin:0 auto">
-<button onClick="{{toggleLic}}" aria-expanded="{{lic}}" aria-haspopup="true" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;white-space:nowrap;background:{{licBg}};color:{{licFg}};font:500 15px Inter,sans-serif;cursor:pointer">{{licLabel}}${chev}</button>
+<button onClick="{{toggleLic}}" aria-expanded="{{lic}}" aria-haspopup="true" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;white-space:nowrap;background:{{licBg}};color:{{licFg}};font:500 15px Google Sans Flex,system-ui,sans-serif;cursor:pointer">{{licLabel}}${chev}</button>
 <sc-for list="{{links}}" as="l" hint-placeholder-count="5"><a class="nl" href="{{l.href}}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;color:{{l.color}}">{{l.label}}</a></sc-for>
 </nav>
 ${langToggle}
-<a href="Bestill.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:15px;flex-shrink:0;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{book}}${I.arrow}</a>
+<a href="Bestill.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 20px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:15px;flex-shrink:0;box-shadow:0 6px 16px rgba(227,17,25,0.25)">{{book}}${I.arrow}</a>
 </sc-if>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
 <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
@@ -80,7 +80,7 @@ ${langToggle}
 </div>
 </div>
 <div style="border-radius:16px;background:#0E0E0E;color:#fff;padding:22px;display:flex;flex-direction:column;gap:12px">
-<span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:20px;line-height:1.2">{{helpH}}</span>
+<span style="font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;letter-spacing:-0.02em;font-size:20px;line-height:1.2">{{helpH}}</span>
 <span style="font-size:14px;line-height:1.5;color:#A3A3A3">{{helpP}}</span>
 ${phoneRow('Stavanger', '51 56 73 10', '+4751567310')}
 ${phoneRow('Sandnes', '51 66 21 84', '+4751662184')}
@@ -106,7 +106,7 @@ ${phoneRow('Sandnes', '51 66 21 84', '+4751662184')}
 <a href="tel:+4751567310" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:12px;color:#6B6B6B">Stavanger</span><span style="font-weight:600;font-size:15px">51 56 73 10</span></a>
 <a href="tel:+4751662184" style="display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:0 14px;border-radius:10px;background:#F6F6F6;color:#111;text-decoration:none"><span style="font-size:12px;color:#6B6B6B">Sandnes</span><span style="font-weight:600;font-size:15px">51 66 21 84</span></a>
 </div>
-<a href="Bestill.dc.html" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:17px">{{book}}${I.arrow}</a>
+<a href="Bestill.dc.html" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:999px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:17px">{{book}}${I.arrow}</a>
 </nav>
 </sc-if>
 </header>
@@ -183,30 +183,30 @@ const footer = `<!doctype html>
 ${FONT}
 <style>body{margin:0}</style>
 </helmet>
-<footer style="font-family:Inter,sans-serif;color:#fff;background:#0E0E0E;border-top:1px solid #1F1F1F">
+<footer style="font-family:Google Sans Flex,system-ui,sans-serif;color:#fff;background:#0E0E0E;border-top:1px solid #1F1F1F">
 <div style="${C};padding-top:64px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:40px">
 <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
 ${logo(15, '9px 12px')}
 <p style="margin:0;font-size:14px;line-height:1.6;color:#A3A3A3;max-width:280px">{{about}}</p>
 <a href="https://tabselev.no/login" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2E2E2E;color:#fff;text-decoration:none;font-weight:500;font-size:14px;box-sizing:border-box">{{student}}${I.ext}</a>
 </div>
-<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:'Inter Tight',Inter,sans-serif;font-size:15px;font-weight:500;color:#fff">{{licH}}</h3><sc-for list="{{lic}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
-<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:'Inter Tight',Inter,sans-serif;font-size:15px;font-weight:500;color:#fff">{{infoH}}</h3><sc-for list="{{info}}" as="x" hint-placeholder-count="7"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
-<div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0 0 8px;font-family:'Inter Tight',Inter,sans-serif;font-size:15px;font-weight:500;color:#fff">{{offH}}</h3>
+<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{licH}}</h3><sc-for list="{{lic}}" as="x" hint-placeholder-count="5"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
+<div style="display:flex;flex-direction:column"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{infoH}}</h3><sc-for list="{{info}}" as="x" hint-placeholder-count="7"><a href="{{x.href}}" style="display:flex;align-items:center;min-height:38px;color:#A3A3A3;text-decoration:none;font-size:14px">{{x.label}}</a></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0 0 8px;font-family:Google Sans Flex,system-ui,sans-serif;font-size:15px;font-weight:500;color:#fff">{{offH}}</h3>
 <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;color:#A3A3A3;line-height:1.5"><a href="Stavanger.dc.html" style="color:#fff;text-decoration:none;min-height:32px;display:flex;align-items:center;gap:8px">${I.pin}Stavanger</a><span>Kannikgata 22, 4008 Stavanger</span><a href="mailto:kontor@skagentrafikkskole.no" style="color:#A3A3A3;text-decoration:none;min-height:32px;display:flex;align-items:center">kontor@skagentrafikkskole.no</a></div>
 <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;color:#A3A3A3;line-height:1.5"><a href="Sandnes.dc.html" style="color:#fff;text-decoration:none;min-height:32px;display:flex;align-items:center;gap:8px">${I.pin}Sandnes</a><span>Jærveien 15, 4319 Sandnes</span><a href="mailto:sandnes@skagentrafikkskole.no" style="color:#A3A3A3;text-decoration:none;min-height:32px;display:flex;align-items:center">sandnes@skagentrafikkskole.no</a></div>
 </div>
 </div>
 <div style="${C};padding-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8A8A8A"><span>{{copy}}</span><span>{{ctaTitle}}</span></div>
 <div style="max-width:1440px;margin:0 auto;padding:0 clamp(8px,1vw,12px) 10px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px">
-<a href="tel:+4751567310" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:17px;background:#E31119">{{callStv}}${I.phone}</a>
-<a href="tel:+4751662184" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:17px;background:#1A1A1A">{{callSns}}${I.phone}</a>
+<a href="tel:+4751567310" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:17px;background:#E31119">{{callStv}}${I.phone}</a>
+<a href="tel:+4751662184" style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;min-height:44px;padding:0 22px;border-radius:6px;color:#fff;text-decoration:none;font-weight:500;font-size:17px;background:#1A1A1A">{{callSns}}${I.phone}</a>
 </div>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}"><div style="height:76px"></div></sc-if>
 <sc-if value="{{narrow}}" hint-placeholder-val="{{false}}">
 <div style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0E0E0E;border-top:1px solid #1F1F1F;padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<a href="tel:+4751567310" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:6px;background:#1A1A1A;color:#fff;text-decoration:none;font-weight:500;font-size:16px">${I.phone}{{call}}</a>
-<a href="Bestill.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:6px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px">{{book}}${I.arrow}</a>
+<a href="tel:+4751567310" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:6px;background:#1A1A1A;color:#fff;text-decoration:none;font-weight:500;font-size:16px">${I.phone}{{call}}</a>
+<a href="Bestill.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;border-radius:6px;background:#E31119;color:#fff;text-decoration:none;font-weight:500;font-size:16px">{{book}}${I.arrow}</a>
 </div>
 </sc-if>
 </footer>
