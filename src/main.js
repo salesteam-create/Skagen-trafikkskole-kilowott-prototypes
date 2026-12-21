@@ -1,4 +1,4 @@
-const { B, I, gBadge, stars, pill, head, faqBlock, FAQ_JS, page } = require('./lib');
+const { B, I, gBadge, gBadgeSm, stars, pill, head, faqBlock, FAQ_JS, page } = require('./lib');
 
 const no = {
   eyebrow: 'Stavanger og Sandnes · siden 1998',
@@ -37,11 +37,11 @@ const no = {
   stepsCta: 'Les hele veien til lappen',
   kursEb: 'Neste kurs', kursH: 'Kommende kurs og datoer', kursAll: 'Se alle datoer',
   kurs: [
-    { d: '[Dato]', m: '[Mnd]', h: 'Trafikalt grunnkurs', o: 'Stavanger', p: '1 950 kr' },
-    { d: '[Dato]', m: '[Mnd]', h: 'Trafikant i mørket', o: 'Sandnes', p: '2 200 kr' },
-    { d: '[Dato]', m: '[Mnd]', h: 'Nettbasert teorikurs, live på Teams', o: 'Nett, fem kvelder', p: '2 490 kr' },
+    { d: '12', m: 'JAN', h: 'Trafikalt grunnkurs', o: 'Stavanger', p: '1 950 kr', img: B('k_tg'), alt: 'Elever som øver på hjerte-lunge-redning på kurs' },
+    { d: '20', m: 'JAN', h: 'Trafikant i mørket', o: 'Sandnes', p: '2 200 kr', img: B('k_dark'), alt: 'Biler med lys på i trafikk om kvelden' },
+    { d: '02', m: 'FEB', h: 'Nettbasert teorikurs, live på Teams', o: 'Nett, fem kvelder', p: '2 490 kr', img: B('k_teams'), alt: 'Laptop med en undervisningstime på video' },
   ],
-  kursNote: 'Datoene hentes direkte fra TABS når nettsiden bygges.', signup: 'Meld deg på',
+  kursNote: 'Meld deg på neste kurs. Nye datoer legges ut hver måned.', signup: 'Meld deg på',
   score: '4,2', revEb: 'Anmeldelser', revH: 'Hva elevene sier', revSum: 'av 5 på Google', revSub: '44 anmeldelser i Stavanger og 4,0 (7) i Sandnes', revAll: 'Les alle på Google',
   rev: [
     { q: 'Kjørelærer Bjørn Nordal var veldig dyktig og strukturert. Han skapte et trygt og behagelig miljø under kjøretimene og var alltid tålmodig og støttende.', n: 'Donya S.', o: 'Stavanger, klasse B' },
@@ -94,11 +94,11 @@ const en = {
   stepsCta: 'Read the full road to your licence',
   kursEb: 'Next courses', kursH: 'Upcoming courses and dates', kursAll: 'See all dates',
   kurs: [
-    { d: '[Date]', m: '[Mon]', h: 'Basic traffic course', o: 'Stavanger', p: '1,950 kr' },
-    { d: '[Date]', m: '[Mon]', h: 'Night-time traffic course', o: 'Sandnes', p: '2,200 kr' },
-    { d: '[Date]', m: '[Mon]', h: 'Online theory course, live on Teams', o: 'Online, five evenings', p: '2,490 kr' },
+    { d: '12', m: 'JAN', h: 'Basic traffic course', o: 'Stavanger', p: '1,950 kr', img: B('k_tg'), alt: 'Students practising CPR on a course' },
+    { d: '20', m: 'JAN', h: 'Night-time traffic course', o: 'Sandnes', p: '2,200 kr', img: B('k_dark'), alt: 'Cars with headlights on in evening traffic' },
+    { d: '02', m: 'FEB', h: 'Online theory course, live on Teams', o: 'Online, five evenings', p: '2,490 kr', img: B('k_teams'), alt: 'Laptop showing a lesson on a video call' },
   ],
-  kursNote: 'Dates come straight from TABS when the site is built.', signup: 'Sign up',
+  kursNote: 'Book a place on the next course. New dates are added every month.', signup: 'Sign up',
   score: '4.2', revEb: 'Reviews', revH: 'What students say', revSum: 'out of 5 on Google', revSub: '44 reviews in Stavanger and 4.0 (7) in Sandnes', revAll: 'Read all on Google',
   rev: [
     { q: 'Driving instructor Bjørn Nordal was very skilled and well organised. He created a safe and comfortable atmosphere during the lessons and was always patient and supportive.', n: 'Donya S.', o: 'Stavanger, class B' },
@@ -319,16 +319,16 @@ ${head('{{t.stepsEb}}', '{{t.stepsH}}', '{{t.stepsLead}}', true, true, '{{t.step
 </div>
 </section>
 
-<section style="${sec}">
-<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,5vw,72px);align-items:start">
-<div style="display:flex;flex-direction:column;gap:24px;position:sticky;top:24px">${head('{{t.kursEb}}', '{{t.kursH}}', '{{t.kursNote}}', false, false, '{{t.kursH2}}')}<a class="btn btn-red" href="Kurs.dc.html" style="align-self:flex-start">{{t.kursAll}}${I.arrow}</a></div>
-<div style="display:flex;flex-direction:column;gap:12px">
-<sc-for list="{{t.kurs}}" as="x" hint-placeholder-count="3"><div class="dcard pad-sm" style="padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><span class="ic" style="width:56px;height:56px;border-radius:12px;flex-direction:column;gap:0"><span style="font:600 16px Google Sans Flex,system-ui,sans-serif">{{x.d}}</span><span style="font:500 14px Google Sans Flex,system-ui,sans-serif;opacity:.85">{{x.m}}</span></span><div style="flex:1 1 200px;display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;font-size:16px;color:#000">{{x.h}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#6B6B6B">${I.pin}{{x.o}} · {{x.p}}</span></div><a class="btn btn-line" href="Kurs.dc.html" style="min-height:44px">{{t.signup}}</a></div></sc-for>
+<section class="dk" style="${sec};background:#0E0E0E;color:#fff">
+<div class="wrap" style="display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">${head('{{t.kursEb}}', '{{t.kursH}}', '{{t.kursNote}}', false, true, '{{t.kursH2}}')}<a class="btn btn-ghost" href="Kurs.dc.html" style="flex:none">{{t.kursAll}}${I.arrow}</a></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px">
+<sc-for list="{{t.kurs}}" as="x" hint-placeholder-count="3"><div style="background:#161616;border-radius:18px;overflow:hidden;display:flex;flex-direction:column"><div style="position:relative;aspect-ratio:16 / 10;overflow:hidden;background:#1F1F1F"><img src="{{x.img}}" alt="{{x.alt}}" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:14px;left:14px;width:64px;height:64px;border-radius:14px;background:#E31119;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,0.3)"><span style="font:600 24px/1 Google Sans Flex,system-ui,sans-serif">{{x.d}}</span><span style="font:600 12px/1 Google Sans Flex,system-ui,sans-serif;letter-spacing:0.08em">{{x.m}}</span></span></div><div style="padding:20px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-weight:600;font-size:18px;line-height:1.3;color:#fff">{{x.h}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#A3A3A3;flex:1">${I.pin}{{x.o}} · {{x.p}}</span><a class="btn btn-red" href="Kurs.dc.html" style="width:100%;margin-top:14px">{{t.signup}}</a></div></div></sc-for>
 </div>
 </div>
 </section>
 
-<section style="${sec};padding-top:0">
+<section style="${sec}">
 <div class="wrap" style="display:flex;flex-direction:column;gap:44px">
 ${head('{{t.inEb}}', '{{t.inH}}', '{{t.inLead}}', false, false, '{{t.inH2}}')}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
@@ -363,8 +363,8 @@ ${head('{{t.flEb}}', '{{t.flH}}', '{{t.flLead}}', false, false, '{{t.flH2}}')}
 @media (prefers-reduced-motion:reduce){.rs,.rs.on,.ri,.ri.on{transition:none;transform:none}}</style>
 <div class="wrap rvg">
 <div style="display:flex;flex-direction:column;gap:36px;min-width:0">
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">${pill('{{t.revEb}}', true)}<span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#A3A3A3"><span style="display:flex">${I.star}</span><span style="color:#fff;font-weight:600">{{t.score}}</span>{{t.revSum}}</span></div>
-<div style="display:grid" aria-live="polite"><sc-for list="{{rev}}" as="x" hint-placeholder-count="3"><figure class="{{x.cls}}" aria-hidden="{{x.hid}}" style="margin:0;display:flex;flex-direction:column;gap:28px">${stars(5)}<blockquote style="margin:0;font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.25;letter-spacing:-0.01em;color:#fff">“{{x.q}}”</blockquote><figcaption style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:600;font-size:16px">{{x.n}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#A3A3A3"><span style="color:#E31119;display:flex">${I.checkC}</span>{{t.verified}} · {{x.o}}</span></figcaption></figure></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">${pill('{{t.revEb}}', true)}<sc-if value="{{isNo}}" hint-placeholder-val="{{true}}">${gBadgeSm('Google-vurdering', '4,2', 4, 20)}</sc-if><sc-if value="{{isEn}}" hint-placeholder-val="{{false}}">${gBadgeSm('Google Rating', '4.2', 4, 20)}</sc-if></div>
+<div style="display:grid" aria-live="polite"><sc-for list="{{rev}}" as="x" hint-placeholder-count="3"><figure class="{{x.cls}}" aria-hidden="{{x.hid}}" style="margin:0;display:flex;flex-direction:column;gap:28px">${stars(5)}<blockquote style="margin:0;font-family:Google Sans Flex,system-ui,sans-serif;font-weight:500;font-size:clamp(20px,1.9vw,26px);line-height:1.4;letter-spacing:-0.005em;color:#fff">“{{x.q}}”</blockquote><figcaption style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:600;font-size:16px">{{x.n}}</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#A3A3A3"><span style="color:#E31119;display:flex">${I.checkC}</span>{{t.verified}} · {{x.o}}</span></figcaption></figure></sc-for></div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
 <div style="display:flex;align-items:center;gap:8px"><button class="rnav" type="button" aria-label="{{revPrevL}}" onClick="{{revPrev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button class="rnav" type="button" aria-label="{{revNextL}}" onClick="{{revNext}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><span style="display:flex;margin-left:6px"><sc-for list="{{rev}}" as="x" hint-placeholder-count="3"><button class="{{x.dot}}" type="button" aria-label="{{x.lbl}}" aria-current="{{x.cur}}" onClick="{{x.go}}"><i></i></button></sc-for></span></div>
 <a class="btn btn-ghost" href="https://www.google.com/maps/search/Skagen+Trafikkskole" style="flex:none">{{t.revAll}}${I.ext}</a>
@@ -427,8 +427,8 @@ const vidCls='vbtn'+((vidPaused||s.vh)?' on':'');
 const vidMove=()=>{if(!s.vh)this.setState({vh:true});clearTimeout(this._vt);this._vt=setTimeout(()=>this.setState({vh:false}),2000);};
 const vidLeave=()=>{clearTimeout(this._vt);if(s.vh)this.setState({vh:false});};
 const vidLabel=vidPaused?(lang==='en'?'Play video':'Spill av video'):(lang==='en'?'Pause video':'Pause video');
-const RIMG=['${B('r_b')}','${B('r_mc')}','${B('r_par')}'];
-const RALT=lang==='en'?['Smiling young driver leaning out of a car window','Smiling motorcyclist wearing a helmet','Smiling driver leaning on an open car door']:['Smilende ung sjåfør som lener seg ut av bilvinduet','Smilende motorsyklist med hjelm','Smilende sjåfør som lener seg på en åpen bildør'];
+const RIMG=['${B('r_teen1')}','${B('r_mc')}','${B('r_teen2')}'];
+const RALT=lang==='en'?['Smiling teenage girl in the passenger seat of a car','Smiling motorcyclist wearing a helmet','Smiling teenage boy driving a car']:['Smilende tenåringsjente i passasjersetet i en bil','Smilende motorsyklist med hjelm','Smilende tenåringsgutt som kjører bil'];
 const rN=(t.rev||[]).length||1;const ri=(((s.ri||0)%rN)+rN)%rN;
 const rev=(t.rev||[]).map((r,i)=>Object.assign({},r,{img:RIMG[i%RIMG.length],alt:RALT[i%RALT.length],cls:i===ri?'rs on':'rs',icls:i===ri?'ri on':'ri',hid:i===ri?false:'true',dot:i===ri?'rdot on':'rdot',cur:i===ri?'true':false,lbl:(lang==='en'?'Show review ':'Vis anmeldelse ')+(i+1),go:()=>{this._rl=Date.now();this.setState({ri:i});}}));
 const revPrev=()=>{this._rl=Date.now();this.setState({ri:ri-1+rN});};
