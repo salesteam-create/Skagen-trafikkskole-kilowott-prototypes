@@ -13,7 +13,7 @@ const blobDir = path.join(__dirname, '..', 'assets', 'images');
   const page = await browser.newPage({ viewport: { width: +width, height: 900 } });
   // serve /_blob/<id> from local files via route
   const map = JSON.parse(fs.readFileSync(path.join(__dirname, 'blobmap.json'), 'utf8'));
-  await page.route('**/_blob/*', (r) => { const id = r.request().url().split('/_blob/')[1]; const f = map[id]; r.fulfill({ path: path.join(blobDir, f + '.jpg'), contentType: 'image/jpeg' }); });
+  await page.route('**/_blob/*', (r) => { const id = r.request().url().split('/_blob/')[1]; const f = map[id]; if (!f) return r.fulfill({ status: 404, body: '' }); r.fulfill({ path: path.join(blobDir, f + '.jpg'), contentType: 'image/jpeg' }); });
   await page.route('https://fonts.googleapis.com/**', (r) => r.abort());
   await page.route('http://localhost/', (r) => r.fulfill({ body: '<!doctype html><html><head><meta charset="utf-8"></head><body></body></html>', contentType: 'text/html' }));
   await page.goto('http://localhost/');
